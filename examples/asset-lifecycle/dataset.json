@@ -1,0 +1,790 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.assets.asset",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.assets.serial",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "seriesType": "state",
+        "subject": {
+          "types": [
+            "org.example.assets.asset"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.assets.party",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.assets.ownership",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "asset",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.assets.asset"
+          ],
+          "participantValidity": "forbidden"
+        },
+        {
+          "id": "owner",
+          "concurrentMax": 1,
+          "types": [
+            "org.example.assets.party"
+          ],
+          "participantValidity": "required"
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "participantsWithinValidity": true
+      }
+    },
+    {
+      "id": "org.example.assets.warranty",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "asset",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "id": "warrantor",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    },
+    {
+      "id": "org.example.assets.cover",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "categories": {
+          "closed": true,
+          "codes": {
+            "parts": {},
+            "parts-and-labour": {}
+          }
+        },
+        "subject": {
+          "recordKinds": [
+            "relationship"
+          ],
+          "types": [
+            "org.example.assets.warranty"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.assets.maintenance",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "asset",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "id": "technician",
+          "cardinality": {
+            "max": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "org.example.assets.work",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "subject": {
+          "recordKinds": [
+            "occurrence"
+          ],
+          "types": [
+            "org.example.assets.maintenance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.assets.cost",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "money"
+        ],
+        "subject": {
+          "recordKinds": [
+            "occurrence"
+          ],
+          "types": [
+            "org.example.assets.maintenance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.assets.run-hours",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "h",
+        "seriesType": "cumulative",
+        "interpolation": "linear"
+      }
+    },
+    {
+      "id": "org.example.assets.operating-state",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "interpolation": "step"
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "pump",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Pump P-7"
+    },
+    {
+      "id": "pump.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.assets.asset",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "pump.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2019-02"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2025-10-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      }
+    },
+    {
+      "id": "pump.serial",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.serial",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "text",
+        "value": "SN-40417"
+      }
+    },
+    {
+      "id": "waterco",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "WaterCo"
+    },
+    {
+      "id": "refurb",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Refurb Ltd"
+    },
+    {
+      "id": "maker",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "PumpMaker"
+    },
+    {
+      "id": "waterco.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "waterco",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.assets.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "refurb.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "refurb",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.assets.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "maker.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "maker",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.assets.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "pump-ownership",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.assets.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2019-03-01"
+            }
+          },
+          "end": {
+            "kind": "unknown"
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "pump",
+          "role": "asset"
+        },
+        {
+          "recordId": "waterco",
+          "role": "owner",
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019-03-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2025-09-15"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "recordId": "refurb",
+          "role": "owner",
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2025-09-15"
+                }
+              },
+              "end": {
+                "kind": "unknown"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.assets.warranty",
+        "version": "1.0.0"
+      },
+      "basis": "contractual",
+      "participants": [
+        {
+          "recordId": "pump",
+          "role": "asset"
+        },
+        {
+          "recordId": "maker",
+          "role": "warrantor"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2019-03-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-03-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "warranty.cover",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.cover",
+        "version": "1.0.0"
+      },
+      "basis": "contractual",
+      "subjectId": "warranty",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "parts"
+      }
+    },
+    {
+      "id": "overhaul-plan",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.assets.maintenance",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2023-04"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "pump",
+          "role": "asset"
+        }
+      ]
+    },
+    {
+      "id": "overhaul-plan.work",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.work",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "subjectId": "overhaul-plan",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "overhaul"
+      }
+    },
+    {
+      "id": "overhaul",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.assets.maintenance",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2023-05-17"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "pump",
+          "role": "asset"
+        }
+      ],
+      "lineage": [
+        {
+          "recordId": "overhaul-plan",
+          "relation": "fulfils"
+        }
+      ]
+    },
+    {
+      "id": "overhaul.work",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.work",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "overhaul",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "overhaul"
+      }
+    },
+    {
+      "id": "overhaul.cost",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.cost",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "overhaul",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "money",
+        "value": "4180.00",
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "inspection-plan",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.assets.maintenance",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2025-03"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "pump",
+          "role": "asset"
+        }
+      ]
+    },
+    {
+      "id": "inspection-plan.work",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.work",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "subjectId": "inspection-plan",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "inspection"
+      }
+    },
+    {
+      "id": "hours-2022-01-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.run-hours",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2022-01-01"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "18950",
+        "unit": "h"
+      }
+    },
+    {
+      "id": "hours-2023-01-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.run-hours",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2023-01-01"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "23310",
+        "unit": "h"
+      }
+    },
+    {
+      "id": "hours-2024-01-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.run-hours",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-01-01"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "2840",
+        "unit": "h"
+      }
+    },
+    {
+      "id": "hours-2025-01-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.run-hours",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2025-01-01"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "7410",
+        "unit": "h"
+      }
+    },
+    {
+      "id": "state-2019-03-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.operating-state",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2019-03-01"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "in-service"
+      }
+    },
+    {
+      "id": "state-2023-05-10",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.operating-state",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2023-05-10"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "out-of-service"
+      }
+    },
+    {
+      "id": "state-2023-05-20",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.operating-state",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2023-05-20"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "in-service"
+      }
+    },
+    {
+      "id": "state-2025-08-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.assets.operating-state",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "pump",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2025-08-01"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "standby"
+      }
+    }
+  ],
+  "metadata": {
+    "example": "asset-lifecycle"
+  }
+}

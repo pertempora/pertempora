@@ -1,0 +1,76 @@
+{
+  "name": "pertempora",
+  "version": "0.0.1",
+  "description": "Reference implementation of the pertempora information model: entities, relationships, occurrences and observations through time, with explicit precision, uncertainty, assertion basis and provenance.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pertempora/pertempora.git",
+    "directory": "implementations/typescript"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "conformance",
+    "assets/logo.svg",
+    "SPEC.md",
+    "DESIGN.md",
+    "GUIDE.md",
+    "README.md",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "prepare": "npm run build",
+    "test:browsers": "node scripts/browser-conformance.mjs",
+    "test:browsers:native": "node scripts/browser-conformance.mjs --native",
+    "bench": "node --expose-gc --experimental-strip-types --disable-warning=ExperimentalWarning scripts/bench.ts",
+    "size": "node scripts/bundle-size.mjs",
+    "examples:write": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/write-examples.ts",
+    "examples:show": "node --experimental-strip-types --disable-warning=ExperimentalWarning ../../examples/show.ts",
+    "prepack": "node scripts/stage-package-docs.mjs"
+  },
+  "devDependencies": {
+    "@types/big.js": "^7.0.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.4",
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "big.js": "^7.0.1",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "keywords": [
+    "temporal",
+    "time",
+    "uncertainty",
+    "precision",
+    "provenance",
+    "observations",
+    "information-model",
+    "calendar",
+    "edtf",
+    "specification"
+  ],
+  "homepage": "https://github.com/pertempora/pertempora#readme",
+  "bugs": {
+    "url": "https://github.com/pertempora/pertempora/issues"
+  }
+}

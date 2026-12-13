@@ -1,0 +1,460 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.school.class",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.school.term",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "class",
+          "types": [
+            "org.example.school.class"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.school.lesson",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "class",
+          "types": [
+            "org.example.school.class"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.school.timetable-change",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "class",
+          "types": [
+            "org.example.school.class"
+          ]
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "music-7",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Year 7 music"
+    },
+    {
+      "id": "music-7.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "music-7",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.school.class",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "spring-term",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.term",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-03-02"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-04-03"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ],
+      "extensions": {
+        "org.example.school": {
+          "recurrence": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=9"
+        }
+      }
+    },
+    {
+      "id": "plan-03-02",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.lesson",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-02T09:00",
+            "timeZone": "Europe/Dublin"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-02T09:50",
+            "timeZone": "Europe/Dublin"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ]
+    },
+    {
+      "id": "plan-03-09",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.lesson",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-09T09:00",
+            "timeZone": "Europe/Dublin"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-09T09:50",
+            "timeZone": "Europe/Dublin"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ]
+    },
+    {
+      "id": "plan-03-16",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.lesson",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-16T09:00",
+            "timeZone": "Europe/Dublin"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-16T09:50",
+            "timeZone": "Europe/Dublin"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ]
+    },
+    {
+      "id": "plan-03-23",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.lesson",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-23T09:00",
+            "timeZone": "Europe/Dublin"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-23T09:50",
+            "timeZone": "Europe/Dublin"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ]
+    },
+    {
+      "id": "plan-03-30",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.lesson",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-30T09:00",
+            "timeZone": "Europe/Dublin"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-30T09:50",
+            "timeZone": "Europe/Dublin"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ]
+    },
+    {
+      "id": "training-day",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.timetable-change",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-03-10"
+        }
+      },
+      "label": "Office announces: Monday 16th cancelled for staff training, moved to Wednesday 18th",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ],
+      "lineage": [
+        {
+          "recordId": "plan-03-16",
+          "relation": "cancels"
+        }
+      ]
+    },
+    {
+      "id": "plan-03-18",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.lesson",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-18T09:00",
+            "timeZone": "Europe/Dublin"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-18T09:50",
+            "timeZone": "Europe/Dublin"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ]
+    },
+    {
+      "id": "lesson-03-02",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.lesson",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-02T09:00",
+            "timeZone": "Europe/Dublin"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-02T09:50",
+            "timeZone": "Europe/Dublin"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ],
+      "lineage": [
+        {
+          "recordId": "plan-03-02",
+          "relation": "fulfils"
+        }
+      ]
+    },
+    {
+      "id": "lesson-03-09",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.school.lesson",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "school office"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-09T09:00",
+            "timeZone": "Europe/Dublin"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-03-09T09:50",
+            "timeZone": "Europe/Dublin"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "music-7",
+          "role": "class"
+        }
+      ],
+      "lineage": [
+        {
+          "recordId": "plan-03-09",
+          "relation": "fulfils"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "school-timetable"
+  }
+}

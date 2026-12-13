@@ -1,0 +1,461 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.statutes.act",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.statutes.jurisdiction",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.statutes.assent",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "org.example.statutes.commencement",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "org.example.statutes.suspension",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "org.example.statutes.amendment",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "org.example.statutes.repeal",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "org.example.statutes.in-force",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "instrument",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.statutes.act"
+          ]
+        },
+        {
+          "id": "jurisdiction",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.statutes.jurisdiction"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required"
+      }
+    },
+    {
+      "id": "org.example.statutes.maximum-fine",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "money"
+        ],
+        "unit": "EUR",
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "subject": {
+          "types": [
+            "org.example.statutes.act"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "rivers-act",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "River Protection Act 2019"
+    },
+    {
+      "id": "rivers-act.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "rivers-act",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.statutes.act",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "vale",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Province of Vale"
+    },
+    {
+      "id": "vale.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vale",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.statutes.jurisdiction",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "assent",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.statutes.assent",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2019-12-02"
+        }
+      },
+      "label": "Royal assent",
+      "provenance": {
+        "assertedBy": "statute-registry"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2019-12-02"
+      },
+      "participants": [
+        {
+          "recordId": "rivers-act",
+          "role": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "commencement",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.statutes.commencement",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2020-01-01"
+        }
+      },
+      "label": "The act comes into force",
+      "provenance": {
+        "assertedBy": "statute-registry",
+        "original": {
+          "value": "thirty days after royal assent"
+        }
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2019-12-02"
+      },
+      "participants": [
+        {
+          "recordId": "rivers-act",
+          "role": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "injunction",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.statutes.suspension",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2021-06-01"
+        }
+      },
+      "label": "High court suspends the act pending review",
+      "provenance": {
+        "assertedBy": "statute-registry"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2021-06-01"
+      },
+      "participants": [
+        {
+          "recordId": "rivers-act",
+          "role": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "amendment-2023",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.statutes.amendment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2023-06-15"
+        }
+      },
+      "label": "Amendment passed, raising the maximum fine from 1 January 2023",
+      "provenance": {
+        "assertedBy": "statute-registry"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2023-06-15"
+      },
+      "participants": [
+        {
+          "recordId": "rivers-act",
+          "role": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "repeal",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.statutes.repeal",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2025-07-01"
+        }
+      },
+      "label": "Repealed by the Water Act 2025",
+      "provenance": {
+        "assertedBy": "statute-registry"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2025-07-01"
+      },
+      "participants": [
+        {
+          "recordId": "rivers-act",
+          "role": "instrument"
+        }
+      ]
+    },
+    {
+      "id": "rivers-act-in-force",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.statutes.in-force",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "statute-registry"
+      },
+      "participants": [
+        {
+          "recordId": "rivers-act",
+          "role": "instrument"
+        },
+        {
+          "recordId": "vale",
+          "role": "jurisdiction"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2021-06-01"
+            }
+          }
+        },
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2022-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2025-07-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fine-1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.statutes.maximum-fine",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "rivers-act",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2020-01-01"
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "money",
+        "value": "5000.00",
+        "currency": "EUR"
+      },
+      "provenance": {
+        "assertedBy": "statute-registry"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2019-12-02"
+      }
+    },
+    {
+      "id": "fine-2",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.statutes.maximum-fine",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "rivers-act",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2023-01-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-07-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "money",
+        "value": "7500.00",
+        "currency": "EUR"
+      },
+      "provenance": {
+        "assertedBy": "statute-registry"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2023-06-15"
+      },
+      "lineage": [
+        {
+          "recordId": "amendment-2023",
+          "relation": "results-from"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "legislation"
+  }
+}

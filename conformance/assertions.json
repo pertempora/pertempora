@@ -1,0 +1,2876 @@
+{
+  "specificationVersion": "0.0.1",
+  "description": "Provenance, corrections, withdrawal, known at, identity assertions and agreement (SPEC §12). Each case names the section it tests, an abstract operation, its input and the expected result. Truth values are definite, impossible, possible or indeterminate.",
+  "cases": [
+    {
+      "id": "ASRT-001",
+      "section": "12.1",
+      "name": "Multiple assertions preserve separate provenance",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "a1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.history.departure",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1911-03"
+                }
+              },
+              "provenance": {
+                "method": "documented",
+                "sourceIds": [
+                  "log-1"
+                ]
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.history.departure",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1911-04"
+                }
+              },
+              "provenance": {
+                "method": "documented",
+                "sourceIds": [
+                  "letter-1"
+                ]
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.history.departure",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "between",
+                  "earliest": {
+                    "kind": "calendar",
+                    "value": "1911-03-01"
+                  },
+                  "latest": {
+                    "kind": "calendar",
+                    "value": "1911-05-31"
+                  }
+                }
+              },
+              "provenance": {
+                "method": "recollected",
+                "assertedBy": "participant-1",
+                "original": {
+                  "value": "in the spring"
+                }
+              }
+            }
+          ],
+          "requiredFeatures": []
+        }
+      },
+      "expected": {
+        "path": "/records/2/provenance/original/value",
+        "value": "in the spring"
+      }
+    },
+    {
+      "id": "ASRT-002",
+      "section": "12.2",
+      "name": "A correction preserves both the corrected and the correcting claims",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "account-a",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1996"
+                }
+              },
+              "provenance": {
+                "assertedBy": "relative-a",
+                "method": "recollected"
+              }
+            },
+            {
+              "id": "account-a2",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1998"
+                }
+              },
+              "provenance": {
+                "assertedBy": "relative-a"
+              },
+              "lineage": [
+                {
+                  "recordId": "account-a",
+                  "relation": "corrects"
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "recordIds": [
+          "account-a",
+          "account-a2"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-003",
+      "section": "12.2",
+      "name": "A correction does not apply to independent accounts it does not reference",
+      "operation": "correctionContexts",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "account-a",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1996"
+                }
+              },
+              "provenance": {
+                "assertedBy": "relative-a",
+                "method": "recollected"
+              }
+            },
+            {
+              "id": "account-b",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1997"
+                }
+              },
+              "provenance": {
+                "assertedBy": "relative-b",
+                "method": "recollected"
+              }
+            },
+            {
+              "id": "account-c",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "between",
+                  "earliest": {
+                    "kind": "calendar",
+                    "value": "1995"
+                  },
+                  "latest": {
+                    "kind": "calendar",
+                    "value": "1998"
+                  }
+                }
+              },
+              "provenance": {
+                "assertedBy": "relative-c",
+                "method": "recollected"
+              }
+            },
+            {
+              "id": "account-a2",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1998"
+                }
+              },
+              "provenance": {
+                "assertedBy": "relative-a"
+              },
+              "lineage": [
+                {
+                  "recordId": "account-a",
+                  "relation": "corrects"
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "links": [
+          {
+            "from": "account-a2",
+            "to": "account-a",
+            "sharedContext": true
+          }
+        ],
+        "unaffected": [
+          "account-b",
+          "account-c"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-004",
+      "section": "12.2",
+      "name": "Correction cycles are validation errors",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "p",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001"
+                }
+              },
+              "provenance": {
+                "assertedBy": "x"
+              },
+              "lineage": [
+                {
+                  "recordId": "q",
+                  "relation": "corrects"
+                }
+              ]
+            },
+            {
+              "id": "q",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2002"
+                }
+              },
+              "provenance": {
+                "assertedBy": "x"
+              },
+              "lineage": [
+                {
+                  "recordId": "p",
+                  "relation": "corrects"
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "correction-cycle"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-005",
+      "section": "12.2",
+      "name": "Records without an asserting party never share an assertion context",
+      "operation": "correctionContexts",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "x1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001"
+                }
+              }
+            },
+            {
+              "id": "x2",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2002"
+                }
+              },
+              "lineage": [
+                {
+                  "recordId": "x1",
+                  "relation": "corrects"
+                }
+              ]
+            },
+            {
+              "id": "y1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001"
+                }
+              },
+              "provenance": {
+                "assertedBy": "party-y"
+              }
+            },
+            {
+              "id": "y2",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2002"
+                }
+              },
+              "lineage": [
+                {
+                  "recordId": "y1",
+                  "relation": "corrects"
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "links": [
+          {
+            "from": "x2",
+            "to": "x1",
+            "sharedContext": false
+          },
+          {
+            "from": "y2",
+            "to": "y1",
+            "sharedContext": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "ASRT-006",
+      "section": "12.2",
+      "name": "A declaration of authority is reported and not acted upon",
+      "operation": "correctionContexts",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "account-b",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1997"
+                }
+              },
+              "provenance": {
+                "assertedBy": "relative-b",
+                "method": "recollected"
+              }
+            },
+            {
+              "id": "archive-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1996"
+                }
+              },
+              "provenance": {
+                "assertedBy": "archivist-1",
+                "authority": "family archive custodian"
+              },
+              "lineage": [
+                {
+                  "recordId": "account-b",
+                  "relation": "corrects"
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "links": [
+          {
+            "from": "archive-1",
+            "to": "account-b",
+            "sharedContext": false,
+            "declaredAuthority": "family archive custodian"
+          }
+        ],
+        "unaffected": [
+          "account-b"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-007",
+      "section": "12.3",
+      "name": "A party's own withdrawal excludes the record; the record itself is kept",
+      "operation": "excludedRecords",
+      "input": {
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "w",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2024-02-01"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "recordIds": [
+          "navy"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-008",
+      "section": "12.3",
+      "name": "Another party's withdrawal is a disagreement and excludes nothing",
+      "operation": "excludedRecords",
+      "input": {
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "w",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "cousin"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "recordIds": []
+      }
+    },
+    {
+      "id": "ASRT-009",
+      "section": "12.3",
+      "name": "Withdrawing a withdrawal reinstates the record",
+      "operation": "excludedRecords",
+      "input": {
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "w",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "w2",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "w",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "recordIds": [
+          "w"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-010",
+      "section": "12.3",
+      "name": "A withdrawn classification no longer counts",
+      "operation": "classificationsOf",
+      "input": {
+        "subjectId": "thing",
+        "records": [
+          {
+            "id": "thing",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "k1",
+            "kind": "observation",
+            "type": {
+              "id": "core.classification",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "thing",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "category",
+              "scheme": "pertempora",
+              "value": "example.things.tool"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "k2",
+            "kind": "observation",
+            "type": {
+              "id": "core.classification",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "thing",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "category",
+              "scheme": "pertempora",
+              "value": "example.things.toy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "w",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "k1",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "recordIds": [
+          "k2"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-011",
+      "section": "12.3",
+      "name": "Records depending on a withdrawn record are not withdrawn with it",
+      "operation": "excludedRecords",
+      "input": {
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "w",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "recordIds": [
+          "navy"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-012",
+      "section": "12.3",
+      "name": "A cycle of withdrawals is invalid and withdraws nothing",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "w1",
+              "kind": "observation",
+              "type": {
+                "id": "core.withdrawal",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "w2",
+              "time": {
+                "kind": "unknown"
+              },
+              "value": {
+                "kind": "category",
+                "value": "mistaken"
+              },
+              "provenance": {
+                "assertedBy": "me"
+              }
+            },
+            {
+              "id": "w2",
+              "kind": "observation",
+              "type": {
+                "id": "core.withdrawal",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "w1",
+              "time": {
+                "kind": "unknown"
+              },
+              "value": {
+                "kind": "category",
+                "value": "mistaken"
+              },
+              "provenance": {
+                "assertedBy": "me"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "withdrawal-cycle"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-013",
+      "section": "12.3",
+      "name": "A withdrawal has no applicability of its own: its time is unknown",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "grandpa",
+              "kind": "entity",
+              "basis": "reported",
+              "provenance": {
+                "assertedBy": "me"
+              }
+            },
+            {
+              "id": "navy",
+              "kind": "observation",
+              "type": {
+                "id": "example.people.service",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "grandpa",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1950-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1954-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "text",
+                "value": "Navy"
+              },
+              "provenance": {
+                "assertedBy": "me"
+              },
+              "recordedAt": {
+                "kind": "calendar",
+                "value": "2020-05-01"
+              }
+            },
+            {
+              "id": "navy-note",
+              "kind": "observation",
+              "type": {
+                "id": "example.people.note",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "navy",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "text",
+                "value": "from a letter"
+              },
+              "provenance": {
+                "assertedBy": "me"
+              },
+              "recordedAt": {
+                "kind": "calendar",
+                "value": "2020-05-01"
+              }
+            },
+            {
+              "id": "w",
+              "kind": "observation",
+              "type": {
+                "id": "core.withdrawal",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "navy",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2024-02-01"
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "mistaken"
+              },
+              "provenance": {
+                "assertedBy": "me"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": false,
+        "absentCodes": [
+          "withdrawal-cycle"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-014",
+      "section": "12.4",
+      "name": "In effect from closing, on record from recording: the two axes are independent",
+      "operation": "knownAtEach",
+      "input": {
+        "recordId": "deed",
+        "records": [
+          {
+            "id": "buyer",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "house",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "deed",
+            "kind": "relationship",
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "buyer",
+                "role": "owner"
+              },
+              {
+                "recordId": "house",
+                "role": "owned"
+              }
+            ],
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-06-03"
+                  }
+                },
+                "end": {
+                  "kind": "unknown",
+                  "includes": {
+                    "kind": "calendar",
+                    "value": "2026-12-08"
+                  }
+                }
+              }
+            ],
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2024-06-10"
+            },
+            "provenance": {
+              "assertedBy": "county"
+            }
+          }
+        ],
+        "queries": {
+          "2024-06-05": {
+            "known": "impossible",
+            "applies": "definite"
+          },
+          "2024-06-12": {
+            "known": "definite",
+            "applies": "definite"
+          },
+          "2024-05-01": {
+            "known": "impossible",
+            "applies": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "ASRT-015",
+      "section": "12.4",
+      "name": "A record withdrawn later was known before the withdrawal and not after",
+      "operation": "knownAtEach",
+      "input": {
+        "recordId": "navy",
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "w",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2024-02-01"
+            }
+          }
+        ],
+        "queries": {
+          "2019-01-01": {
+            "known": "impossible"
+          },
+          "2022-01-01": {
+            "known": "definite"
+          },
+          "2024-03-01": {
+            "known": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "ASRT-016",
+      "section": "12.4",
+      "name": "A record corrected later was known until the correction was recorded",
+      "operation": "knownAtEach",
+      "input": {
+        "recordId": "navy",
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "army",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Army"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2023-01-01"
+            },
+            "lineage": [
+              {
+                "recordId": "navy",
+                "relation": "corrects"
+              }
+            ]
+          }
+        ],
+        "queries": {
+          "2022-01-01": {
+            "known": "definite"
+          },
+          "2023-06-01": {
+            "known": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "ASRT-017",
+      "section": "12.4",
+      "name": "Withdrawn, then reinstated: known, not known, known again",
+      "operation": "knownAtEach",
+      "input": {
+        "recordId": "navy",
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "w",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2024-02-01"
+            }
+          },
+          {
+            "id": "w2",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "w",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2024-04-01"
+            }
+          }
+        ],
+        "queries": {
+          "2024-01-01": {
+            "known": "definite"
+          },
+          "2024-03-01": {
+            "known": "impossible"
+          },
+          "2024-05-01": {
+            "known": "definite"
+          }
+        }
+      }
+    },
+    {
+      "id": "ASRT-018",
+      "section": "12.4",
+      "name": "Without a recording time, a record may or may not have been on record",
+      "operation": "knownAtEach",
+      "input": {
+        "recordId": "undated",
+        "records": [
+          {
+            "id": "x",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "undated",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "x",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "text",
+              "value": "?"
+            }
+          }
+        ],
+        "queries": {
+          "1900-01-01": {
+            "known": "possible"
+          },
+          "2100-01-01": {
+            "known": "possible"
+          }
+        }
+      }
+    },
+    {
+      "id": "ASRT-019",
+      "section": "12.4",
+      "name": "Another party's correction does not take a record off its own party's record",
+      "operation": "knownAtEach",
+      "input": {
+        "recordId": "navy",
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "army",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Army"
+            },
+            "provenance": {
+              "assertedBy": "cousin"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2023-01-01"
+            },
+            "lineage": [
+              {
+                "recordId": "navy",
+                "relation": "corrects"
+              }
+            ]
+          }
+        ],
+        "queries": {
+          "2024-01-01": {
+            "known": "definite"
+          }
+        }
+      }
+    },
+    {
+      "id": "ASRT-020",
+      "section": "12.4",
+      "name": "A recording time known only to the month: possibly on record during that month, definitely after it",
+      "operation": "knownAtEach",
+      "input": {
+        "recordId": "logged",
+        "records": [
+          {
+            "id": "tree",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "logged",
+            "kind": "observation",
+            "type": {
+              "id": "example.nature.height",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "tree",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "2024-03-04"
+              }
+            },
+            "value": {
+              "kind": "quantity",
+              "value": "12",
+              "unit": "m"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2024-03"
+            }
+          }
+        ],
+        "queries": {
+          "2024-02-28": {
+            "known": "impossible"
+          },
+          "2024-03-10": {
+            "known": "possible"
+          },
+          "2024-04-01": {
+            "known": "definite"
+          }
+        }
+      }
+    },
+    {
+      "id": "ASRT-021",
+      "section": "12.5",
+      "name": "A same-subject assertion leaves participant records unaltered",
+      "operation": "recordsUnchanged",
+      "input": {
+        "records": [
+          {
+            "id": "account-a",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "1996"
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-a",
+              "method": "recollected"
+            }
+          },
+          {
+            "id": "account-b",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "1997"
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-b",
+              "method": "recollected"
+            }
+          },
+          {
+            "id": "account-c",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "between",
+                "earliest": {
+                  "kind": "calendar",
+                  "value": "1995"
+                },
+                "latest": {
+                  "kind": "calendar",
+                  "value": "1998"
+                }
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-c",
+              "method": "recollected"
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "same-ab",
+            "kind": "relationship",
+            "type": {
+              "id": "core.identity.same-subject",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "account-a",
+                "role": "record"
+              },
+              {
+                "recordId": "account-b",
+                "role": "record"
+              }
+            ],
+            "validity": [],
+            "provenance": {
+              "assertedBy": "relative-a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ASRT-022",
+      "section": "12.5",
+      "name": "Record-level results are identical with and without identity assertions",
+      "operation": "recordLevelInvariance",
+      "input": {
+        "records": [
+          {
+            "id": "account-a",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "1996"
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-a",
+              "method": "recollected"
+            }
+          },
+          {
+            "id": "account-b",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "1997"
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-b",
+              "method": "recollected"
+            }
+          },
+          {
+            "id": "account-c",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "between",
+                "earliest": {
+                  "kind": "calendar",
+                  "value": "1995"
+                },
+                "latest": {
+                  "kind": "calendar",
+                  "value": "1998"
+                }
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-c",
+              "method": "recollected"
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "same-ab",
+            "kind": "relationship",
+            "type": {
+              "id": "core.identity.same-subject",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "account-a",
+                "role": "record"
+              },
+              {
+                "recordId": "account-b",
+                "role": "record"
+              }
+            ],
+            "validity": []
+          }
+        ],
+        "queries": [
+          {
+            "recordId": "account-a",
+            "operation": "overlaps",
+            "period": {
+              "kind": "calendar",
+              "value": "1997"
+            },
+            "expected": "impossible"
+          },
+          {
+            "recordId": "account-b",
+            "operation": "overlaps",
+            "period": {
+              "kind": "calendar",
+              "value": "1997"
+            },
+            "expected": "definite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ASRT-023",
+      "section": "12.5",
+      "name": "Same-subject assertions are not transitively closed",
+      "operation": "assertedIdentity",
+      "input": {
+        "assertions": [
+          {
+            "id": "same-ab",
+            "kind": "relationship",
+            "type": {
+              "id": "core.identity.same-subject",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "a",
+                "role": "record"
+              },
+              {
+                "recordId": "b",
+                "role": "record"
+              }
+            ],
+            "validity": [],
+            "provenance": {
+              "assertedBy": "alice"
+            }
+          },
+          {
+            "id": "same-bc",
+            "kind": "relationship",
+            "type": {
+              "id": "core.identity.same-subject",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "b",
+                "role": "record"
+              },
+              {
+                "recordId": "c",
+                "role": "record"
+              }
+            ],
+            "validity": [],
+            "provenance": {
+              "assertedBy": "bob"
+            }
+          }
+        ],
+        "pairs": [
+          [
+            "a",
+            "b",
+            true
+          ],
+          [
+            "b",
+            "c",
+            true
+          ],
+          [
+            "a",
+            "c",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ASRT-024",
+      "section": "12.5",
+      "name": "Distinct-subject assertions are representable alongside same-subject assertions",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "a",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "b",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "c",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "same-ab",
+              "kind": "relationship",
+              "type": {
+                "id": "core.identity.same-subject",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "a",
+                  "role": "record"
+                },
+                {
+                  "recordId": "b",
+                  "role": "record"
+                }
+              ],
+              "validity": [],
+              "provenance": {
+                "assertedBy": "alice"
+              }
+            },
+            {
+              "id": "same-bc",
+              "kind": "relationship",
+              "type": {
+                "id": "core.identity.same-subject",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "b",
+                  "role": "record"
+                },
+                {
+                  "recordId": "c",
+                  "role": "record"
+                }
+              ],
+              "validity": [],
+              "provenance": {
+                "assertedBy": "bob"
+              }
+            },
+            {
+              "id": "distinct-ac",
+              "kind": "relationship",
+              "type": {
+                "id": "core.identity.distinct-subject",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "a",
+                  "role": "record"
+                },
+                {
+                  "recordId": "c",
+                  "role": "record"
+                }
+              ],
+              "validity": [],
+              "provenance": {
+                "assertedBy": "carol"
+              }
+            },
+            {
+              "id": "a.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "a",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "b.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "b",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "c.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "c",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "identity-contradiction"
+        ]
+      }
+    },
+    {
+      "id": "ASRT-025",
+      "section": "12.5",
+      "name": "Matching descriptions never create identity assertions",
+      "operation": "identityAssertionsOf",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "p1",
+              "kind": "entity",
+              "basis": "reported",
+              "attributes": {
+                "name": {
+                  "kind": "text",
+                  "value": "Lin Wei"
+                }
+              }
+            },
+            {
+              "id": "p2",
+              "kind": "entity",
+              "basis": "reported",
+              "attributes": {
+                "name": {
+                  "kind": "text",
+                  "value": "Lin Wei"
+                }
+              }
+            },
+            {
+              "id": "p1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "p1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "p2.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "p2",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "count": 0
+      }
+    },
+    {
+      "id": "ASRT-026",
+      "section": "12.6",
+      "name": "Per-assertion results and agreement are returned instead of a combined truth value",
+      "operation": "evaluateAssertions",
+      "input": {
+        "assertions": [
+          {
+            "id": "account-a",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "1996"
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-a",
+              "method": "recollected"
+            }
+          },
+          {
+            "id": "account-b",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "1997"
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-b",
+              "method": "recollected"
+            }
+          },
+          {
+            "id": "account-c",
+            "kind": "occurrence",
+            "type": {
+              "id": "example.event",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "between",
+                "earliest": {
+                  "kind": "calendar",
+                  "value": "1995"
+                },
+                "latest": {
+                  "kind": "calendar",
+                  "value": "1998"
+                }
+              }
+            },
+            "provenance": {
+              "assertedBy": "relative-c",
+              "method": "recollected"
+            }
+          }
+        ],
+        "proposition": {
+          "operation": "within",
+          "period": {
+            "kind": "calendar",
+            "value": "1997"
+          }
+        }
+      },
+      "expected": {
+        "assertions": [
+          {
+            "recordId": "account-a",
+            "result": "impossible"
+          },
+          {
+            "recordId": "account-b",
+            "result": "definite"
+          },
+          {
+            "recordId": "account-c",
+            "result": "possible"
+          }
+        ],
+        "agreement": "conflicting"
+      }
+    },
+    {
+      "id": "ASRT-027",
+      "section": "12.6",
+      "name": "Unknown information and conflicting information yield different agreement classifications",
+      "operation": "agreementEach",
+      "input": {
+        "proposition": {
+          "operation": "within",
+          "period": {
+            "kind": "calendar",
+            "value": "1997"
+          }
+        },
+        "sets": [
+          {
+            "assertions": [
+              {
+                "id": "u1",
+                "kind": "occurrence",
+                "type": {
+                  "id": "example.event",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1997"
+                  }
+                }
+              },
+              {
+                "id": "u2",
+                "kind": "occurrence",
+                "type": {
+                  "id": "example.event",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "approximate",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "1997"
+                    }
+                  }
+                }
+              }
+            ],
+            "expected": "unresolved"
+          },
+          {
+            "assertions": [
+              {
+                "id": "k1",
+                "kind": "occurrence",
+                "type": {
+                  "id": "example.event",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1996"
+                  }
+                }
+              },
+              {
+                "id": "k2",
+                "kind": "occurrence",
+                "type": {
+                  "id": "example.event",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1997"
+                  }
+                }
+              }
+            ],
+            "expected": "conflicting"
+          },
+          {
+            "assertions": [
+              {
+                "id": "m1",
+                "kind": "occurrence",
+                "type": {
+                  "id": "example.event",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "between",
+                    "earliest": {
+                      "kind": "calendar",
+                      "value": "1995"
+                    },
+                    "latest": {
+                      "kind": "calendar",
+                      "value": "1998"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "m2",
+                "kind": "occurrence",
+                "type": {
+                  "id": "example.event",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1997"
+                  }
+                }
+              }
+            ],
+            "expected": "compatible"
+          },
+          {
+            "assertions": [
+              {
+                "id": "n1",
+                "kind": "occurrence",
+                "type": {
+                  "id": "example.event",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1997"
+                  }
+                }
+              },
+              {
+                "id": "n2",
+                "kind": "occurrence",
+                "type": {
+                  "id": "example.event",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1997-07"
+                  }
+                }
+              }
+            ],
+            "expected": "unanimous"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ASRT-028",
+      "section": "12.6",
+      "name": "Agreement over no assertions is none, not unanimous",
+      "operation": "agreementEach",
+      "input": {
+        "proposition": {
+          "operation": "contains",
+          "position": {
+            "kind": "calendar",
+            "value": "2000"
+          }
+        },
+        "sets": [
+          {
+            "assertions": [],
+            "expected": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ASRT-029",
+      "section": "14.7",
+      "name": "Existence over a period: a lifecycle gives its own answer; positive evidence is definite where it holds and otherwise possible, never impossible",
+      "operation": "existsDuringEach",
+      "input": {
+        "sets": [
+          {
+            "assertions": [
+              {
+                "id": "jamie-life",
+                "kind": "observation",
+                "type": {
+                  "id": "core.entity.existence",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "subjectId": "jamie",
+                "time": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "1991-04-15"
+                    }
+                  },
+                  "end": {
+                    "kind": "unknown",
+                    "includes": {
+                      "kind": "calendar",
+                      "value": "2026-12-08"
+                    }
+                  }
+                },
+                "value": {
+                  "kind": "category",
+                  "value": "lifecycle"
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": "1991",
+                "mode": "some",
+                "result": "definite"
+              },
+              {
+                "period": "1991",
+                "mode": "every",
+                "result": "impossible"
+              },
+              {
+                "period": "2027",
+                "mode": "every",
+                "result": "possible"
+              }
+            ]
+          },
+          {
+            "assertions": [
+              {
+                "id": "jamie-seen",
+                "kind": "observation",
+                "type": {
+                  "id": "core.entity.existence",
+                  "version": "1.0.0"
+                },
+                "basis": "reported",
+                "subjectId": "jamie",
+                "time": {
+                  "kind": "point",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2000-05-01"
+                  }
+                },
+                "value": {
+                  "kind": "category",
+                  "value": "observed"
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": "2000",
+                "mode": "some",
+                "result": "definite"
+              },
+              {
+                "period": "2000",
+                "mode": "every",
+                "result": "possible"
+              },
+              {
+                "period": "1999",
+                "mode": "some",
+                "result": "possible"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

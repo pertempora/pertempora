@@ -1,0 +1,2730 @@
+{
+  "specificationVersion": "0.0.1",
+  "description": "Values, units, currency, durations, series, state concurrency and spatial precision (SPEC §9, §10, §11). Each case names the section it tests, an abstract operation, its input and the expected result. Truth values are definite, impossible, possible or indeterminate.",
+  "cases": [
+    {
+      "id": "VAL-001",
+      "section": "9.1",
+      "name": "Missing observations remain distinct from zero",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "delta",
+          "observations": [
+            {
+              "id": "r1",
+              "kind": "observation",
+              "type": {
+                "id": "example.weather.rainfall",
+                "version": "1.0.0"
+              },
+              "subjectId": "station-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "4.0",
+                "unit": "mm"
+              }
+            },
+            {
+              "id": "r2",
+              "kind": "observation",
+              "type": {
+                "id": "example.weather.rainfall",
+                "version": "1.0.0"
+              },
+              "subjectId": "station-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-02"
+                }
+              },
+              "value": {
+                "kind": "missing",
+                "reason": "not-observed"
+              }
+            }
+          ]
+        },
+        "operation": "mean"
+      },
+      "expected": {
+        "value": {
+          "kind": "quantity",
+          "value": "4.0000",
+          "unit": "mm"
+        },
+        "inputs": [
+          "r1"
+        ]
+      }
+    },
+    {
+      "id": "VAL-002",
+      "section": "9.1",
+      "name": "Equivalent quantities in different units",
+      "operation": "compareQuantities",
+      "input": {
+        "a": {
+          "kind": "quantity",
+          "value": "100",
+          "unit": "cm"
+        },
+        "b": {
+          "kind": "quantity",
+          "value": "1",
+          "unit": "m"
+        }
+      },
+      "expected": 0
+    },
+    {
+      "id": "VAL-003",
+      "section": "9.1",
+      "name": "Temporal values accept exactly one of a position or an extent",
+      "operation": "validateValueEach",
+      "input": {
+        "values": [
+          {
+            "value": {
+              "kind": "temporal",
+              "position": {
+                "kind": "calendar",
+                "value": "1997"
+              }
+            },
+            "valid": true
+          },
+          {
+            "value": {
+              "kind": "temporal",
+              "extent": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1995"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1999"
+                  }
+                }
+              }
+            },
+            "valid": true
+          },
+          {
+            "value": {
+              "kind": "temporal",
+              "position": {
+                "kind": "calendar",
+                "value": "1997"
+              },
+              "extent": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1995"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1999"
+                  }
+                }
+              }
+            },
+            "valid": false
+          },
+          {
+            "value": {
+              "kind": "temporal"
+            },
+            "valid": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAL-004",
+      "section": "9.4",
+      "name": "A calendar duration compared with a fixed length is four-valued",
+      "operation": "compareDurationEach",
+      "input": {
+        "duration": "P1M",
+        "against": [
+          {
+            "quantity": {
+              "kind": "quantity",
+              "value": "30",
+              "unit": "d"
+            },
+            "expected": {
+              "less": "possible",
+              "equal": "possible",
+              "greater": "possible"
+            }
+          },
+          {
+            "quantity": {
+              "kind": "quantity",
+              "value": "27",
+              "unit": "d"
+            },
+            "expected": {
+              "less": "impossible",
+              "equal": "impossible",
+              "greater": "definite"
+            }
+          },
+          {
+            "quantity": {
+              "kind": "quantity",
+              "value": "31",
+              "unit": "d"
+            },
+            "expected": {
+              "less": "possible",
+              "equal": "possible",
+              "greater": "impossible"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAL-005",
+      "section": "9.5",
+      "name": "A monetary amount in the definition's currency is accepted",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.vehicle.price",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "money"
+                ],
+                "unit": "USD",
+                "seriesType": "state"
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "usd",
+              "kind": "observation",
+              "type": {
+                "id": "example.vehicle.price",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1978-06-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "3200",
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "incompatible-currency"
+        ]
+      }
+    },
+    {
+      "id": "VAL-006",
+      "section": "9.5",
+      "name": "The same number in another currency is a different value, and an error: currencies are never converted",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.vehicle.price",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "money"
+                ],
+                "unit": "USD",
+                "seriesType": "state"
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "jpy",
+              "kind": "observation",
+              "type": {
+                "id": "example.vehicle.price",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1978-06-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "3200",
+                "currency": "JPY"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "incompatible-currency@jpy"
+        ]
+      }
+    },
+    {
+      "id": "VAL-007",
+      "section": "9.5",
+      "name": "Without a unit, a definition accepts any currency",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.vehicle.cost",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "money"
+                ],
+                "seriesType": "state"
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "usd",
+              "kind": "observation",
+              "type": {
+                "id": "example.vehicle.cost",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1978-06-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "3200",
+                "currency": "USD"
+              }
+            },
+            {
+              "id": "eur",
+              "kind": "observation",
+              "type": {
+                "id": "example.vehicle.cost",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1978-06-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "2900",
+                "currency": "EUR"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "incompatible-currency"
+        ]
+      }
+    },
+    {
+      "id": "VAL-008",
+      "section": "9.5",
+      "name": "A structured field states its currency in the same way",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.vehicle.purchase",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "structured"
+                ],
+                "seriesType": "state",
+                "fields": {
+                  "price": {
+                    "valueKinds": [
+                      "money"
+                    ],
+                    "unit": "USD",
+                    "required": true
+                  },
+                  "dealer": {
+                    "valueKinds": [
+                      "text"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "bought",
+              "kind": "observation",
+              "type": {
+                "id": "example.vehicle.purchase",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1978-06-01"
+                }
+              },
+              "value": {
+                "kind": "structured",
+                "fields": {
+                  "price": {
+                    "kind": "money",
+                    "value": "3200",
+                    "currency": "GBP"
+                  },
+                  "dealer": {
+                    "kind": "text",
+                    "value": "Main St Motors"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "incompatible-currency@bought"
+        ]
+      }
+    },
+    {
+      "id": "VAL-009",
+      "section": "10.2",
+      "name": "Interpolated values remain distinguishable",
+      "operation": "valueAt",
+      "input": {
+        "series": {
+          "seriesType": "gauge",
+          "interpolation": "linear",
+          "observations": [
+            {
+              "id": "w1",
+              "kind": "observation",
+              "type": {
+                "id": "example.environment.water-level",
+                "version": "1.0.0"
+              },
+              "subjectId": "river-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "3.00",
+                "unit": "m"
+              }
+            },
+            {
+              "id": "w2",
+              "kind": "observation",
+              "type": {
+                "id": "example.environment.water-level",
+                "version": "1.0.0"
+              },
+              "subjectId": "river-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-11"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "4.00",
+                "unit": "m"
+              }
+            }
+          ]
+        },
+        "at": {
+          "kind": "calendar",
+          "value": "2026-01-06"
+        }
+      },
+      "expected": {
+        "kind": "interpolated",
+        "derived": true,
+        "value": {
+          "kind": "quantity",
+          "value": "3.50000",
+          "unit": "m"
+        }
+      }
+    },
+    {
+      "id": "VAL-010",
+      "section": "10.2",
+      "name": "Without interpolation an unobserved value is unknown",
+      "operation": "valueAt",
+      "input": {
+        "series": {
+          "seriesType": "gauge",
+          "observations": [
+            {
+              "id": "w1",
+              "kind": "observation",
+              "type": {
+                "id": "example.environment.water-level",
+                "version": "1.0.0"
+              },
+              "subjectId": "river-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "3.00",
+                "unit": "m"
+              }
+            }
+          ]
+        },
+        "at": {
+          "kind": "calendar",
+          "value": "2026-06-01"
+        }
+      },
+      "expected": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "VAL-011",
+      "section": "10.2",
+      "name": "Irregular year-level measurements are not interpolated by default",
+      "operation": "valueAtEach",
+      "input": {
+        "series": {
+          "seriesType": "gauge",
+          "observations": [
+            {
+              "id": "h1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2018"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "95",
+                "unit": "cm"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "h2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2020"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "109",
+                "unit": "cm"
+              },
+              "basis": "reported"
+            }
+          ]
+        },
+        "queries": {
+          "2019": {
+            "kind": "unknown"
+          },
+          "2018": {
+            "kind": "possible",
+            "observations": [
+              "h1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "VAL-012",
+      "section": "10.2",
+      "name": "Recorded and projected values are not interpolated together",
+      "operation": "valueAtEach",
+      "input": {
+        "series": {
+          "seriesType": "gauge",
+          "interpolation": "linear",
+          "observations": [
+            {
+              "id": "b1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2025-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "390000",
+                "unit": "1"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "b2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2027-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "359000",
+                "unit": "1"
+              },
+              "basis": "estimated"
+            }
+          ]
+        },
+        "queries": {
+          "2026-01-01": {
+            "kind": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "VAL-013",
+      "section": "10.3",
+      "name": "Incompatible measurement units are detected",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "gauge",
+          "observations": [
+            {
+              "id": "t1",
+              "kind": "observation",
+              "type": {
+                "id": "example.ecology.tree-height",
+                "version": "1.0.0"
+              },
+              "subjectId": "tree-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2020"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "12.5",
+                "unit": "m"
+              }
+            },
+            {
+              "id": "t2",
+              "kind": "observation",
+              "type": {
+                "id": "example.ecology.tree-height",
+                "version": "1.0.0"
+              },
+              "subjectId": "tree-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2021"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "13",
+                "unit": "kg"
+              }
+            }
+          ]
+        },
+        "operation": "maximum"
+      },
+      "expected": {
+        "error": "incompatible-units"
+      }
+    },
+    {
+      "id": "VAL-014",
+      "section": "10.3",
+      "name": "Summing a gauge is refused",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "gauge",
+          "observations": []
+        },
+        "operation": "sum"
+      },
+      "expected": {
+        "error": "aggregation-not-meaningful"
+      }
+    },
+    {
+      "id": "VAL-015",
+      "section": "10.3",
+      "name": "Recorded and projected values are not aggregated together",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "gauge",
+          "observations": [
+            {
+              "id": "b1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2025-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "390000",
+                "unit": "1"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "b2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2027-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "359000",
+                "unit": "1"
+              },
+              "basis": "estimated"
+            }
+          ]
+        },
+        "operation": "mean"
+      },
+      "expected": {
+        "error": "mixed-basis"
+      }
+    },
+    {
+      "id": "VAL-016",
+      "section": "10.3",
+      "name": "A counter reset is detected, not subtracted",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "cumulative",
+          "observations": [
+            {
+              "id": "o1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2020-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "90000",
+                "unit": "km"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "o2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2021-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "120",
+                "unit": "km"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "o3",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2022-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "9120",
+                "unit": "km"
+              },
+              "basis": "reported"
+            }
+          ]
+        },
+        "operation": "difference"
+      },
+      "expected": {
+        "error": "counter-reset"
+      }
+    },
+    {
+      "id": "VAL-017",
+      "section": "10.3",
+      "name": "An explicit restart policy accumulates across a reset",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "cumulative",
+          "observations": [
+            {
+              "id": "o1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2020-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "90000",
+                "unit": "km"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "o2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2021-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "120",
+                "unit": "km"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "o3",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2022-01-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "9120",
+                "unit": "km"
+              },
+              "basis": "reported"
+            }
+          ]
+        },
+        "operation": "difference",
+        "options": {
+          "onReset": "restart"
+        }
+      },
+      "expected": {
+        "value": {
+          "kind": "quantity",
+          "value": "9120",
+          "unit": "km"
+        }
+      }
+    },
+    {
+      "id": "VAL-018",
+      "section": "10.4",
+      "name": "A state holds throughout its stated period and is not carried beyond it",
+      "operation": "valueAtEach",
+      "input": {
+        "series": {
+          "seriesType": "state",
+          "interpolation": "step",
+          "observations": [
+            {
+              "id": "t1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2016-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "level-1"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "t2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "s-1",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "level-2"
+              },
+              "basis": "reported"
+            }
+          ]
+        },
+        "queries": {
+          "2021-06-01": {
+            "kind": "observed",
+            "observations": [
+              "t2"
+            ]
+          },
+          "2020-01-01": {
+            "kind": "observed",
+            "observations": [
+              "t2"
+            ]
+          },
+          "2019": {
+            "kind": "observed",
+            "observations": [
+              "t1"
+            ]
+          },
+          "2020": {
+            "kind": "observed",
+            "observations": [
+              "t2"
+            ]
+          },
+          "2030-01-01": {
+            "kind": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "VAL-019",
+      "section": "10.4",
+      "name": "Separate observations do not establish continuous validity",
+      "operation": "valueAt",
+      "input": {
+        "series": {
+          "seriesType": "state",
+          "observations": [
+            {
+              "id": "s1",
+              "kind": "observation",
+              "type": {
+                "id": "example.in-service",
+                "version": "1.0.0"
+              },
+              "subjectId": "instrument-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2020-06-01"
+                }
+              },
+              "value": {
+                "kind": "boolean",
+                "value": true
+              }
+            },
+            {
+              "id": "s2",
+              "kind": "observation",
+              "type": {
+                "id": "example.in-service",
+                "version": "1.0.0"
+              },
+              "subjectId": "instrument-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-06-01"
+                }
+              },
+              "value": {
+                "kind": "boolean",
+                "value": true
+              }
+            }
+          ]
+        },
+        "at": {
+          "kind": "calendar",
+          "value": "2023-06-01"
+        }
+      },
+      "expected": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "VAL-020",
+      "section": "10.5",
+      "name": "Two different states definitely held at once: a warning; both kept",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.condition",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1,
+                "categories": {
+                  "codes": {
+                    "good": {},
+                    "fair": {},
+                    "poor": {}
+                  }
+                }
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "c1",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              }
+            },
+            {
+              "id": "c2",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2023-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2025-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "poor"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "concurrent-states"
+        ]
+      }
+    },
+    {
+      "id": "VAL-021",
+      "section": "10.5",
+      "name": "Only possibly concurrent states give a possible warning",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.condition",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1,
+                "categories": {
+                  "codes": {
+                    "good": {},
+                    "fair": {},
+                    "poor": {}
+                  }
+                }
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "c1",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "unknown"
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              }
+            },
+            {
+              "id": "c2",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2023-06-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2025-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "poor"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "concurrent-states-possible"
+        ],
+        "absentCodes": [
+          "concurrent-states"
+        ]
+      }
+    },
+    {
+      "id": "VAL-022",
+      "section": "10.5",
+      "name": "The same value from two parties is agreement, not conflict; a party's own correction is excluded",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.condition",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1,
+                "categories": {
+                  "codes": {
+                    "good": {},
+                    "fair": {},
+                    "poor": {}
+                  }
+                }
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "a",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              },
+              "provenance": {
+                "assertedBy": "mei"
+              }
+            },
+            {
+              "id": "b",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2021-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2023-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              },
+              "provenance": {
+                "assertedBy": "jun"
+              }
+            },
+            {
+              "id": "wrong",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2021-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "poor"
+              },
+              "provenance": {
+                "assertedBy": "jun"
+              }
+            },
+            {
+              "id": "fix",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2021-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              },
+              "provenance": {
+                "assertedBy": "jun"
+              },
+              "lineage": [
+                {
+                  "recordId": "wrong",
+                  "relation": "corrects"
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "concurrent-states",
+          "concurrent-states-possible",
+          "concurrency-unevaluated"
+        ]
+      }
+    },
+    {
+      "id": "VAL-023",
+      "section": "10.5",
+      "name": "Plans and reports, and different dimensions, are not compared",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.condition",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1,
+                "categories": {
+                  "codes": {
+                    "good": {},
+                    "fair": {},
+                    "poor": {}
+                  }
+                }
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "now",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              }
+            },
+            {
+              "id": "plan",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "planned",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2021-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "poor"
+              }
+            },
+            {
+              "id": "left",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "fair"
+              },
+              "dimensions": {
+                "side": "left"
+              }
+            },
+            {
+              "id": "right",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "poor"
+              },
+              "dimensions": {
+                "side": "right"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "concurrent-states",
+          "concurrent-states-possible"
+        ]
+      }
+    },
+    {
+      "id": "VAL-024",
+      "section": "10.5",
+      "name": "Comparisons that cannot be made exactly are reported as unsupported, never as no conflict",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.condition",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1,
+                "categories": {
+                  "codes": {
+                    "good": {},
+                    "fair": {},
+                    "poor": {}
+                  }
+                }
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "inherited",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              }
+            },
+            {
+              "id": "explicit",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2021-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "poor"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "complete": false,
+        "codes": [
+          "concurrency-unevaluated"
+        ]
+      }
+    },
+    {
+      "id": "VAL-025",
+      "section": "10.5",
+      "name": "States of one type under different major versions are not compared",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.condition",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1,
+                "categories": {
+                  "codes": {
+                    "good": {},
+                    "fair": {},
+                    "poor": {}
+                  }
+                }
+              }
+            },
+            {
+              "id": "example.things.condition",
+              "version": "2.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1,
+                "categories": {
+                  "codes": {
+                    "good": {},
+                    "fair": {},
+                    "poor": {}
+                  }
+                }
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "v1",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              }
+            },
+            {
+              "id": "v2",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "2.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2021-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "poor"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "complete": false,
+        "codes": [
+          "concurrency-unevaluated"
+        ],
+        "absentCodes": [
+          "concurrent-states"
+        ]
+      }
+    },
+    {
+      "id": "VAL-026",
+      "section": "10.5",
+      "name": "Minor versions of one type are compared: two conditions at once under 1.0.0 and 1.1.0 is reported",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.condition",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            },
+            {
+              "id": "example.things.condition",
+              "version": "1.1.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "car",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "v1",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "good"
+              }
+            },
+            {
+              "id": "v2",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.1.0"
+              },
+              "basis": "reported",
+              "subjectId": "car",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2021-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "poor"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "concurrent-states"
+        ],
+        "absentCodes": [
+          "concurrency-unevaluated"
+        ]
+      }
+    },
+    {
+      "id": "VAL-027",
+      "section": "11",
+      "name": "Geographic precision is preserved",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "g-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.ecology.sighting",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1998"
+                }
+              },
+              "places": [
+                {
+                  "kind": "geometry",
+                  "geometry": {
+                    "type": "Point",
+                    "coordinates": [
+                      -122.1,
+                      37.1
+                    ]
+                  },
+                  "coordinateDecimals": 2,
+                  "role": "centroid",
+                  "uncertaintyMeters": 1500
+                }
+              ]
+            }
+          ],
+          "requiredFeatures": []
+        }
+      },
+      "expected": {
+        "path": "/records/0/places/0/coordinateDecimals",
+        "value": 2
+      }
+    },
+    {
+      "id": "VAL-028",
+      "section": "9.3",
+      "name": "An integer and a decimal of equal value are one value: no concurrency warning",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.setting",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "integer",
+                  "decimal",
+                  "float"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "dial",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "a",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.setting",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "dial",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "integer",
+                "value": "5"
+              },
+              "provenance": {
+                "assertedBy": "mei"
+              }
+            },
+            {
+              "id": "b",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.setting",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "dial",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "decimal",
+                "value": "5.0"
+              },
+              "provenance": {
+                "assertedBy": "jun"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "concurrent-states",
+          "concurrent-states-possible",
+          "concurrency-unevaluated"
+        ]
+      }
+    },
+    {
+      "id": "VAL-029",
+      "section": "9.3",
+      "name": "A float is compared in its shortest decimal form: 0.1 and decimal 0.1 are one value",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.setting",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "integer",
+                  "decimal",
+                  "float"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "dial",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "a",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.setting",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "dial",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "float",
+                "value": 0.1
+              },
+              "provenance": {
+                "assertedBy": "mei"
+              }
+            },
+            {
+              "id": "b",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.setting",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "dial",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "decimal",
+                "value": "0.1"
+              },
+              "provenance": {
+                "assertedBy": "jun"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "concurrent-states",
+          "concurrent-states-possible",
+          "concurrency-unevaluated"
+        ]
+      }
+    },
+    {
+      "id": "VAL-030",
+      "section": "9.3",
+      "name": "Numbers of different kinds and different values are two values at once",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.setting",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "integer",
+                  "decimal",
+                  "float"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "dial",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "a",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.setting",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "dial",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "integer",
+                "value": "5"
+              },
+              "provenance": {
+                "assertedBy": "mei"
+              }
+            },
+            {
+              "id": "b",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.setting",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "dial",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              },
+              "value": {
+                "kind": "decimal",
+                "value": "5.1"
+              },
+              "provenance": {
+                "assertedBy": "jun"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "concurrent-states"
+        ]
+      }
+    },
+    {
+      "id": "VAL-031",
+      "section": "9.5",
+      "name": "Sums of monetary amounts keep their currency",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "delta",
+          "observations": [
+            {
+              "id": "o1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "shop",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "100.00",
+                "currency": "EUR"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "o2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "shop",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-02-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "50.50",
+                "currency": "EUR"
+              },
+              "basis": "reported"
+            }
+          ]
+        },
+        "operation": "sum"
+      },
+      "expected": {
+        "value": {
+          "kind": "money",
+          "value": "150.50",
+          "currency": "EUR"
+        }
+      }
+    },
+    {
+      "id": "VAL-032",
+      "section": "9.5",
+      "name": "Amounts in different currencies are never combined",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "delta",
+          "observations": [
+            {
+              "id": "o1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "shop",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "100",
+                "currency": "EUR"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "o2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "shop",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-02-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "50",
+                "currency": "USD"
+              },
+              "basis": "reported"
+            }
+          ]
+        },
+        "operation": "sum"
+      },
+      "expected": {
+        "error": "incompatible-currency"
+      }
+    },
+    {
+      "id": "VAL-033",
+      "section": "9.5",
+      "name": "Monetary amounts are not combined with plain numbers",
+      "operation": "aggregate",
+      "input": {
+        "series": {
+          "seriesType": "delta",
+          "observations": [
+            {
+              "id": "o1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "shop",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-01"
+                }
+              },
+              "value": {
+                "kind": "money",
+                "value": "100",
+                "currency": "EUR"
+              },
+              "basis": "reported"
+            },
+            {
+              "id": "o2",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "shop",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-02-01"
+                }
+              },
+              "value": {
+                "kind": "decimal",
+                "value": "50"
+              },
+              "basis": "reported"
+            }
+          ]
+        },
+        "operation": "maximum"
+      },
+      "expected": {
+        "error": "incompatible-currency"
+      }
+    }
+  ]
+}

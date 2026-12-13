@@ -1,0 +1,471 @@
+{
+  "environment": {
+    "date": "2026-12-08T23:14:03.313Z",
+    "cpu": "Apple M1 Pro",
+    "cores": 10,
+    "memoryGB": 32,
+    "node": "v24.23.0",
+    "note": "Served from memory through Playwright request interception: transfer time excludes the network; compressed sizes are reported for network estimates."
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "records": 1000,
+      "transfer": 11.2,
+      "bytes": 498912,
+      "parse": 1.3,
+      "readDataset": 2,
+      "validation": 39.9,
+      "preparation": 8.5,
+      "extents": 779,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 0.6,
+          "p95": 0.9,
+          "p99": 1.7,
+          "max": 2
+        },
+        "render": {
+          "n": 101,
+          "p50": 0.4,
+          "p95": 1,
+          "p99": 1.3,
+          "max": 9.3
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "records": 10000,
+      "transfer": 69.2,
+      "bytes": 4912532,
+      "parse": 12,
+      "readDataset": 11.1,
+      "validation": 62.7,
+      "preparation": 56.1,
+      "extents": 7835,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 5.3,
+          "p95": 6.4,
+          "p99": 9.3,
+          "max": 13.1
+        },
+        "render": {
+          "n": 101,
+          "p50": 1.4,
+          "p95": 1.7,
+          "p99": 2.4,
+          "max": 5.9
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "records": 100000,
+      "transfer": 622.7,
+      "bytes": 49450674,
+      "parse": 103.5,
+      "readDataset": 119.8,
+      "validation": 565,
+      "preparation": 490.4,
+      "extents": 77972,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 64.8,
+          "p95": 71.4,
+          "p99": 82.5,
+          "max": 105.2
+        },
+        "render": {
+          "n": 101,
+          "p50": 1.5,
+          "p95": 1.7,
+          "p99": 1.7,
+          "max": 1.8
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "scenario": "personal 10k + public 100k layer",
+      "transfer": {
+        "personal": {
+          "bytes": 4942150,
+          "gzipBytes": 252209
+        },
+        "public": {
+          "bytes": 49458017,
+          "gzipBytes": 2536542
+        }
+      },
+      "personal": {
+        "bytes": 4942150,
+        "transfer": 60.2,
+        "parse": 11.1,
+        "readDataset": 10.3,
+        "validation": 51.7,
+        "preparation": 53.6,
+        "extents": 7806
+      },
+      "public": {
+        "bytes": 49458017,
+        "transfer": 585.3,
+        "parse": 105.8,
+        "readDataset": 105.9,
+        "preparation": 493.4,
+        "extents": 78131
+      },
+      "personalOnly": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 6,
+          "p95": 7.3,
+          "p99": 8,
+          "max": 14.1
+        },
+        "render": {
+          "n": 101,
+          "p50": 1.3,
+          "p95": 1.4,
+          "p99": 1.5,
+          "max": 1.5
+        }
+      },
+      "withPublicLayer": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 75.1,
+          "p95": 80.7,
+          "p99": 87.2,
+          "max": 119.3
+        },
+        "render": {
+          "n": 101,
+          "p50": 1.5,
+          "p95": 1.8,
+          "p99": 2,
+          "max": 2.4
+        }
+      }
+    },
+    {
+      "browser": "chromium (4× CPU slowdown, mobile proxy)",
+      "version": "159.0.8154.6",
+      "records": 1000,
+      "transfer": 13,
+      "bytes": 498912,
+      "parse": 5.1,
+      "readDataset": 5,
+      "validation": 94.5,
+      "preparation": 32.2,
+      "extents": 779,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 2.5,
+          "p95": 3.7,
+          "p99": 4.1,
+          "max": 8.6
+        },
+        "render": {
+          "n": 101,
+          "p50": 2,
+          "p95": 3.7,
+          "p99": 4.2,
+          "max": 19.6
+        }
+      }
+    },
+    {
+      "browser": "chromium (4× CPU slowdown, mobile proxy)",
+      "version": "159.0.8154.6",
+      "records": 10000,
+      "transfer": 72.3,
+      "bytes": 4912532,
+      "parse": 50.9,
+      "readDataset": 45.8,
+      "validation": 271.6,
+      "preparation": 234.1,
+      "extents": 7835,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 25.9,
+          "p95": 29.9,
+          "p99": 32.4,
+          "max": 51.1
+        },
+        "render": {
+          "n": 101,
+          "p50": 6.2,
+          "p95": 7.7,
+          "p99": 9.2,
+          "max": 11.8
+        }
+      }
+    },
+    {
+      "browser": "chromium (4× CPU slowdown, mobile proxy)",
+      "version": "159.0.8154.6",
+      "records": 100000,
+      "transfer": 650.5,
+      "bytes": 49450674,
+      "parse": 432.9,
+      "readDataset": 502,
+      "validation": 2808,
+      "preparation": 2405,
+      "extents": 77972,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 331.1,
+          "p95": 402.5,
+          "p99": 417.8,
+          "max": 499.4
+        },
+        "render": {
+          "n": 101,
+          "p50": 6.3,
+          "p95": 9.2,
+          "p99": 23.8,
+          "max": 35.2
+        }
+      }
+    },
+    {
+      "browser": "chromium (4× CPU slowdown, mobile proxy)",
+      "version": "159.0.8154.6",
+      "scenario": "personal 10k + public 100k layer",
+      "transfer": {
+        "personal": {
+          "bytes": 4942150,
+          "gzipBytes": 252209
+        },
+        "public": {
+          "bytes": 49458017,
+          "gzipBytes": 2536542
+        }
+      },
+      "personal": {
+        "bytes": 4942150,
+        "transfer": 89.7,
+        "parse": 60.9,
+        "readDataset": 55.3,
+        "validation": 273.7,
+        "preparation": 278.5,
+        "extents": 7806
+      },
+      "public": {
+        "bytes": 49458017,
+        "transfer": 809.4,
+        "parse": 519.3,
+        "readDataset": 546.6,
+        "preparation": 2606.4,
+        "extents": 78131
+      },
+      "personalOnly": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 40.9,
+          "p95": 49.3,
+          "p99": 51.7,
+          "max": 52.6
+        },
+        "render": {
+          "n": 101,
+          "p50": 7.5,
+          "p95": 18.1,
+          "p99": 32.5,
+          "max": 32.8
+        }
+      },
+      "withPublicLayer": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 405.2,
+          "p95": 482.7,
+          "p99": 495.8,
+          "max": 497.8
+        },
+        "render": {
+          "n": 101,
+          "p50": 8.3,
+          "p95": 11.8,
+          "p99": 21.1,
+          "max": 36.4
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "records": 1000,
+      "transfer": 15,
+      "bytes": 498912,
+      "parse": 1,
+      "readDataset": 1,
+      "validation": 24,
+      "preparation": 9,
+      "extents": 779,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 0,
+          "p95": 1,
+          "p99": 2,
+          "max": 3
+        },
+        "render": {
+          "n": 101,
+          "p50": 1,
+          "p95": 4,
+          "p99": 5,
+          "max": 5
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "records": 10000,
+      "transfer": 142,
+      "bytes": 4912532,
+      "parse": 7,
+      "readDataset": 6,
+      "validation": 61,
+      "preparation": 62,
+      "extents": 7835,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 4,
+          "p95": 5,
+          "p99": 10,
+          "max": 11
+        },
+        "render": {
+          "n": 101,
+          "p50": 10,
+          "p95": 11,
+          "p99": 11,
+          "max": 11
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "records": 100000,
+      "transfer": 1144,
+      "bytes": 49450674,
+      "parse": 98,
+      "readDataset": 97,
+      "validation": 716,
+      "preparation": 643,
+      "extents": 77972,
+      "navigation": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 47,
+          "p95": 54,
+          "p99": 58,
+          "max": 87
+        },
+        "render": {
+          "n": 101,
+          "p50": 10,
+          "p95": 11,
+          "p99": 12,
+          "max": 12
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "scenario": "personal 10k + public 100k layer",
+      "transfer": {
+        "personal": {
+          "bytes": 4942150,
+          "gzipBytes": 252209
+        },
+        "public": {
+          "bytes": 49458017,
+          "gzipBytes": 2536542
+        }
+      },
+      "personal": {
+        "bytes": 4942150,
+        "transfer": 119,
+        "parse": 7,
+        "readDataset": 6,
+        "validation": 47,
+        "preparation": 54,
+        "extents": 7806
+      },
+      "public": {
+        "bytes": 49458017,
+        "transfer": 1107,
+        "parse": 81,
+        "readDataset": 84,
+        "preparation": 612,
+        "extents": 78131
+      },
+      "personalOnly": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 4,
+          "p95": 5,
+          "p99": 8,
+          "max": 8
+        },
+        "render": {
+          "n": 101,
+          "p50": 10,
+          "p95": 11,
+          "p99": 11,
+          "max": 11
+        }
+      },
+      "withPublicLayer": {
+        "years": 101,
+        "evaluate": {
+          "n": 101,
+          "p50": 56,
+          "p95": 65,
+          "p99": 73,
+          "max": 98
+        },
+        "render": {
+          "n": 101,
+          "p50": 10,
+          "p95": 11,
+          "p99": 12,
+          "max": 13
+        }
+      }
+    }
+  ]
+}

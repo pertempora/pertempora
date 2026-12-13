@@ -1,0 +1,2924 @@
+{
+  "specificationVersion": "0.0.1",
+  "description": "Positions, tolerance, extents, boundaries, calendars, temporal operations, empty intervals and calendar age (SPEC §5, §14). Each case names the section it tests, an abstract operation, its input and the expected result. Truth values are definite, impossible, possible or indeterminate.",
+  "cases": [
+    {
+      "id": "TIME-001",
+      "section": "5.1",
+      "name": "Partial dates survive round-trip serialization",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "occ-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.history.expedition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1986"
+                }
+              }
+            },
+            {
+              "id": "occ-2",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.history.expedition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1986-09"
+                }
+              }
+            }
+          ],
+          "requiredFeatures": []
+        }
+      }
+    },
+    {
+      "id": "TIME-002",
+      "section": "5.1",
+      "name": "A partial date is not silently made precise",
+      "operation": "bounds",
+      "input": {
+        "value": {
+          "kind": "calendar",
+          "value": "2024-02"
+        }
+      },
+      "expected": {
+        "earliest": "2024-02-01",
+        "latest": "2024-02-29"
+      }
+    },
+    {
+      "id": "TIME-003",
+      "section": "5.2",
+      "name": "An approximate position without bounds is indeterminate",
+      "operation": "contains",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1900"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2000"
+            }
+          }
+        },
+        "position": {
+          "kind": "approximate",
+          "position": {
+            "kind": "calendar",
+            "value": "1950"
+          }
+        }
+      },
+      "expected": "indeterminate"
+    },
+    {
+      "id": "TIME-004",
+      "section": "5.2",
+      "name": "A stated tolerance narrows results; without one the position stays indeterminate",
+      "operation": "evaluateEach",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1900-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2000-01-01"
+            }
+          }
+        },
+        "queries": [
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "approximate",
+              "position": {
+                "kind": "calendar",
+                "value": "1950"
+              }
+            },
+            "expected": "indeterminate"
+          },
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "approximate",
+              "position": {
+                "kind": "calendar",
+                "value": "1950"
+              },
+              "tolerance": {
+                "amount": "P5Y"
+              }
+            },
+            "expected": "definite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-005",
+      "section": "5.2",
+      "name": "Tolerances keep calendar-relative units through round trip",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "o1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "approximate",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1950"
+                  },
+                  "tolerance": {
+                    "amount": "P5Y"
+                  }
+                }
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "path": "/records/0/time/position/tolerance/amount",
+        "value": "P5Y"
+      }
+    },
+    {
+      "id": "TIME-006",
+      "section": "5.2",
+      "name": "Calendar-relative tolerance resolves missing month days to the month's last day",
+      "operation": "boundsEach",
+      "input": {
+        "positions": [
+          {
+            "position": {
+              "kind": "approximate",
+              "position": {
+                "kind": "calendar",
+                "value": "2001-03-31"
+              },
+              "tolerance": {
+                "amount": "P1M"
+              }
+            },
+            "expected": {
+              "earliest": "2001-02-28",
+              "latest": "2001-04-30"
+            }
+          },
+          {
+            "position": {
+              "kind": "approximate",
+              "position": {
+                "kind": "calendar",
+                "value": "2000-02-29"
+              },
+              "tolerance": {
+                "amount": "P1Y"
+              }
+            },
+            "expected": {
+              "earliest": "1999-02-28",
+              "latest": "2001-02-28"
+            }
+          },
+          {
+            "position": {
+              "kind": "approximate",
+              "position": {
+                "kind": "calendar",
+                "value": "1950"
+              },
+              "tolerance": {
+                "amount": "P5Y"
+              }
+            },
+            "expected": {
+              "earliest": "1945-01-01",
+              "latest": "1955-12-31"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-007",
+      "section": "5.2",
+      "name": "Tolerance and between assertions with equal bounds remain distinct",
+      "operation": "distinctWithEqualBounds",
+      "input": {
+        "a": {
+          "kind": "approximate",
+          "position": {
+            "kind": "calendar",
+            "value": "1950"
+          },
+          "tolerance": {
+            "amount": "P5Y"
+          }
+        },
+        "b": {
+          "kind": "between",
+          "earliest": {
+            "kind": "calendar",
+            "value": "1945"
+          },
+          "latest": {
+            "kind": "calendar",
+            "value": "1955"
+          }
+        }
+      },
+      "expected": {
+        "bounds": {
+          "earliest": "1945-01-01",
+          "latest": "1955-12-31"
+        },
+        "equalRepresentations": false
+      }
+    },
+    {
+      "id": "TIME-008",
+      "section": "5.2",
+      "name": "A tolerance with distributional members is invalid",
+      "operation": "validatePosition",
+      "input": {
+        "position": {
+          "kind": "approximate",
+          "position": {
+            "kind": "calendar",
+            "value": "1950"
+          },
+          "tolerance": {
+            "amount": "P5Y",
+            "distribution": "normal",
+            "confidence": 0.95
+          }
+        }
+      },
+      "expected": {
+        "error": "invalid-tolerance"
+      }
+    },
+    {
+      "id": "TIME-009",
+      "section": "5.2",
+      "name": "Tolerance provenance is preserved independently of the record's",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "o2",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "approximate",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1950"
+                  },
+                  "tolerance": {
+                    "amount": "P5Y",
+                    "provenance": {
+                      "assertedBy": "archivist-1",
+                      "sourceIds": [
+                        "catalogue-1987"
+                      ]
+                    }
+                  }
+                }
+              },
+              "provenance": {
+                "assertedBy": "photographer-notes"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "path": "/records/0/time/position/tolerance/provenance/assertedBy",
+        "value": "archivist-1"
+      }
+    },
+    {
+      "id": "TIME-010",
+      "section": "5.3",
+      "name": "An uncertain occurrence window is not a duration",
+      "operation": "duration",
+      "input": {
+        "extent": {
+          "kind": "window",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1800"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1950"
+            },
+            "inclusive": true
+          }
+        }
+      },
+      "expected": {
+        "kind": "not-a-duration"
+      }
+    },
+    {
+      "id": "TIME-011",
+      "section": "5.3",
+      "name": "An interval with the same boundaries is a duration",
+      "operation": "duration",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1800-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1951-01-01"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "duration",
+        "unit": "day",
+        "minimum": 55151,
+        "maximum": 55151
+      }
+    },
+    {
+      "id": "TIME-012",
+      "section": "5.3",
+      "name": "An occurrence sometime in a year",
+      "operation": "intersectsEach",
+      "input": {
+        "extent": {
+          "kind": "point",
+          "position": {
+            "kind": "calendar",
+            "value": "2020"
+          }
+        },
+        "against": {
+          "march": {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2020-03-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2020-04-01"
+              }
+            }
+          },
+          "year": {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2020-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2021-01-01"
+              }
+            }
+          },
+          "following-year": {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2021-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2022-01-01"
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "march": "possible",
+        "year": "definite",
+        "following-year": "impossible"
+      }
+    },
+    {
+      "id": "TIME-013",
+      "section": "5.4",
+      "name": "An unknown end is not an unbounded end",
+      "operation": "contains",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020"
+            }
+          },
+          "end": {
+            "kind": "unknown"
+          }
+        },
+        "position": {
+          "kind": "calendar",
+          "value": "2050-06-01"
+        }
+      },
+      "expected": "possible"
+    },
+    {
+      "id": "TIME-014",
+      "section": "5.4",
+      "name": "An unbounded end imposes no constraint",
+      "operation": "contains",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020"
+            }
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        },
+        "position": {
+          "kind": "calendar",
+          "value": "2050-06-01"
+        }
+      },
+      "expected": "definite"
+    },
+    {
+      "id": "TIME-015",
+      "section": "5.4",
+      "name": "An unknown end has no infinite maximum duration",
+      "operation": "duration",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020-01-01"
+            }
+          },
+          "end": {
+            "kind": "unknown"
+          }
+        }
+      },
+      "expected": {
+        "kind": "duration",
+        "unit": "day",
+        "minimum": 1,
+        "maximum": "unknown"
+      }
+    },
+    {
+      "id": "TIME-016",
+      "section": "5.4",
+      "name": "Year-precision boundaries are not silently aligned to January 1",
+      "operation": "intersects",
+      "input": {
+        "a": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2000"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2010"
+            }
+          }
+        },
+        "b": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2010"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020"
+            }
+          }
+        }
+      },
+      "expected": "possible"
+    },
+    {
+      "id": "TIME-017",
+      "section": "5.4",
+      "name": "Uncertain start, exact exclusive end",
+      "operation": "containsEach",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "2000-01-01"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "2005-01-01"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2015-01-01"
+            }
+          }
+        },
+        "positions": {
+          "1999-01-01": "impossible",
+          "2003-01-01": "possible",
+          "2005-01-01": "definite",
+          "2014-12-31": "definite",
+          "2015-01-01": "impossible"
+        }
+      }
+    },
+    {
+      "id": "TIME-018",
+      "section": "5.4",
+      "name": "An unknown end that includes a position holds definitely at that position",
+      "operation": "evaluateEach",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1980-01-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-31"
+            }
+          }
+        },
+        "queries": [
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-12-31"
+            },
+            "expected": "definite"
+          },
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "calendar",
+              "value": "2027-06-01"
+            },
+            "expected": "possible"
+          },
+          {
+            "operation": "covers",
+            "period": {
+              "kind": "calendar",
+              "value": "2026"
+            },
+            "expected": "definite"
+          },
+          {
+            "operation": "overlaps",
+            "period": {
+              "kind": "calendar",
+              "value": "2030"
+            },
+            "expected": "possible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-019",
+      "section": "5.4",
+      "name": "An included position establishes no maximum duration",
+      "operation": "duration",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1980-01-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-31"
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "duration",
+        "unit": "day",
+        "minimum": 17167,
+        "maximum": "unknown"
+      }
+    },
+    {
+      "id": "TIME-020",
+      "section": "5.4",
+      "name": "An included position incompatible with the other boundary is rejected",
+      "operation": "validateExtent",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2030-01-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-31"
+            }
+          }
+        }
+      },
+      "expected": {
+        "error": "invalid-interval"
+      }
+    },
+    {
+      "id": "TIME-021",
+      "section": "5.4",
+      "name": "Inclusion of an imprecise position does not establish coverage of the period",
+      "operation": "evaluateEach",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1980-01-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026"
+            }
+          }
+        },
+        "queries": [
+          {
+            "operation": "overlaps",
+            "period": {
+              "kind": "calendar",
+              "value": "2026"
+            },
+            "expected": "definite"
+          },
+          {
+            "operation": "covers",
+            "period": {
+              "kind": "calendar",
+              "value": "2026"
+            },
+            "expected": "possible"
+          },
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-12-31"
+            },
+            "expected": "possible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-022",
+      "section": "5.4",
+      "name": "A represented current state does not advance with evaluation time",
+      "operation": "evaluateEach",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020-01-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-07"
+            }
+          }
+        },
+        "context": {
+          "evaluationDate": "2040-01-01"
+        },
+        "queries": [
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "calendar",
+              "value": "2040-01-01"
+            },
+            "expected": "possible"
+          },
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-12-07"
+            },
+            "expected": "definite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-023",
+      "section": "5.5",
+      "name": "Impossible calendar dates are rejected (non-leap February 29)",
+      "operation": "contains",
+      "input": {
+        "extent": {
+          "kind": "unknown"
+        },
+        "position": {
+          "kind": "calendar",
+          "value": "2023-02-29"
+        }
+      },
+      "expected": {
+        "error": "invalid-calendar-date"
+      }
+    },
+    {
+      "id": "TIME-024",
+      "section": "5.5",
+      "name": "Leap-year February 29 is accepted",
+      "operation": "contains",
+      "input": {
+        "extent": {
+          "kind": "point",
+          "position": {
+            "kind": "calendar",
+            "value": "2024-02"
+          }
+        },
+        "position": {
+          "kind": "calendar",
+          "value": "2024-02-29"
+        }
+      },
+      "expected": "possible"
+    },
+    {
+      "id": "TIME-025",
+      "section": "5.5",
+      "name": "Local dates are not silently converted into instants",
+      "operation": "compare",
+      "input": {
+        "a": {
+          "kind": "calendar",
+          "value": "2026-01-01"
+        },
+        "b": {
+          "kind": "instant",
+          "value": "2026-01-01T03:00:00Z"
+        }
+      },
+      "expected": {
+        "before": "indeterminate",
+        "equal": "indeterminate",
+        "after": "indeterminate"
+      }
+    },
+    {
+      "id": "TIME-026",
+      "section": "5.5",
+      "name": "With an explicit time zone, a civil date and an instant can be compared",
+      "operation": "compare",
+      "input": {
+        "a": {
+          "kind": "calendar",
+          "value": "2026-01-01"
+        },
+        "b": {
+          "kind": "instant",
+          "value": "2026-01-01T03:00:00Z"
+        },
+        "context": {
+          "timeZone": "America/Los_Angeles"
+        }
+      },
+      "expected": {
+        "before": "impossible",
+        "equal": "impossible",
+        "after": "definite"
+      }
+    },
+    {
+      "id": "TIME-027",
+      "section": "5.6",
+      "name": "Adjacent half-open intervals do not overlap",
+      "operation": "intersects",
+      "input": {
+        "a": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-02-01"
+            }
+          }
+        },
+        "b": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-02-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-03-01"
+            }
+          }
+        }
+      },
+      "expected": "impossible"
+    },
+    {
+      "id": "TIME-028",
+      "section": "5.6",
+      "name": "Exact interval intersections are symmetric",
+      "operation": "intersectionSymmetric",
+      "input": {
+        "a": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-01-10"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-02-20"
+            }
+          }
+        },
+        "b": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-02-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-03-01"
+            }
+          }
+        }
+      },
+      "expected": {
+        "truth": "definite",
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-02-01"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-02-20"
+            },
+            "inclusive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "TIME-029",
+      "section": "5.6",
+      "name": "Exact overlap of period-aligned intervals",
+      "operation": "intersection",
+      "input": {
+        "a": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2000-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2010-01-01"
+            }
+          }
+        },
+        "b": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2005-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2015-01-01"
+            }
+          }
+        }
+      },
+      "expected": {
+        "truth": "definite",
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2005-01-01"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2010-01-01"
+            },
+            "inclusive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "TIME-030",
+      "section": "14.1",
+      "name": "Contains, Overlaps and Covers give distinct results for one year-precision query",
+      "operation": "evaluateEach",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-03-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-09-01"
+            }
+          }
+        },
+        "queries": [
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "calendar",
+              "value": "2026"
+            },
+            "expected": "possible"
+          },
+          {
+            "operation": "overlaps",
+            "period": {
+              "kind": "calendar",
+              "value": "2026"
+            },
+            "expected": "definite"
+          },
+          {
+            "operation": "covers",
+            "period": {
+              "kind": "calendar",
+              "value": "2026"
+            },
+            "expected": "impossible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-031",
+      "section": "14.2",
+      "name": "Invalid intervals are rejected explicitly",
+      "operation": "intersects",
+      "input": {
+        "a": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-03-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-01-01"
+            }
+          }
+        },
+        "b": {
+          "kind": "unknown"
+        }
+      },
+      "expected": {
+        "error": "invalid-interval"
+      }
+    },
+    {
+      "id": "TIME-032",
+      "section": "14.2",
+      "name": "Uncertainty is preserved during intersection",
+      "operation": "intersection",
+      "input": {
+        "a": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "1900"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "1910"
+              }
+            }
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        },
+        "b": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1905-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1920-01-01"
+            }
+          }
+        }
+      },
+      "expected": {
+        "truth": "definite",
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "1905-01-01"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "1910-12-31"
+              }
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1920-01-01"
+            },
+            "inclusive": false
+          }
+        },
+        "definite": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1910-12-31"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1920-01-01"
+            },
+            "inclusive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "TIME-033",
+      "section": "14.2",
+      "name": "Reasoning without false certainty",
+      "operation": "containsEach",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "1900"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "1910"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "1970"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "1980"
+              }
+            }
+          }
+        },
+        "positions": {
+          "1890": "impossible",
+          "1905": "possible",
+          "1950": "definite",
+          "1975": "possible",
+          "1990": "impossible"
+        }
+      }
+    },
+    {
+      "id": "TIME-034",
+      "section": "14.3",
+      "name": "A zero-length interval is the empty set in comparisons: it contains and overlaps nothing, and lies within anything",
+      "operation": "evaluateEach",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-06-03"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-06-03"
+            }
+          }
+        },
+        "queries": [
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-06-03"
+            },
+            "expected": "impossible"
+          },
+          {
+            "operation": "overlaps",
+            "period": {
+              "kind": "calendar",
+              "value": "2024-06"
+            },
+            "expected": "impossible"
+          },
+          {
+            "operation": "within",
+            "period": {
+              "kind": "calendar",
+              "value": "2024-06"
+            },
+            "expected": "definite"
+          },
+          {
+            "operation": "covers",
+            "period": {
+              "kind": "calendar",
+              "value": "2024-06-03"
+            },
+            "expected": "impossible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-035",
+      "section": "14.3",
+      "name": "A day and a zero-length interval on that day share no moment",
+      "operation": "intersects",
+      "input": {
+        "a": {
+          "kind": "point",
+          "position": {
+            "kind": "calendar",
+            "value": "2024-06-03"
+          }
+        },
+        "b": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-06-03"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-06-03"
+            }
+          }
+        }
+      },
+      "expected": "impossible"
+    },
+    {
+      "id": "TIME-036",
+      "section": "14.3",
+      "name": "A zero-length interval is still invalid as data",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "o",
+              "kind": "occurrence",
+              "basis": "reported",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-06-03"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-06-03"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "invalid-interval@o"
+        ]
+      }
+    },
+    {
+      "id": "TIME-037",
+      "section": "14.3",
+      "name": "A reversed interval (ending before it starts) is a data error in comparisons too",
+      "operation": "intersects",
+      "input": {
+        "a": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-03-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-01-01"
+            }
+          }
+        },
+        "b": {
+          "kind": "unknown"
+        }
+      },
+      "expected": {
+        "error": "invalid-interval"
+      }
+    },
+    {
+      "id": "TIME-038",
+      "section": "14.6",
+      "name": "Derived values remain distinguishable from observations",
+      "operation": "calendarAge",
+      "input": {
+        "at": {
+          "kind": "calendar",
+          "value": "2001-02-28"
+        },
+        "leapDay": "march-1",
+        "origin": {
+          "kind": "calendar",
+          "value": "2000-02-29"
+        }
+      },
+      "expected": {
+        "derived": true,
+        "value": {
+          "minimum": 0,
+          "maximum": 0,
+          "begun": "definite"
+        }
+      }
+    },
+    {
+      "id": "TIME-039",
+      "section": "14.6",
+      "name": "Leap-day convention is explicit",
+      "operation": "calendarAge",
+      "input": {
+        "at": {
+          "kind": "calendar",
+          "value": "2001-02-28"
+        },
+        "leapDay": "february-28",
+        "origin": {
+          "kind": "calendar",
+          "value": "2000-02-29"
+        }
+      },
+      "expected": {
+        "derived": true,
+        "value": {
+          "minimum": 1,
+          "maximum": 1,
+          "begun": "definite"
+        }
+      }
+    },
+    {
+      "id": "TIME-040",
+      "section": "14.6",
+      "name": "Age under uncertain birth is a range",
+      "operation": "calendarAge",
+      "input": {
+        "at": {
+          "kind": "calendar",
+          "value": "2025-09-15"
+        },
+        "leapDay": "march-1",
+        "origin": {
+          "kind": "calendar",
+          "value": "2018-09"
+        }
+      },
+      "expected": {
+        "derived": true,
+        "value": {
+          "minimum": 6,
+          "maximum": 7,
+          "begun": "definite"
+        }
+      }
+    },
+    {
+      "id": "TIME-041",
+      "section": "14.6",
+      "name": "Age from a year-only birth is a range, never an invented birthday",
+      "operation": "calendarAge",
+      "input": {
+        "at": {
+          "kind": "calendar",
+          "value": "2038"
+        },
+        "leapDay": "march-1",
+        "origin": {
+          "kind": "calendar",
+          "value": "1954"
+        }
+      },
+      "expected": {
+        "derived": true,
+        "value": {
+          "minimum": 83,
+          "maximum": 84,
+          "begun": "definite"
+        }
+      }
+    },
+    {
+      "id": "TIME-042",
+      "section": "14.6",
+      "name": "Age during a year spans the birthday",
+      "operation": "calendarAge",
+      "input": {
+        "at": {
+          "kind": "calendar",
+          "value": "2006"
+        },
+        "leapDay": "march-1",
+        "origin": {
+          "kind": "calendar",
+          "value": "1986-06"
+        }
+      },
+      "expected": {
+        "derived": true,
+        "value": {
+          "minimum": 19,
+          "maximum": 20,
+          "begun": "definite"
+        }
+      }
+    },
+    {
+      "id": "TIME-043",
+      "section": "14.6",
+      "name": "No age before birth",
+      "operation": "calendarAge",
+      "input": {
+        "at": {
+          "kind": "calendar",
+          "value": "1980"
+        },
+        "leapDay": "march-1",
+        "origin": {
+          "kind": "calendar",
+          "value": "1986-06"
+        }
+      },
+      "expected": {
+        "derived": true,
+        "value": {
+          "begun": "impossible"
+        }
+      }
+    },
+    {
+      "id": "TIME-044",
+      "section": "14.6",
+      "name": "Calendar age is domain-independent: completed years since any beginning",
+      "operation": "calendarAge",
+      "input": {
+        "origin": {
+          "kind": "calendar",
+          "value": "1931"
+        },
+        "at": {
+          "kind": "calendar",
+          "value": "2026-12-08"
+        },
+        "leapDay": "march-1"
+      },
+      "expected": {
+        "derived": true,
+        "value": {
+          "begun": "definite",
+          "minimum": 94,
+          "maximum": 95
+        }
+      }
+    },
+    {
+      "id": "TIME-045",
+      "section": "14.7",
+      "name": "Over a period, one extent: some moment is Overlaps, every moment is Covers",
+      "operation": "holdsDuringEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2000-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2005-01-01"
+              }
+            }
+          }
+        ],
+        "queries": [
+          {
+            "period": "2003",
+            "mode": "some",
+            "result": "definite"
+          },
+          {
+            "period": "2003",
+            "mode": "every",
+            "result": "definite"
+          },
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2000-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2007-01-01"
+                }
+              }
+            },
+            "mode": "some",
+            "result": "definite"
+          },
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2000-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2007-01-01"
+                }
+              }
+            },
+            "mode": "every",
+            "result": "impossible"
+          },
+          {
+            "period": "2006",
+            "mode": "some",
+            "result": "impossible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-046",
+      "section": "14.7",
+      "name": "A discontinuous validity does not hold throughout a period that spans its gap",
+      "operation": "holdsDuringEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2000-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2005-01-01"
+              }
+            }
+          },
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2006-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2010-01-01"
+              }
+            }
+          }
+        ],
+        "queries": [
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2009-01-01"
+                }
+              }
+            },
+            "mode": "every",
+            "result": "impossible"
+          },
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2009-01-01"
+                }
+              }
+            },
+            "mode": "some",
+            "result": "definite"
+          },
+          {
+            "period": "2005",
+            "mode": "some",
+            "result": "impossible"
+          },
+          {
+            "period": "2007",
+            "mode": "every",
+            "result": "definite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-047",
+      "section": "14.7",
+      "name": "Extents whose certain spans meet cover a period together: definite",
+      "operation": "holdsDuringEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2000-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2005-01-01"
+              }
+            }
+          },
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2005-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2010-01-01"
+              }
+            }
+          }
+        ],
+        "queries": [
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2009-01-01"
+                }
+              }
+            },
+            "mode": "every",
+            "result": "definite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-048",
+      "section": "14.7",
+      "name": "Extents that meet only at independent uncertain boundaries cover a period possibly, never definitely",
+      "operation": "holdsDuringEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2000-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "between",
+                "earliest": {
+                  "kind": "calendar",
+                  "value": "2004-01-01"
+                },
+                "latest": {
+                  "kind": "calendar",
+                  "value": "2006-01-01"
+                }
+              }
+            }
+          },
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "between",
+                "earliest": {
+                  "kind": "calendar",
+                  "value": "2004-01-01"
+                },
+                "latest": {
+                  "kind": "calendar",
+                  "value": "2006-01-01"
+                }
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2010-01-01"
+              }
+            }
+          }
+        ],
+        "queries": [
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2009-01-01"
+                }
+              }
+            },
+            "mode": "every",
+            "result": "possible"
+          },
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2009-01-01"
+                }
+              }
+            },
+            "mode": "some",
+            "result": "definite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-049",
+      "section": "14.7",
+      "name": "A date known to the year is one unknown day: possible in its month, never throughout its year, definite within its decade",
+      "operation": "holdsDuringEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "point",
+            "position": {
+              "kind": "calendar",
+              "value": "1995"
+            }
+          }
+        ],
+        "queries": [
+          {
+            "period": "1995-03",
+            "mode": "some",
+            "result": "possible"
+          },
+          {
+            "period": "1995",
+            "mode": "every",
+            "result": "impossible"
+          },
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1990-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2000-01-01"
+                }
+              }
+            },
+            "mode": "some",
+            "result": "definite"
+          },
+          {
+            "period": "1995",
+            "mode": "some",
+            "result": "definite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-050",
+      "section": "14.7",
+      "name": "Over a later period, an unknown end is possible and an unbounded end is definite",
+      "operation": "holdsDuringEach",
+      "input": {
+        "sets": [
+          {
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "unknown"
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": "2030",
+                "mode": "every",
+                "result": "possible"
+              },
+              {
+                "period": "2030",
+                "mode": "some",
+                "result": "possible"
+              }
+            ]
+          },
+          {
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "unbounded"
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": "2030",
+                "mode": "every",
+                "result": "definite"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-051",
+      "section": "14.7",
+      "name": "Unrecorded validity, and an instant against a calendar period without a time zone, are indeterminate",
+      "operation": "holdsDuringEach",
+      "input": {
+        "sets": [
+          {
+            "validity": [],
+            "queries": [
+              {
+                "period": "2026",
+                "mode": "some",
+                "result": "indeterminate"
+              },
+              {
+                "period": "2026",
+                "mode": "every",
+                "result": "indeterminate"
+              }
+            ]
+          },
+          {
+            "validity": [
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "instant",
+                  "value": "2026-01-01T03:00:00Z"
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": "2026-01-01",
+                "mode": "some",
+                "result": "indeterminate"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-052",
+      "section": "14.7",
+      "name": "A range of years as a period is the whole of each year; an interval with year boundaries asks a vaguer question",
+      "operation": "holdsDuringEach",
+      "input": {
+        "sets": [
+          {
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2012-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2016-01-01"
+                  }
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": {
+                  "wholePeriod": [
+                    "2012",
+                    "2015"
+                  ]
+                },
+                "mode": "every",
+                "result": "definite"
+              },
+              {
+                "period": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2012"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2016"
+                    }
+                  }
+                },
+                "mode": "every",
+                "result": "possible"
+              }
+            ]
+          },
+          {
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2012-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2015-07-01"
+                  }
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": {
+                  "wholePeriod": [
+                    "2012",
+                    "2015"
+                  ]
+                },
+                "mode": "every",
+                "result": "impossible"
+              },
+              {
+                "period": {
+                  "wholePeriod": [
+                    "2012",
+                    "2015"
+                  ]
+                },
+                "mode": "some",
+                "result": "definite"
+              },
+              {
+                "period": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2012"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2015"
+                    }
+                  }
+                },
+                "mode": "every",
+                "result": "possible"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-053",
+      "section": "14.7",
+      "name": "A whole period runs from the first calendar position through the last, both included; backwards is an error",
+      "operation": "wholePeriodEach",
+      "input": {
+        "ranges": [
+          {
+            "from": "2012",
+            "through": "2015",
+            "expected": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2012-01-01"
+                },
+                "inclusive": true
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2016-01-01"
+                },
+                "inclusive": false
+              }
+            }
+          },
+          {
+            "from": "2012-03",
+            "through": "2012-05",
+            "expected": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2012-03-01"
+                },
+                "inclusive": true
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2012-06-01"
+                },
+                "inclusive": false
+              }
+            }
+          },
+          {
+            "from": "2012-12-30",
+            "through": "2013",
+            "expected": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2012-12-30"
+                },
+                "inclusive": true
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2014-01-01"
+                },
+                "inclusive": false
+              }
+            }
+          },
+          {
+            "from": "2015",
+            "through": "2012",
+            "error": "invalid-interval"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-054",
+      "section": "14.8",
+      "name": "Segments preserve gaps, uncertain boundaries and definite civil answers with mixed extents",
+      "operation": "segmentsEach",
+      "input": {
+        "segments": [
+          {
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2000-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2005-01-01"
+                  }
+                }
+              },
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2006-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2010-01-01"
+                  }
+                }
+              }
+            ],
+            "expected": [
+              [
+                null,
+                "2000-01-01",
+                "impossible"
+              ],
+              [
+                "2000-01-01",
+                "2005-01-01",
+                "definite"
+              ],
+              [
+                "2005-01-01",
+                "2006-01-01",
+                "impossible"
+              ],
+              [
+                "2006-01-01",
+                "2010-01-01",
+                "definite"
+              ],
+              [
+                "2010-01-01",
+                null,
+                "impossible"
+              ]
+            ]
+          },
+          {
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2000"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2005-01-01"
+                  }
+                }
+              }
+            ],
+            "expected": [
+              [
+                null,
+                "2000-01-01",
+                "impossible"
+              ],
+              [
+                "2000-01-01",
+                "2000-12-31",
+                "possible"
+              ],
+              [
+                "2000-12-31",
+                "2005-01-01",
+                "definite"
+              ],
+              [
+                "2005-01-01",
+                null,
+                "impossible"
+              ]
+            ]
+          },
+          {
+            "validity": [],
+            "expected": [
+              [
+                null,
+                null,
+                "indeterminate"
+              ]
+            ]
+          },
+          {
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2025-06-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2026-06-01"
+                  }
+                }
+              },
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "instant",
+                  "value": "2026-01-01T03:00:00Z"
+                }
+              }
+            ],
+            "expected": [
+              [
+                null,
+                "2025-06-01",
+                "indeterminate"
+              ],
+              [
+                "2025-06-01",
+                "2026-06-01",
+                "definite"
+              ],
+              [
+                "2026-06-01",
+                null,
+                "indeterminate"
+              ]
+            ]
+          },
+          {
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2025-06-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2026-06-01"
+                  }
+                }
+              },
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "instant",
+                  "value": "2026-01-01T03:00:00Z"
+                }
+              }
+            ],
+            "expected": [
+              [
+                null,
+                "2025-06-01T00:00:00.000",
+                "impossible"
+              ],
+              [
+                "2025-06-01T00:00:00.000",
+                "2026-06-01T00:00:00.000",
+                "definite"
+              ],
+              [
+                "2026-06-01T00:00:00.000",
+                null,
+                "impossible"
+              ]
+            ],
+            "context": {
+              "timeZone": "UTC"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-055",
+      "section": "14.7",
+      "name": "A varying point contributes only one granule to period coverage",
+      "operation": "holdsDuringEach",
+      "input": {
+        "sets": [
+          {
+            "validity": [
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "between",
+                  "earliest": {
+                    "kind": "calendar",
+                    "value": "2026-01-01"
+                  },
+                  "latest": {
+                    "kind": "calendar",
+                    "value": "2026-01-03"
+                  }
+                }
+              },
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "between",
+                  "earliest": {
+                    "kind": "calendar",
+                    "value": "2026-01-01"
+                  },
+                  "latest": {
+                    "kind": "calendar",
+                    "value": "2026-01-03"
+                  }
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2026-01-01"
+                    },
+                    "inclusive": true
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2026-01-04"
+                    },
+                    "inclusive": false
+                  }
+                },
+                "mode": "every",
+                "result": "impossible"
+              },
+              {
+                "period": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2026-01-01"
+                    },
+                    "inclusive": true
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2026-01-03"
+                    },
+                    "inclusive": false
+                  }
+                },
+                "mode": "every",
+                "result": "possible"
+              }
+            ]
+          },
+          {
+            "validity": [
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-01"
+                }
+              },
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-01-09"
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "between",
+                      "earliest": {
+                        "kind": "calendar",
+                        "value": "2026-01-01"
+                      },
+                      "latest": {
+                        "kind": "calendar",
+                        "value": "2026-01-05"
+                      }
+                    },
+                    "inclusive": true
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "between",
+                      "earliest": {
+                        "kind": "calendar",
+                        "value": "2026-01-05"
+                      },
+                      "latest": {
+                        "kind": "calendar",
+                        "value": "2026-01-10"
+                      }
+                    },
+                    "inclusive": false
+                  }
+                },
+                "mode": "every",
+                "result": "impossible"
+              }
+            ]
+          },
+          {
+            "validity": [
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "between",
+                  "earliest": {
+                    "kind": "calendar",
+                    "value": "2026-01-01"
+                  },
+                  "latest": {
+                    "kind": "calendar",
+                    "value": "2026-01-02"
+                  }
+                }
+              },
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "between",
+                  "earliest": {
+                    "kind": "calendar",
+                    "value": "2026-01-01"
+                  },
+                  "latest": {
+                    "kind": "calendar",
+                    "value": "2026-01-02"
+                  }
+                }
+              },
+              {
+                "kind": "point",
+                "position": {
+                  "kind": "between",
+                  "earliest": {
+                    "kind": "calendar",
+                    "value": "2026-01-01"
+                  },
+                  "latest": {
+                    "kind": "calendar",
+                    "value": "2026-01-03"
+                  }
+                }
+              }
+            ],
+            "queries": [
+              {
+                "period": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2026-01-01"
+                    },
+                    "inclusive": true
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2026-01-04"
+                    },
+                    "inclusive": false
+                  }
+                },
+                "mode": "every",
+                "result": "possible"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIME-056",
+      "section": "5.5",
+      "name": "Year zero follows a negative year in astronomical numbering",
+      "operation": "compare",
+      "input": {
+        "a": {
+          "kind": "calendar",
+          "value": "-000001-12-31"
+        },
+        "b": {
+          "kind": "calendar",
+          "value": "0000-01-01"
+        }
+      },
+      "expected": {
+        "before": "definite",
+        "equal": "impossible",
+        "after": "impossible"
+      }
+    },
+    {
+      "id": "TIME-057",
+      "section": "5.5",
+      "name": "An expanded leap year retains month precision",
+      "operation": "bounds",
+      "input": {
+        "value": {
+          "kind": "calendar",
+          "value": "+010000-02"
+        }
+      },
+      "expected": {
+        "earliest": "+010000-02-01",
+        "latest": "+010000-02-29"
+      }
+    },
+    {
+      "id": "TIME-058",
+      "section": "5.5",
+      "name": "Consecutive exact local times cross the year 9999 in one millisecond",
+      "operation": "duration",
+      "input": {
+        "extent": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "local",
+              "value": "9999-12-31T23:59:59.999"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "local",
+              "value": "+010000-01-01T00:00:00.000"
+            },
+            "inclusive": false
+          }
+        }
+      },
+      "expected": {
+        "kind": "duration",
+        "unit": "millisecond",
+        "minimum": 1,
+        "maximum": 1
+      }
+    }
+  ]
+}

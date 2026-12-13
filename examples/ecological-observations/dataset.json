@@ -1,0 +1,649 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.ecology.taxon",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.ecology.scientific-name",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "seriesType": "state",
+        "subject": {
+          "types": [
+            "org.example.ecology.taxon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.ecology.site",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.ecology.boundary",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "geometry"
+        ],
+        "seriesType": "state",
+        "subject": {
+          "types": [
+            "org.example.ecology.site"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.ecology.survey-count",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "integer"
+        ],
+        "seriesType": "gauge",
+        "interpolation": "none"
+      }
+    },
+    {
+      "id": "org.example.ecology.habitat-condition",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "interpolation": "step"
+      }
+    },
+    {
+      "id": "org.example.ecology.first-arrival",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "taxon",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.ecology.taxon"
+          ]
+        },
+        {
+          "id": "site",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.ecology.site"
+          ]
+        }
+      ],
+      "temporal": {
+        "extentKinds": [
+          "point",
+          "window"
+        ]
+      }
+    },
+    {
+      "id": "org.example.ecology.occupies",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "taxon",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.ecology.taxon"
+          ]
+        },
+        {
+          "id": "site",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.ecology.site"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required"
+      }
+    },
+    {
+      "id": "org.example.ecology.colony-size",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "integer"
+        ],
+        "seriesType": "gauge",
+        "interpolation": "none",
+        "subject": {
+          "recordKinds": [
+            "relationship"
+          ],
+          "types": [
+            "org.example.ecology.occupies"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "swift",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Common swift"
+    },
+    {
+      "id": "swift.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "swift",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.ecology.taxon",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "swift.scientific-name",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.scientific-name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "swift",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "text",
+        "value": "Apus apus",
+        "language": "la"
+      }
+    },
+    {
+      "id": "marsh",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "North marsh"
+    },
+    {
+      "id": "marsh.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "marsh",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.ecology.site",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "marsh.boundary",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.boundary",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "marsh",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2023-03-01"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2025-04-30"
+          }
+        }
+      },
+      "value": {
+        "kind": "geometry",
+        "value": {
+          "kind": "geometry",
+          "role": "boundary",
+          "coordinateDecimals": 4,
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  -1.205,
+                  52.399
+                ],
+                [
+                  -1.195,
+                  52.399
+                ],
+                [
+                  -1.195,
+                  52.403
+                ],
+                [
+                  -1.205,
+                  52.403
+                ],
+                [
+                  -1.205,
+                  52.399
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "count-2024-05-10",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.survey-count",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "marsh",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-05-10"
+        }
+      },
+      "value": {
+        "kind": "integer",
+        "value": "14"
+      },
+      "place": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -1.20112,
+            52.40087
+          ]
+        },
+        "role": "observed",
+        "uncertaintyMeters": 10,
+        "coordinateDecimals": 5
+      },
+      "dimensions": {
+        "taxon": "swift"
+      },
+      "seriesId": "marsh-swifts"
+    },
+    {
+      "id": "count-2024-06-10",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.survey-count",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "marsh",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-06-10"
+        }
+      },
+      "value": {
+        "kind": "integer",
+        "value": "22"
+      },
+      "place": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -1.19987,
+            52.40201
+          ]
+        },
+        "role": "observed",
+        "uncertaintyMeters": 10,
+        "coordinateDecimals": 5
+      },
+      "dimensions": {
+        "taxon": "swift"
+      },
+      "seriesId": "marsh-swifts"
+    },
+    {
+      "id": "count-2024-07-10",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.survey-count",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "marsh",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-07-10"
+        }
+      },
+      "value": {
+        "kind": "missing",
+        "reason": "not-observed"
+      },
+      "place": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -1.2003,
+            52.4011
+          ]
+        },
+        "role": "centroid",
+        "coordinateDecimals": 4
+      },
+      "dimensions": {
+        "taxon": "swift"
+      },
+      "seriesId": "marsh-swifts"
+    },
+    {
+      "id": "count-2024-08-10",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.survey-count",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "marsh",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-08-10"
+        }
+      },
+      "value": {
+        "kind": "integer",
+        "value": "0"
+      },
+      "place": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -1.2003,
+            52.4011
+          ]
+        },
+        "role": "centroid",
+        "coordinateDecimals": 4
+      },
+      "dimensions": {
+        "taxon": "swift"
+      },
+      "seriesId": "marsh-swifts"
+    },
+    {
+      "id": "habitat-2024-03-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.habitat-condition",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "marsh",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-03-01"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "flooded",
+        "scheme": "org.example.ecology.wetness"
+      }
+    },
+    {
+      "id": "habitat-2024-07-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.habitat-condition",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "marsh",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-07-01"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "dry",
+        "scheme": "org.example.ecology.wetness"
+      }
+    },
+    {
+      "id": "arrival-2023",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.ecology.first-arrival",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2023-04-28"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2023-05-03"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "swift",
+          "role": "taxon"
+        },
+        {
+          "recordId": "marsh",
+          "role": "site"
+        }
+      ]
+    },
+    {
+      "id": "arrival-2024",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.ecology.first-arrival",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2024-05-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2024-05-06"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "swift",
+          "role": "taxon"
+        },
+        {
+          "recordId": "marsh",
+          "role": "site"
+        }
+      ]
+    },
+    {
+      "id": "arrival-2025",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.ecology.first-arrival",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2025-04-30"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "swift",
+          "role": "taxon"
+        },
+        {
+          "recordId": "marsh",
+          "role": "site"
+        }
+      ]
+    },
+    {
+      "id": "colony",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.ecology.occupies",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "swift",
+          "role": "taxon"
+        },
+        {
+          "recordId": "marsh",
+          "role": "site"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "2019"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "2021"
+              }
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2024-08-10"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "colony-size-2024-06-10",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ecology.colony-size",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "colony",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-06-10"
+        }
+      },
+      "value": {
+        "kind": "integer",
+        "value": "22"
+      }
+    }
+  ],
+  "metadata": {
+    "example": "ecological-observations"
+  }
+}

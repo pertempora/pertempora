@@ -1,0 +1,616 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.memory.recording",
+      "version": "1.0.0",
+      "kind": "source",
+      "descriptions": {
+        "en": "An audio recording of an interview."
+      }
+    },
+    {
+      "id": "org.example.memory.person",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.memory.life-event",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "subject",
+          "cardinality": {
+            "min": 1
+          },
+          "types": [
+            "org.example.memory.person"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.memory.photograph",
+      "version": "1.0.0",
+      "kind": "source"
+    },
+    {
+      "id": "org.example.memory.discovery",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "temporal": {
+        "extentKinds": [
+          "point",
+          "window"
+        ]
+      },
+      "roles": [
+        {
+          "id": "finder",
+          "cardinality": {
+            "min": 1
+          },
+          "types": [
+            "org.example.memory.person"
+          ]
+        },
+        {
+          "id": "found",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "recordKinds": [
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.memory.tree",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.memory.girth",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "cm",
+        "seriesType": "gauge",
+        "subject": {
+          "types": [
+            "org.example.memory.tree"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "interview",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Interview with Hana, part 1",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-11-14"
+        }
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-14T15:10:00Z"
+      }
+    },
+    {
+      "id": "interview.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "interview",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.memory.recording",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "hana",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Hana"
+    },
+    {
+      "id": "kai",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Kai, her grandson"
+    },
+    {
+      "id": "hana.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "hana",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.memory.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "kai.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "kai",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.memory.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "married",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.memory.life-event",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "label": "Married Tomas",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1961"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "hana",
+          "role": "subject"
+        }
+      ],
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-14T14:02:00Z"
+      },
+      "provenance": {
+        "sourceIds": [
+          "interview"
+        ],
+        "method": "recollected",
+        "assertedBy": "hana",
+        "original": {
+          "value": "We married the summer Tomas came back."
+        }
+      }
+    },
+    {
+      "id": "cannery",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.memory.life-event",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "label": "Started at the cannery",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1958"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "hana",
+          "role": "subject"
+        }
+      ],
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-14T14:09:00Z"
+      },
+      "provenance": {
+        "sourceIds": [
+          "interview"
+        ],
+        "method": "recollected",
+        "assertedBy": "hana",
+        "original": {
+          "value": "I was seventeen when I started at the cannery."
+        }
+      }
+    },
+    {
+      "id": "first-child",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.memory.life-event",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "label": "First child born",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1963-04"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "hana",
+          "role": "subject"
+        }
+      ],
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-14T14:15:00Z"
+      },
+      "provenance": {
+        "sourceIds": [
+          "interview"
+        ],
+        "method": "recollected",
+        "assertedBy": "hana",
+        "original": {
+          "value": "Your mother came in April, two years after."
+        }
+      }
+    },
+    {
+      "id": "moved",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.memory.life-event",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "label": "Moved to the coast",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1961"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "hana",
+          "role": "subject"
+        }
+      ],
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-14T14:21:00Z"
+      },
+      "provenance": {
+        "sourceIds": [
+          "interview"
+        ],
+        "method": "recollected",
+        "assertedBy": "hana",
+        "original": {
+          "value": "We moved to the coast that same year. Before or after the wedding? I could not tell you."
+        }
+      }
+    },
+    {
+      "id": "left-school",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.memory.life-event",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "label": "Left school",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1955"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "hana",
+          "role": "subject"
+        }
+      ],
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-14T14:30:00Z"
+      },
+      "provenance": {
+        "sourceIds": [
+          "interview"
+        ],
+        "method": "recollected",
+        "assertedBy": "hana",
+        "original": {
+          "value": "I left school at fourteen."
+        }
+      }
+    },
+    {
+      "id": "born",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.memory.life-event",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "label": "Born",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1941"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "hana",
+          "role": "subject"
+        }
+      ],
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-14T14:38:00Z"
+      },
+      "provenance": {
+        "sourceIds": [
+          "interview"
+        ],
+        "method": "recollected",
+        "assertedBy": "hana",
+        "original": {
+          "value": "I was born in forty-one, in the winter."
+        }
+      }
+    },
+    {
+      "id": "wedding-photo",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Wedding photograph",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1961"
+        }
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-20T09:15Z"
+      }
+    },
+    {
+      "id": "wedding-photo.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "wedding-photo",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.memory.photograph",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "photo-found",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.memory.discovery",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-11-20"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "kai",
+          "role": "finder"
+        },
+        {
+          "recordId": "wedding-photo",
+          "role": "found"
+        }
+      ],
+      "relatedRecordIds": [
+        "married"
+      ],
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-11-20T09:15Z"
+      }
+    },
+    {
+      "id": "oak-17",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Oak by the north gate",
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-05-13"
+      }
+    },
+    {
+      "id": "oak-17.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "oak-17",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.memory.tree",
+        "version": "1.0.0"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-05-13"
+      },
+      "provenance": {
+        "assertedBy": "rin"
+      }
+    },
+    {
+      "id": "oak-17.girth.1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.memory.girth",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "oak-17",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "local",
+          "value": "2026-05-11T10:20",
+          "timeZone": "Europe/London"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "212",
+        "unit": "cm"
+      },
+      "observedAt": {
+        "kind": "local",
+        "value": "2026-05-11T10:20",
+        "timeZone": "Europe/London"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-05-13"
+      },
+      "provenance": {
+        "assertedBy": "rin",
+        "method": "measured"
+      }
+    },
+    {
+      "id": "oak-17.species.1",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "oak-17",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "org.example.taxa",
+        "value": "quercus-robur"
+      },
+      "observedAt": {
+        "kind": "calendar",
+        "value": "2026-05-11"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-05-13"
+      },
+      "provenance": {
+        "assertedBy": "rin",
+        "method": "field identification",
+        "procedure": "Tentative: from the bark and overall shape"
+      }
+    },
+    {
+      "id": "oak-17.species.2",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "oak-17",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "org.example.taxa",
+        "value": "quercus-petraea"
+      },
+      "observedAt": {
+        "kind": "calendar",
+        "value": "2026-05-11"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-05-15T17:30Z"
+      },
+      "lineage": [
+        {
+          "recordId": "oak-17.species.1",
+          "relation": "corrects"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "rin",
+        "method": "field identification",
+        "procedure": "Rechecked from photographs: stalkless acorns, long leaf stalks"
+      }
+    }
+  ],
+  "metadata": {
+    "example": "nonlinear-recording"
+  }
+}

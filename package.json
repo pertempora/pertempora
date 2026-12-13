@@ -1,0 +1,19 @@
+{
+  "name": "pertempora-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "implementations/typescript"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=pertempora --",
+    "typecheck": "npm run typecheck --workspace=pertempora --",
+    "test": "npm run test --workspace=pertempora --",
+    "test:browsers": "npm run test:browsers --workspace=pertempora --",
+    "test:browsers:native": "npm run test:browsers:native --workspace=pertempora --",
+    "bench": "npm run bench --workspace=pertempora --",
+    "size": "npm run size --workspace=pertempora --",
+    "examples:write": "npm run examples:write --workspace=pertempora --",
+    "examples:show": "npm run examples:show --workspace=pertempora --"
+  }
+}

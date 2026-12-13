@@ -1,0 +1,1487 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.drosophila.vial",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.drosophila.setpoint",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "Cel",
+        "seriesType": "state",
+        "subject": {
+          "types": [
+            "org.example.drosophila.vial"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.drosophila.temperature",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "Cel",
+        "seriesType": "gauge",
+        "interpolation": "none",
+        "subject": {
+          "types": [
+            "org.example.drosophila.vial"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.drosophila.fly",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.drosophila.stage",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "interpolation": "step",
+        "concurrentMax": 1,
+        "categories": {
+          "closed": true,
+          "codes": {
+            "egg": {},
+            "larva": {},
+            "pupa": {},
+            "adult": {}
+          }
+        },
+        "subject": {
+          "types": [
+            "org.example.drosophila.fly"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.drosophila.reared-in",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "fly",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.drosophila.fly"
+          ]
+        },
+        {
+          "id": "vial",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.drosophila.vial"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "optional"
+      }
+    },
+    {
+      "id": "org.example.drosophila.parent-of",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "parent",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.drosophila.fly"
+          ]
+        },
+        {
+          "id": "offspring",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.drosophila.fly"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "forbidden"
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "vial-18",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Vial at 18 °C"
+    },
+    {
+      "id": "vial-18.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-18",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.drosophila.vial",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "vial-18.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-18",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-03-02T07:00:00.000Z"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-05-01T07:00:00.000Z"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      }
+    },
+    {
+      "id": "vial-18.setpoint",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.setpoint",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-18",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "18",
+        "unit": "Cel"
+      }
+    },
+    {
+      "id": "vial-25",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Vial at 25 °C"
+    },
+    {
+      "id": "vial-25.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-25",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.drosophila.vial",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "vial-25.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-25",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-03-02T07:00:00.000Z"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-05-01T07:00:00.000Z"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      }
+    },
+    {
+      "id": "vial-25.setpoint",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.setpoint",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-25",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "25",
+        "unit": "Cel"
+      }
+    },
+    {
+      "id": "vial-29",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Vial at 29 °C"
+    },
+    {
+      "id": "vial-29.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-29",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.drosophila.vial",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "vial-29.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-29",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-03-02T07:00:00.000Z"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-05-01T07:00:00.000Z"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      }
+    },
+    {
+      "id": "vial-29.setpoint",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.setpoint",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-29",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "29",
+        "unit": "Cel"
+      }
+    },
+    {
+      "id": "vial-25.temperature.d5",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.temperature",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vial-25",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-03-07T08:00:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "24.6",
+        "unit": "Cel"
+      },
+      "provenance": {
+        "method": "measured"
+      }
+    },
+    {
+      "id": "fly-18",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "F18"
+    },
+    {
+      "id": "fly-18.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-18",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.drosophila.fly",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "fly-18.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-18",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-02T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-02T10:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-04-11T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-04-12T08:00:00.000Z"
+            }
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      },
+      "provenance": {
+        "method": "scheduled checks",
+        "procedure": "Found dead at a check"
+      }
+    },
+    {
+      "id": "fly-18.egg",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-18",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-02T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-02T10:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "egg"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-18.larva",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-18",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-03T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-04T08:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "larva"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-18.pupa",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-18",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-12T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-12T20:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "pupa"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-18.adult",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-18",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-20T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-21T08:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "adult"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-18.vial",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.drosophila.reared-in",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "instant",
+                "value": "2026-03-02T08:00:00.000Z"
+              },
+              "latest": {
+                "kind": "instant",
+                "value": "2026-03-02T10:00:00.000Z"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "instant",
+                "value": "2026-04-11T20:00:00.000Z"
+              },
+              "latest": {
+                "kind": "instant",
+                "value": "2026-04-12T08:00:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "fly-18",
+          "role": "fly"
+        },
+        {
+          "recordId": "vial-18",
+          "role": "vial"
+        }
+      ]
+    },
+    {
+      "id": "fly-25",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "F25"
+    },
+    {
+      "id": "fly-25.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.drosophila.fly",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "fly-25.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-02T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-02T10:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "instant",
+            "value": "2026-04-01T08:00:00.000Z"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      },
+      "provenance": {
+        "method": "scheduled checks",
+        "procedure": "Escaped during the transfer to fresh food on day 30; fate unknown"
+      }
+    },
+    {
+      "id": "fly-25.egg",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-02T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-02T10:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "egg"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-25.larva",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-02T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-03T08:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "larva"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-25.pupa",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-07T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-07T20:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "pupa"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-25.adult",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-11T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-12T08:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "adult"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-25.vial",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.drosophila.reared-in",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "instant",
+                "value": "2026-03-02T08:00:00.000Z"
+              },
+              "latest": {
+                "kind": "instant",
+                "value": "2026-03-02T10:00:00.000Z"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "instant",
+                "value": "2026-04-01T08:00:00.000Z"
+              },
+              "latest": {
+                "kind": "instant",
+                "value": "2026-04-01T10:00:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "fly-25",
+          "role": "fly"
+        },
+        {
+          "recordId": "vial-25",
+          "role": "vial"
+        }
+      ]
+    },
+    {
+      "id": "fly-29",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "F29"
+    },
+    {
+      "id": "fly-29.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-29",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.drosophila.fly",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "fly-29.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-29",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-02T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-02T10:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-23T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-23T20:00:00.000Z"
+            }
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      },
+      "provenance": {
+        "method": "scheduled checks",
+        "procedure": "Found dead at a check"
+      }
+    },
+    {
+      "id": "fly-29.egg",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-29",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-02T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-02T10:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "egg"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-29.larva",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-29",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-02T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-03T08:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "larva"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-29.pupa",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-29",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-06T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-06T20:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "pupa"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-29.adult",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-29",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-08T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-09T08:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "adult"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-29.vial",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.drosophila.reared-in",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "instant",
+                "value": "2026-03-02T08:00:00.000Z"
+              },
+              "latest": {
+                "kind": "instant",
+                "value": "2026-03-02T10:00:00.000Z"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "instant",
+                "value": "2026-03-23T08:00:00.000Z"
+              },
+              "latest": {
+                "kind": "instant",
+                "value": "2026-03-23T20:00:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "fly-29",
+          "role": "fly"
+        },
+        {
+          "recordId": "vial-29",
+          "role": "vial"
+        }
+      ]
+    },
+    {
+      "id": "fly-25b",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "F25 daughter"
+    },
+    {
+      "id": "fly-25b.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25b",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.drosophila.fly",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "fly-25b.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25b",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-15T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-15T20:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "instant",
+            "value": "2026-04-16T20:00:00.000Z"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      },
+      "provenance": {
+        "method": "scheduled checks",
+        "procedure": "Alive at the final check on day 45, when the study ended"
+      }
+    },
+    {
+      "id": "fly-25b.egg",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25b",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-15T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-15T20:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "egg"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-25b.larva",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25b",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-15T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-16T08:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "larva"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-25b.pupa",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25b",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-20T08:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-20T20:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "pupa"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-25b.adult",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.drosophila.stage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fly-25b",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-03-24T20:00:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-03-25T08:00:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "adult"
+      },
+      "provenance": {
+        "method": "observed at check"
+      }
+    },
+    {
+      "id": "fly-25b.vial",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.drosophila.reared-in",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "instant",
+                "value": "2026-03-15T08:00:00.000Z"
+              },
+              "latest": {
+                "kind": "instant",
+                "value": "2026-03-15T20:00:00.000Z"
+              }
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "instant",
+              "value": "2026-04-16T20:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "fly-25b",
+          "role": "fly"
+        },
+        {
+          "recordId": "vial-25",
+          "role": "vial"
+        }
+      ]
+    },
+    {
+      "id": "fly-25-daughter",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.drosophila.parent-of",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [],
+      "participants": [
+        {
+          "recordId": "fly-25",
+          "role": "parent"
+        },
+        {
+          "recordId": "fly-25b",
+          "role": "offspring"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "fruit-fly-colony"
+  }
+}

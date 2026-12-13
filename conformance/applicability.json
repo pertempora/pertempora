@@ -1,0 +1,3477 @@
+{
+  "specificationVersion": "0.0.1",
+  "description": "Inherited time, holding until superseded, successions and superseded boundaries (SPEC §8). Each case names the section it tests, an abstract operation, its input and the expected result. Truth values are definite, impossible, possible or indeterminate.",
+  "cases": [
+    {
+      "id": "APPL-001",
+      "section": "8.2",
+      "name": "Inherited time follows the subject's existence",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "mei-nickname",
+        "records": [
+          {
+            "id": "mei",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "mei-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "mei",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1985-03-12"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019-06-15"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "mei-nickname",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "mei",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "Mimi"
+            }
+          }
+        ],
+        "queries": {
+          "1990-01-01": {
+            "result": "definite",
+            "form": "existence"
+          },
+          "1980-01-01": {
+            "result": "impossible"
+          },
+          "2020-01-01": {
+            "result": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-002",
+      "section": "8.2",
+      "name": "Without existence assertions, inherited applicability is unknown: possible everywhere",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "n",
+        "records": [
+          {
+            "id": "thing",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "n",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "thing",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "Figgy"
+            }
+          }
+        ],
+        "queries": {
+          "1900-01-01": {
+            "result": "possible",
+            "form": "unknown",
+            "agreement": "none"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-003",
+      "section": "8.2",
+      "name": "Inherited time follows a relationship's validity and an occurrence's time",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "share",
+        "records": [
+          {
+            "id": "a",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "b",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "own",
+            "kind": "relationship",
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "a",
+                "role": "owner"
+              },
+              {
+                "recordId": "b",
+                "role": "asset"
+              }
+            ],
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2015-04-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-07-01"
+                  }
+                }
+              },
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-01-01"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "share",
+            "kind": "observation",
+            "type": {
+              "id": "example.money.share",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "own",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "quantity",
+              "value": "100",
+              "unit": "%"
+            }
+          }
+        ],
+        "queries": {
+          "2016-01-01": {
+            "result": "definite",
+            "form": "explicit"
+          },
+          "2021-01-01": {
+            "result": "impossible"
+          },
+          "2023-01-01": {
+            "result": "definite"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-004",
+      "section": "8.2",
+      "name": "Inherited time chains through an observation about an observation",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "confidence",
+        "records": [
+          {
+            "id": "river",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "name",
+            "kind": "observation",
+            "type": {
+              "id": "example.geo.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "river",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1921"
+                }
+              },
+              "end": {
+                "kind": "unbounded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "New Name"
+            }
+          },
+          {
+            "id": "confidence",
+            "kind": "observation",
+            "type": {
+              "id": "example.evidence.confidence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "name",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "category",
+              "value": "high"
+            }
+          }
+        ],
+        "queries": {
+          "1950-01-01": {
+            "result": "definite",
+            "form": "explicit"
+          },
+          "1900-01-01": {
+            "result": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-005",
+      "section": "8.2",
+      "name": "A cycle of inherited time is an error and evaluates as indeterminate",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "x",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "a",
+              "kind": "observation",
+              "type": {
+                "id": "example.note",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "b",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "text",
+                "value": "a"
+              }
+            },
+            {
+              "id": "b",
+              "kind": "observation",
+              "type": {
+                "id": "example.note",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "a",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "text",
+                "value": "b"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "applicability-cycle@a",
+          "applicability-cycle@b"
+        ]
+      }
+    },
+    {
+      "id": "APPL-006",
+      "section": "8.2",
+      "name": "Samples state their own time, and existence never inherits",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.body.height",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "quantity"
+                ],
+                "unit": "cm",
+                "seriesType": "gauge"
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "child",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "height",
+              "kind": "observation",
+              "type": {
+                "id": "example.body.height",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "child",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "120",
+                "unit": "cm"
+              }
+            },
+            {
+              "id": "life",
+              "kind": "observation",
+              "type": {
+                "id": "core.entity.existence",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "child",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "value": "existed"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "inherited-time-not-permitted@height",
+          "extent-kind@life"
+        ]
+      }
+    },
+    {
+      "id": "APPL-007",
+      "section": "8.2",
+      "name": "What inherits time from a withdrawn record no longer has a time to inherit: unknown, so possible",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "navy-note",
+        "records": [
+          {
+            "id": "grandpa",
+            "kind": "entity",
+            "basis": "reported",
+            "provenance": {
+              "assertedBy": "me"
+            }
+          },
+          {
+            "id": "navy",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.service",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "grandpa",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1950-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1954-01-01"
+                }
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Navy"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "navy-note",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.note",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "from a letter"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            },
+            "recordedAt": {
+              "kind": "calendar",
+              "value": "2020-05-01"
+            }
+          },
+          {
+            "id": "w",
+            "kind": "observation",
+            "type": {
+              "id": "core.withdrawal",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "navy",
+            "time": {
+              "kind": "unknown"
+            },
+            "value": {
+              "kind": "category",
+              "value": "mistaken"
+            },
+            "provenance": {
+              "assertedBy": "me"
+            }
+          }
+        ],
+        "queries": {
+          "1952-06-01": {
+            "result": "possible",
+            "form": "unknown"
+          },
+          "1990-01-01": {
+            "result": "possible",
+            "form": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-008",
+      "section": "8.3",
+      "name": "A value holds until the next value of its series begins; the next holds while its subject is known to exist",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "jamie-reyes",
+        "records": [
+          {
+            "id": "jamie",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "jamie-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "jamie-reyes",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Reyes"
+            }
+          },
+          {
+            "id": "jamie-wayford",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-06-20"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Wayford"
+            }
+          }
+        ],
+        "queries": {
+          "2010-01-01": {
+            "result": "definite",
+            "form": "explicit"
+          },
+          "2015-06-19": {
+            "result": "definite"
+          },
+          "2015-06-20": {
+            "result": "impossible"
+          },
+          "2020-01-01": {
+            "result": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-009",
+      "section": "8.3",
+      "name": "The latest value is definite while its subject is known to exist, and possible after",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "jamie-wayford",
+        "records": [
+          {
+            "id": "jamie",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "jamie-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "jamie-reyes",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Reyes"
+            }
+          },
+          {
+            "id": "jamie-wayford",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-06-20"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Wayford"
+            }
+          }
+        ],
+        "queries": {
+          "2015-06-19": {
+            "result": "impossible"
+          },
+          "2015-06-20": {
+            "result": "definite"
+          },
+          "2020-01-01": {
+            "result": "definite"
+          },
+          "2026-12-08": {
+            "result": "definite"
+          },
+          "2030-01-01": {
+            "result": "possible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-010",
+      "section": "8.3",
+      "name": "Successive values share one boundary: at year precision they are not possibly concurrent",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.colour",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "van",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "van-life",
+              "kind": "observation",
+              "type": {
+                "id": "core.entity.existence",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2019"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2025-03-14"
+                  },
+                  "inclusive": true
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "lifecycle"
+              }
+            },
+            {
+              "id": "van-blue",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.colour",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2019"
+                  }
+                },
+                "end": {
+                  "kind": "superseded"
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "blue"
+              }
+            },
+            {
+              "id": "van-red",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.colour",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022"
+                  }
+                },
+                "end": {
+                  "kind": "superseded"
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "red"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "concurrent-states",
+          "concurrent-states-possible",
+          "concurrency-unevaluated"
+        ]
+      }
+    },
+    {
+      "id": "APPL-011",
+      "section": "8.3",
+      "name": "Without superseded ends, the same two values are possibly concurrent: two independent boundaries in 2022",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.colour",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "van",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "van-life",
+              "kind": "observation",
+              "type": {
+                "id": "core.entity.existence",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2019"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2025-03-14"
+                  },
+                  "inclusive": true
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "lifecycle"
+              }
+            },
+            {
+              "id": "van-blue",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.colour",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2019"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "blue"
+              }
+            },
+            {
+              "id": "van-red",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.colour",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2022"
+                  }
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2025-03-14"
+                  },
+                  "inclusive": true
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "red"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "concurrent-states-possible"
+        ]
+      }
+    },
+    {
+      "id": "APPL-012",
+      "section": "8.3",
+      "name": "Within the shared year the change is uncertain: each value is possible, neither is definite",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "van-blue",
+        "records": [
+          {
+            "id": "van",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "van-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2025-03-14"
+                },
+                "inclusive": true
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "van-blue",
+            "kind": "observation",
+            "type": {
+              "id": "example.things.colour",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "blue"
+            }
+          },
+          {
+            "id": "van-red",
+            "kind": "observation",
+            "type": {
+              "id": "example.things.colour",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2022"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "red"
+            }
+          }
+        ],
+        "queries": {
+          "2021-06-01": {
+            "result": "definite"
+          },
+          "2022-06-01": {
+            "result": "possible"
+          },
+          "2023-06-01": {
+            "result": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-013",
+      "section": "8.3",
+      "name": "The last value ends with its subject: definite while the subject exists, impossible after its lifecycle ends",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "van-red",
+        "records": [
+          {
+            "id": "van",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "van-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2025-03-14"
+                },
+                "inclusive": true
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "van-blue",
+            "kind": "observation",
+            "type": {
+              "id": "example.things.colour",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "blue"
+            }
+          },
+          {
+            "id": "van-red",
+            "kind": "observation",
+            "type": {
+              "id": "example.things.colour",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2022"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "red"
+            }
+          }
+        ],
+        "queries": {
+          "2021-06-01": {
+            "result": "impossible"
+          },
+          "2024-06-01": {
+            "result": "definite"
+          },
+          "2025-03-14": {
+            "result": "definite"
+          },
+          "2025-03-15": {
+            "result": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-014",
+      "section": "8.3",
+      "name": "A value its party withdrew by correction supersedes nothing",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "van-blue",
+        "records": [
+          {
+            "id": "van",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "van-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2025-03-14"
+                },
+                "inclusive": true
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "van-blue",
+            "kind": "observation",
+            "type": {
+              "id": "example.things.colour",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "blue"
+            },
+            "provenance": {
+              "assertedBy": "owner"
+            }
+          },
+          {
+            "id": "van-red-wrong",
+            "kind": "observation",
+            "type": {
+              "id": "example.things.colour",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2022"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "red"
+            },
+            "provenance": {
+              "assertedBy": "owner"
+            }
+          },
+          {
+            "id": "van-red-fixed",
+            "kind": "observation",
+            "type": {
+              "id": "example.things.colour",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "van",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2023"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "red"
+            },
+            "provenance": {
+              "assertedBy": "owner"
+            },
+            "lineage": [
+              {
+                "recordId": "van-red-wrong",
+                "relation": "corrects"
+              }
+            ]
+          }
+        ],
+        "queries": {
+          "2022-06-01": {
+            "result": "definite"
+          },
+          "2023-06-01": {
+            "result": "possible"
+          },
+          "2024-06-01": {
+            "result": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-015",
+      "section": "8.3",
+      "name": "With nothing to resolve it against, a superseded end is an unknown end",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "lonely",
+        "records": [
+          {
+            "id": "lonely",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "nobody",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2000"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Somebody"
+            }
+          }
+        ],
+        "queries": {
+          "1999-06-01": {
+            "result": "impossible"
+          },
+          "2001-06-01": {
+            "result": "possible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-016",
+      "section": "8.3",
+      "name": "A relationship holds until the next of its series begins: the flat until the move to the house",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "river-flat",
+        "records": [
+          {
+            "id": "river",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "river-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "river",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1990-05"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "flat",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "house",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "cabin",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "river-flat",
+            "kind": "relationship",
+            "type": {
+              "id": "example.people.lives-at",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "river",
+                "role": "resident"
+              },
+              {
+                "recordId": "flat",
+                "role": "home"
+              }
+            ],
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2015"
+                  }
+                },
+                "end": {
+                  "kind": "superseded",
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "river-house",
+            "kind": "relationship",
+            "type": {
+              "id": "example.people.lives-at",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "river",
+                "role": "resident"
+              },
+              {
+                "recordId": "house",
+                "role": "home"
+              }
+            ],
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020"
+                  }
+                },
+                "end": {
+                  "kind": "superseded",
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "flat-rent",
+            "kind": "observation",
+            "type": {
+              "id": "example.homes.rent",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "river-flat",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "money",
+              "value": "1450",
+              "currency": "USD"
+            }
+          }
+        ],
+        "queries": {
+          "2017-06-01": {
+            "result": "definite",
+            "form": "explicit"
+          },
+          "2020-06-01": {
+            "result": "possible"
+          },
+          "2021-06-01": {
+            "result": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-017",
+      "section": "8.3",
+      "name": "The latest relationship holds while the participant its series is about is known to exist",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "river-house",
+        "records": [
+          {
+            "id": "river",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "river-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "river",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1990-05"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "flat",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "house",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "cabin",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "river-flat",
+            "kind": "relationship",
+            "type": {
+              "id": "example.people.lives-at",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "river",
+                "role": "resident"
+              },
+              {
+                "recordId": "flat",
+                "role": "home"
+              }
+            ],
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2015"
+                  }
+                },
+                "end": {
+                  "kind": "superseded",
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "river-house",
+            "kind": "relationship",
+            "type": {
+              "id": "example.people.lives-at",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "river",
+                "role": "resident"
+              },
+              {
+                "recordId": "house",
+                "role": "home"
+              }
+            ],
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020"
+                  }
+                },
+                "end": {
+                  "kind": "superseded",
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "flat-rent",
+            "kind": "observation",
+            "type": {
+              "id": "example.homes.rent",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "river-flat",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "money",
+              "value": "1450",
+              "currency": "USD"
+            }
+          }
+        ],
+        "queries": {
+          "2019-06-01": {
+            "result": "impossible"
+          },
+          "2024-06-01": {
+            "result": "definite"
+          },
+          "2030-06-01": {
+            "result": "possible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-018",
+      "section": "8.3",
+      "name": "What inherits a relationship's time follows its resolved validity: the flat's rent ends with the move",
+      "operation": "appliesAtEach",
+      "input": {
+        "recordId": "flat-rent",
+        "records": [
+          {
+            "id": "river",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "river-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "river",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1990-05"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "flat",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "house",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "cabin",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "river-flat",
+            "kind": "relationship",
+            "type": {
+              "id": "example.people.lives-at",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "river",
+                "role": "resident"
+              },
+              {
+                "recordId": "flat",
+                "role": "home"
+              }
+            ],
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2015"
+                  }
+                },
+                "end": {
+                  "kind": "superseded",
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "river-house",
+            "kind": "relationship",
+            "type": {
+              "id": "example.people.lives-at",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "participants": [
+              {
+                "recordId": "river",
+                "role": "resident"
+              },
+              {
+                "recordId": "house",
+                "role": "home"
+              }
+            ],
+            "validity": [
+              {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020"
+                  }
+                },
+                "end": {
+                  "kind": "superseded",
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "flat-rent",
+            "kind": "observation",
+            "type": {
+              "id": "example.homes.rent",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "river-flat",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "money",
+              "value": "1450",
+              "currency": "USD"
+            }
+          }
+        ],
+        "queries": {
+          "2017-06-01": {
+            "result": "definite"
+          },
+          "2021-06-01": {
+            "result": "impossible"
+          }
+        }
+      }
+    },
+    {
+      "id": "APPL-019",
+      "section": "8.4",
+      "name": "A succession holds one at a time: superseded validity raises no overlap; year-dated explicit ends may overlap",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.people.lives-at",
+              "version": "1.0.0",
+              "kind": "relationship",
+              "directionality": "directed",
+              "roles": [
+                {
+                  "id": "resident"
+                },
+                {
+                  "id": "home"
+                }
+              ],
+              "temporal": {
+                "succession": {
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "example.homes.rent",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "money"
+                ],
+                "seriesType": "state",
+                "subject": {
+                  "recordKinds": [
+                    "relationship"
+                  ]
+                }
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "river",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "river-life",
+              "kind": "observation",
+              "type": {
+                "id": "core.entity.existence",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "river",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1990-05"
+                  }
+                },
+                "end": {
+                  "kind": "unknown",
+                  "includes": {
+                    "kind": "calendar",
+                    "value": "2026-12-08"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "lifecycle"
+              }
+            },
+            {
+              "id": "flat",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "house",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "cabin",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "river-flat",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "flat",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2015"
+                    }
+                  },
+                  "end": {
+                    "kind": "superseded",
+                    "roles": [
+                      "resident"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "river-house",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "house",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2020"
+                    }
+                  },
+                  "end": {
+                    "kind": "superseded",
+                    "roles": [
+                      "resident"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "flat-rent",
+              "kind": "observation",
+              "type": {
+                "id": "example.homes.rent",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "river-flat",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "money",
+                "value": "1450",
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "concurrent-succession",
+          "concurrent-succession-possible"
+        ]
+      }
+    },
+    {
+      "id": "APPL-020",
+      "section": "8.4",
+      "name": "Explicit year ends in a succession are two independent boundaries, so the homes may overlap",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.people.lives-at",
+              "version": "1.0.0",
+              "kind": "relationship",
+              "directionality": "directed",
+              "roles": [
+                {
+                  "id": "resident"
+                },
+                {
+                  "id": "home"
+                }
+              ],
+              "temporal": {
+                "succession": {
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "river",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "flat",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "house",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "river-flat",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "flat",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2015"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2020"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "river-house",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "house",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2020"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2024"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "concurrent-succession-possible@river-house"
+        ]
+      }
+    },
+    {
+      "id": "APPL-021",
+      "section": "8.4",
+      "name": "Two homes at once in a succession is reported; other residents are other series",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.people.lives-at",
+              "version": "1.0.0",
+              "kind": "relationship",
+              "directionality": "directed",
+              "roles": [
+                {
+                  "id": "resident"
+                },
+                {
+                  "id": "home"
+                }
+              ],
+              "temporal": {
+                "succession": {
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "river",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "sam",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "flat",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "cabin",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "river-flat",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "flat",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2015"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2024"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "river-cabin",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "cabin",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2018"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2019"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sam-flat",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "sam",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "flat",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2016"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2017"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "concurrent-succession@river-cabin"
+        ],
+        "count": {
+          "concurrent-succession": 1
+        }
+      }
+    },
+    {
+      "id": "APPL-022",
+      "section": "8.5",
+      "name": "Only an observation in a state series holds until superseded",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.colour",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            },
+            {
+              "id": "example.things.weight",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "decimal"
+                ],
+                "seriesType": "gauge"
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "van",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "alex",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "owns",
+              "kind": "relationship",
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "alex",
+                  "role": "owner"
+                },
+                {
+                  "recordId": "van",
+                  "role": "owned"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2019"
+                    }
+                  },
+                  "end": {
+                    "kind": "superseded"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "trip",
+              "kind": "occurrence",
+              "basis": "reported",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-07-01"
+                  }
+                },
+                "end": {
+                  "kind": "superseded"
+                }
+              }
+            },
+            {
+              "id": "van-weight",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.weight",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2019"
+                  }
+                },
+                "end": {
+                  "kind": "superseded"
+                }
+              },
+              "value": {
+                "kind": "decimal",
+                "value": "2100"
+              }
+            },
+            {
+              "id": "backwards",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.colour",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "superseded"
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020"
+                  }
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "blue"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "superseded-not-permitted@owns",
+          "superseded-not-permitted@trip",
+          "superseded-not-permitted@van-weight",
+          "superseded-not-permitted@backwards"
+        ]
+      }
+    },
+    {
+      "id": "APPL-023",
+      "section": "8.5",
+      "name": "A superseded relationship names its series roles, matching any succession its type declares; only its last period is superseded",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.people.lives-at",
+              "version": "1.0.0",
+              "kind": "relationship",
+              "directionality": "directed",
+              "roles": [
+                {
+                  "id": "resident"
+                },
+                {
+                  "id": "home"
+                }
+              ],
+              "temporal": {
+                "succession": {
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "example.people.name",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "text"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "river",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "flat",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "house",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "no-roles",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "flat",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2015"
+                    }
+                  },
+                  "end": {
+                    "kind": "superseded"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "wrong-roles",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "house",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2016"
+                    }
+                  },
+                  "end": {
+                    "kind": "superseded",
+                    "roles": [
+                      "home"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "not-last",
+              "kind": "relationship",
+              "type": {
+                "id": "example.people.lives-at",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "river",
+                  "role": "resident"
+                },
+                {
+                  "recordId": "house",
+                  "role": "home"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2017"
+                    }
+                  },
+                  "end": {
+                    "kind": "superseded",
+                    "roles": [
+                      "resident"
+                    ]
+                  }
+                },
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2019"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2020"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "obs-roles",
+              "kind": "observation",
+              "type": {
+                "id": "example.people.name",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "river",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2000"
+                  }
+                },
+                "end": {
+                  "kind": "superseded",
+                  "roles": [
+                    "resident"
+                  ]
+                }
+              },
+              "value": {
+                "kind": "text",
+                "value": "River"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "superseded-not-permitted@no-roles",
+          "succession-mismatch@wrong-roles",
+          "superseded-not-permitted@not-last",
+          "superseded-not-permitted@obs-roles"
+        ]
+      }
+    },
+    {
+      "id": "APPL-024",
+      "section": "14.7",
+      "name": "Over a period, a value held until superseded: some moment of the year it changed, but not throughout it",
+      "operation": "appliesDuringEach",
+      "input": {
+        "recordId": "jamie-reyes",
+        "records": [
+          {
+            "id": "jamie",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "jamie-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "jamie-reyes",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Reyes"
+            }
+          },
+          {
+            "id": "jamie-wayford",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-06-20"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Wayford"
+            }
+          },
+          {
+            "id": "jamie-nickname",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.nickname",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jay"
+            }
+          }
+        ],
+        "queries": [
+          {
+            "period": "2015",
+            "mode": "some",
+            "result": "definite"
+          },
+          {
+            "period": "2015",
+            "mode": "every",
+            "result": "impossible"
+          },
+          {
+            "period": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2000-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2010-01-01"
+                }
+              }
+            },
+            "mode": "every",
+            "result": "definite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "APPL-025",
+      "section": "14.7",
+      "name": "The latest value over a period: definite while its subject certainly exists, possible past the last moment it is known to",
+      "operation": "appliesDuringEach",
+      "input": {
+        "recordId": "jamie-wayford",
+        "records": [
+          {
+            "id": "jamie",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "jamie-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "jamie-reyes",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Reyes"
+            }
+          },
+          {
+            "id": "jamie-wayford",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-06-20"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Wayford"
+            }
+          },
+          {
+            "id": "jamie-nickname",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.nickname",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jay"
+            }
+          }
+        ],
+        "queries": [
+          {
+            "period": "2016",
+            "mode": "every",
+            "result": "definite"
+          },
+          {
+            "period": "2026",
+            "mode": "every",
+            "result": "possible"
+          },
+          {
+            "period": "2014",
+            "mode": "some",
+            "result": "impossible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "APPL-026",
+      "section": "14.7",
+      "name": "Inherited time over a period follows the subject's existence: not throughout the year of birth, throughout the next",
+      "operation": "appliesDuringEach",
+      "input": {
+        "recordId": "jamie-nickname",
+        "records": [
+          {
+            "id": "jamie",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "jamie-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "jamie-reyes",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Reyes"
+            }
+          },
+          {
+            "id": "jamie-wayford",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-06-20"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Wayford"
+            }
+          },
+          {
+            "id": "jamie-nickname",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.nickname",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jay"
+            }
+          }
+        ],
+        "queries": [
+          {
+            "period": "1991",
+            "mode": "some",
+            "result": "definite"
+          },
+          {
+            "period": "1991",
+            "mode": "every",
+            "result": "impossible"
+          },
+          {
+            "period": "1992",
+            "mode": "every",
+            "result": "definite"
+          },
+          {
+            "period": "1990",
+            "mode": "some",
+            "result": "impossible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "APPL-027",
+      "section": "14.8",
+      "name": "Segments of values held until superseded: impossible before, definite until the next value or the last moment the subject is known to exist, then possible",
+      "operation": "segmentsEach",
+      "input": {
+        "records": [
+          {
+            "id": "jamie",
+            "kind": "entity",
+            "basis": "reported"
+          },
+          {
+            "id": "jamie-life",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-08"
+                }
+              }
+            },
+            "value": {
+              "kind": "category",
+              "value": "lifecycle"
+            }
+          },
+          {
+            "id": "jamie-reyes",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1991-04-15"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Reyes"
+            }
+          },
+          {
+            "id": "jamie-wayford",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.name",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-06-20"
+                }
+              },
+              "end": {
+                "kind": "superseded"
+              }
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jamie Wayford"
+            }
+          },
+          {
+            "id": "jamie-nickname",
+            "kind": "observation",
+            "type": {
+              "id": "example.people.nickname",
+              "version": "1.0.0"
+            },
+            "basis": "reported",
+            "subjectId": "jamie",
+            "time": {
+              "kind": "subject"
+            },
+            "value": {
+              "kind": "text",
+              "value": "Jay"
+            }
+          }
+        ],
+        "segments": [
+          {
+            "recordId": "jamie-reyes",
+            "expected": [
+              [
+                null,
+                "1991-04-15",
+                "impossible"
+              ],
+              [
+                "1991-04-15",
+                "2015-06-20",
+                "definite"
+              ],
+              [
+                "2015-06-20",
+                null,
+                "impossible"
+              ]
+            ]
+          },
+          {
+            "recordId": "jamie-wayford",
+            "expected": [
+              [
+                null,
+                "2015-06-20",
+                "impossible"
+              ],
+              [
+                "2015-06-20",
+                "2026-12-09",
+                "definite"
+              ],
+              [
+                "2026-12-09",
+                null,
+                "possible"
+              ]
+            ]
+          },
+          {
+            "recordId": "jamie-nickname",
+            "expected": [
+              [
+                null,
+                "1991-04-15",
+                "impossible"
+              ],
+              [
+                "1991-04-15",
+                "2026-12-09",
+                "definite"
+              ],
+              [
+                "2026-12-09",
+                null,
+                "possible"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

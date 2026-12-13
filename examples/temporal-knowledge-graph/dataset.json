@@ -1,0 +1,554 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.kg.dataset",
+      "version": "1.0.0",
+      "kind": "source",
+      "descriptions": {
+        "en": "An export or listing from a system of record."
+      }
+    },
+    {
+      "id": "org.example.kg.recollection",
+      "version": "1.0.0",
+      "kind": "source",
+      "descriptions": {
+        "en": "What someone said from memory or about their intentions."
+      }
+    },
+    {
+      "id": "org.example.kg.person",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.kg.organization",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.kg.name",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "seriesType": "state",
+        "subject": {
+          "types": [
+            "org.example.kg.person",
+            "org.example.kg.organization"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.kg.employment",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "employee",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.kg.person"
+          ]
+        },
+        {
+          "id": "employer",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.kg.organization"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    },
+    {
+      "id": "org.example.kg.retirement",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "retiree",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.kg.person"
+          ]
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "hr-export",
+      "kind": "source",
+      "basis": "reported",
+      "label": "HR export",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-03-01"
+        }
+      }
+    },
+    {
+      "id": "interview",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Interview",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2025-05-20"
+        }
+      }
+    },
+    {
+      "id": "directory",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Staff directory",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-01"
+        }
+      }
+    },
+    {
+      "id": "hr-export.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "hr-export",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.kg.dataset",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "interview.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "interview",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.kg.recollection",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "directory.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "directory",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.kg.dataset",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "alice",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Alice"
+    },
+    {
+      "id": "a-example",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "A. Example",
+      "provenance": {
+        "sourceIds": [
+          "directory"
+        ]
+      }
+    },
+    {
+      "id": "company-a",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Company A"
+    },
+    {
+      "id": "company-b",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Company B"
+    },
+    {
+      "id": "alice.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "alice",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.kg.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "a-example.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "a-example",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.kg.person",
+        "version": "1.0.0"
+      },
+      "provenance": {
+        "sourceIds": [
+          "directory"
+        ]
+      }
+    },
+    {
+      "id": "company-a.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "company-a",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.kg.organization",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "company-b.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "company-b",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.kg.organization",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "alice.name",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.kg.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "alice",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2024-03-01"
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Alice Example"
+      },
+      "provenance": {
+        "sourceIds": [
+          "hr-export"
+        ]
+      }
+    },
+    {
+      "id": "a-example.name",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.kg.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "a-example",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-01"
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "A. Example"
+      },
+      "provenance": {
+        "sourceIds": [
+          "directory"
+        ]
+      }
+    },
+    {
+      "id": "alice-at-a",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.kg.employment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "alice",
+          "role": "employee"
+        },
+        {
+          "recordId": "company-a",
+          "role": "employer"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2022"
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "sourceIds": [
+          "hr-export"
+        ],
+        "original": {
+          "value": "Alice joined Company A in 2020 and left in 2022."
+        }
+      }
+    },
+    {
+      "id": "alice-at-b",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.kg.employment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "alice",
+          "role": "employee"
+        },
+        {
+          "recordId": "company-b",
+          "role": "employer"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2023"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2024-03-01"
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "sourceIds": [
+          "hr-export"
+        ],
+        "original": {
+          "value": "Alice joined Company B in 2023 and was still employed on 2024-03-01."
+        }
+      }
+    },
+    {
+      "id": "a-example-at-b",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.kg.employment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "a-example",
+          "role": "employee"
+        },
+        {
+          "recordId": "company-b",
+          "role": "employer"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2025"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-01"
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "sourceIds": [
+          "directory"
+        ],
+        "original": {
+          "value": "A. Example, engineer at Company B since 2025"
+        }
+      }
+    },
+    {
+      "id": "alice-is-a-example",
+      "kind": "relationship",
+      "type": {
+        "id": "core.identity.same-subject",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "alice",
+          "role": "record"
+        },
+        {
+          "recordId": "a-example",
+          "role": "record"
+        }
+      ],
+      "validity": [],
+      "provenance": {
+        "method": "matched",
+        "assertedBy": "records team",
+        "procedure": "name and employer match"
+      }
+    },
+    {
+      "id": "retirement-plan",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.kg.retirement",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2040"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "alice",
+          "role": "retiree"
+        }
+      ],
+      "provenance": {
+        "sourceIds": [
+          "interview"
+        ],
+        "original": {
+          "value": "Alice plans to retire in 2040."
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "example": "temporal-knowledge-graph"
+  }
+}

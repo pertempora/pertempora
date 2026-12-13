@@ -1,0 +1,583 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.excavation.site",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.excavation.layer",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.excavation.deposition",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "layer",
+          "types": [
+            "org.example.excavation.layer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.excavation.find",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.excavation.minting",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "object",
+          "types": [
+            "org.example.excavation.find"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.excavation.burning",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "site",
+          "types": [
+            "org.example.excavation.site"
+          ]
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "kettle-hill",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Kettle Hill settlement"
+    },
+    {
+      "id": "kettle-hill.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "kettle-hill",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.excavation.site",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "layer-1",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Trench A, layer-1"
+    },
+    {
+      "id": "layer-1.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "layer-1",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.excavation.layer",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "layer-2",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Trench A, layer-2"
+    },
+    {
+      "id": "layer-2.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "layer-2",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.excavation.layer",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "layer-3",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Trench A, layer-3"
+    },
+    {
+      "id": "layer-3.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "layer-3",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.excavation.layer",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "layer-1.deposited",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.excavation.deposition",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1080"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1200"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "layer-1",
+          "role": "layer"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "radiocarbon, calibrated 95% range",
+        "original": {
+          "value": "870 ± 30 BP"
+        }
+      }
+    },
+    {
+      "id": "layer-2.deposited",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.excavation.deposition",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1150"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1250"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "layer-2",
+          "role": "layer"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "radiocarbon, calibrated 95% range",
+        "original": {
+          "value": "820 ± 30 BP"
+        }
+      }
+    },
+    {
+      "id": "layer-3.deposited",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.excavation.deposition",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1280"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1400"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "layer-3",
+          "role": "layer"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "radiocarbon, calibrated 95% range",
+        "original": {
+          "value": "640 ± 35 BP"
+        }
+      }
+    },
+    {
+      "id": "layer-1.deposited-before-layer-2.deposited",
+      "kind": "relationship",
+      "type": {
+        "id": "core.time.precedes",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "stratigraphy"
+      },
+      "participants": [
+        {
+          "recordId": "layer-1.deposited",
+          "role": "earlier"
+        },
+        {
+          "recordId": "layer-2.deposited",
+          "role": "later"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "layer-2.deposited-before-layer-3.deposited",
+      "kind": "relationship",
+      "type": {
+        "id": "core.time.precedes",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "stratigraphy"
+      },
+      "participants": [
+        {
+          "recordId": "layer-2.deposited",
+          "role": "earlier"
+        },
+        {
+          "recordId": "layer-3.deposited",
+          "role": "later"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "coin",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Silver penny from layer 3"
+    },
+    {
+      "id": "coin.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "coin",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.excavation.find",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "coin.minted",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.excavation.minting",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "coin",
+          "role": "object"
+        }
+      ],
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "approximate",
+          "position": {
+            "kind": "calendar",
+            "value": "1300"
+          },
+          "tolerance": {
+            "amount": "P10Y"
+          }
+        }
+      },
+      "provenance": {
+        "sourceIds": [
+          "coin-catalogue"
+        ]
+      }
+    },
+    {
+      "id": "coin-catalogue",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Regional coin catalogue, entry 412"
+    },
+    {
+      "id": "coin.minted-before-layer-3.deposited",
+      "kind": "relationship",
+      "type": {
+        "id": "core.time.precedes",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "stratigraphy"
+      },
+      "participants": [
+        {
+          "recordId": "coin.minted",
+          "role": "earlier"
+        },
+        {
+          "recordId": "layer-3.deposited",
+          "role": "later"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "kettle-hill.occupied-1",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "subjectId": "kettle-hill",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1080"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1200"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "existed"
+      },
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "finds in layer 1"
+      }
+    },
+    {
+      "id": "kettle-hill.occupied-2",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "subjectId": "kettle-hill",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1150"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1250"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "existed"
+      },
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "finds in layer 2"
+      }
+    },
+    {
+      "id": "kettle-hill.occupied-3",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "subjectId": "kettle-hill",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1280"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1400"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "existed"
+      },
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "finds in layer 3"
+      }
+    },
+    {
+      "id": "hearth.burnt",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.excavation.burning",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "approximate",
+          "position": {
+            "kind": "calendar",
+            "value": "-000449"
+          },
+          "tolerance": {
+            "amount": "P10Y"
+          }
+        }
+      },
+      "label": "Hearth below layer 1",
+      "participants": [
+        {
+          "recordId": "kettle-hill",
+          "role": "site"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "radiocarbon",
+        "original": {
+          "value": "2400 ± 35 BP. Calendar estimate: about 450 BCE, within ten years."
+        }
+      }
+    },
+    {
+      "id": "hearth.burnt-before-layer-1.deposited",
+      "kind": "relationship",
+      "type": {
+        "id": "core.time.precedes",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "kettle-hill excavation",
+        "method": "stratigraphy"
+      },
+      "participants": [
+        {
+          "recordId": "hearth.burnt",
+          "role": "earlier"
+        },
+        {
+          "recordId": "layer-1.deposited",
+          "role": "later"
+        }
+      ],
+      "validity": []
+    }
+  ],
+  "metadata": {
+    "example": "archaeological-dating"
+  }
+}

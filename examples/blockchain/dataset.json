@@ -1,0 +1,2108 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "experiment.crypto.controls",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "account",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "controller",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.asset-amount",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "structured"
+        ],
+        "fields": {
+          "asset": {
+            "valueKinds": [
+              "reference"
+            ],
+            "required": true
+          },
+          "amount": {
+            "valueKinds": [
+              "decimal"
+            ],
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "id": "experiment.crypto.output-lock",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "address",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "output",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.transaction-execution",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.consumes",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "output",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.creates",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "output",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.asset-movement",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "recipient",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "sender",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.staking",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "owner",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "validator",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.execution-status",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ]
+      }
+    },
+    {
+      "id": "experiment.crypto.requested-swap",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.block-parent",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "child",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "parent",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.block-height",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "decimal"
+        ]
+      }
+    },
+    {
+      "id": "experiment.crypto.broadcast",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.block-inclusion",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "block",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.reorganization",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "new-tip",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "node",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "old-tip",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.canonical-status",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state"
+      }
+    },
+    {
+      "id": "experiment.crypto.mempool-status",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ]
+      }
+    },
+    {
+      "id": "experiment.crypto.balance-sample",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "structured"
+        ],
+        "fields": {
+          "asset": {
+            "valueKinds": [
+              "reference"
+            ],
+            "required": true
+          },
+          "amount": {
+            "valueKinds": [
+              "decimal"
+            ],
+            "required": true
+          }
+        },
+        "seriesType": "gauge"
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "alice",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "alice"
+    },
+    {
+      "id": "bob",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "bob"
+    },
+    {
+      "id": "btc",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "btc"
+    },
+    {
+      "id": "eth",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "eth"
+    },
+    {
+      "id": "usdc",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "usdc"
+    },
+    {
+      "id": "bitcoin",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "bitcoin"
+    },
+    {
+      "id": "ethereum",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "ethereum"
+    },
+    {
+      "id": "btc-address-a",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "btc-address-a"
+    },
+    {
+      "id": "btc-address-b",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "btc-address-b"
+    },
+    {
+      "id": "eth-account-a",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "eth-account-a"
+    },
+    {
+      "id": "eth-account-b",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "eth-account-b"
+    },
+    {
+      "id": "node-a",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "node-a"
+    },
+    {
+      "id": "node-b",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "node-b"
+    },
+    {
+      "id": "pool",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "pool"
+    },
+    {
+      "id": "validator",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "validator"
+    },
+    {
+      "id": "block-parent",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "block-parent"
+    },
+    {
+      "id": "block-a",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "block-a"
+    },
+    {
+      "id": "block-b",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "block-b"
+    },
+    {
+      "id": "block-c",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "block-c"
+    },
+    {
+      "id": "utxo-in",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "utxo-in"
+    },
+    {
+      "id": "utxo-pay",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "utxo-pay"
+    },
+    {
+      "id": "utxo-change",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "utxo-change"
+    },
+    {
+      "id": "tx-btc",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "tx-btc"
+    },
+    {
+      "id": "tx-eth",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "tx-eth"
+    },
+    {
+      "id": "tx-usdc",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "tx-usdc"
+    },
+    {
+      "id": "tx-swap",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "tx-swap"
+    },
+    {
+      "id": "tx-stake",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "tx-stake"
+    },
+    {
+      "id": "tx-failed",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "tx-failed"
+    },
+    {
+      "id": "tx-reorg",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "tx-reorg"
+    },
+    {
+      "id": "bitcoin-log",
+      "kind": "source",
+      "basis": "reported",
+      "label": "bitcoin-log"
+    },
+    {
+      "id": "ethereum-log-a",
+      "kind": "source",
+      "basis": "reported",
+      "label": "ethereum-log-a"
+    },
+    {
+      "id": "ethereum-log-b",
+      "kind": "source",
+      "basis": "reported",
+      "label": "ethereum-log-b"
+    },
+    {
+      "id": "control-0",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.controls",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "alice",
+          "role": "controller"
+        },
+        {
+          "recordId": "btc-address-a",
+          "role": "account"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "control-1",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.controls",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "bob",
+          "role": "controller"
+        },
+        {
+          "recordId": "btc-address-b",
+          "role": "account"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "control-2",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.controls",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "alice",
+          "role": "controller"
+        },
+        {
+          "recordId": "eth-account-a",
+          "role": "account"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "control-3",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.controls",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "bob",
+          "role": "controller"
+        },
+        {
+          "recordId": "eth-account-b",
+          "role": "account"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "utxo-amount-0",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "utxo-in",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "btc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.05000000"
+          }
+        }
+      },
+      "time": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "utxo-amount-1",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "utxo-pay",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "btc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.01000000"
+          }
+        }
+      },
+      "time": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "utxo-amount-2",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "utxo-change",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "btc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.03999000"
+          }
+        }
+      },
+      "time": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "lock-utxo-in",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.output-lock",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "utxo-in",
+          "role": "output"
+        },
+        {
+          "recordId": "btc-address-a",
+          "role": "address"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "lock-utxo-pay",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.output-lock",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "utxo-pay",
+          "role": "output"
+        },
+        {
+          "recordId": "btc-address-b",
+          "role": "address"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "lock-utxo-change",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.output-lock",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "utxo-change",
+          "role": "output"
+        },
+        {
+          "recordId": "btc-address-a",
+          "role": "address"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "btc-exec",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.transaction-execution",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:10:00.100Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-btc",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "btc-input",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.consumes",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "tx-btc",
+          "role": "transaction"
+        },
+        {
+          "recordId": "utxo-in",
+          "role": "output"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "point",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T09:10:00.100Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creates-utxo-pay",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.creates",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "tx-btc",
+          "role": "transaction"
+        },
+        {
+          "recordId": "utxo-pay",
+          "role": "output"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "point",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T09:10:00.100Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creates-utxo-change",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.creates",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "tx-btc",
+          "role": "transaction"
+        },
+        {
+          "recordId": "utxo-change",
+          "role": "output"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "point",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T09:10:00.100Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "btc-fee",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "btc-exec",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "btc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.00001000"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "eth-exec",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.transaction-execution",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:20:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-eth",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "eth-transfer",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-movement",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:20:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-eth",
+          "role": "transaction"
+        },
+        {
+          "recordId": "eth-account-b",
+          "role": "sender"
+        },
+        {
+          "recordId": "eth-account-a",
+          "role": "recipient"
+        }
+      ]
+    },
+    {
+      "id": "eth-transfer-amount",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "eth-transfer",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "eth"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "2"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "usdc-exec",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.transaction-execution",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:25:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-usdc",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "usdc-transfer",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-movement",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:25:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-usdc",
+          "role": "transaction"
+        },
+        {
+          "recordId": "eth-account-b",
+          "role": "sender"
+        },
+        {
+          "recordId": "eth-account-a",
+          "role": "recipient"
+        }
+      ]
+    },
+    {
+      "id": "usdc-transfer-amount",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "usdc-transfer",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "200"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "usdc-fee",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "usdc-exec",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "eth"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.001"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "swap-exec",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.transaction-execution",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:30:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-swap",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "swap-out",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-movement",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:30:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-swap",
+          "role": "transaction"
+        },
+        {
+          "recordId": "eth-account-a",
+          "role": "sender"
+        },
+        {
+          "recordId": "pool",
+          "role": "recipient"
+        }
+      ]
+    },
+    {
+      "id": "swap-out-amount",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "swap-out",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "eth"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.5"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "swap-in",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-movement",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:30:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-swap",
+          "role": "transaction"
+        },
+        {
+          "recordId": "pool",
+          "role": "sender"
+        },
+        {
+          "recordId": "eth-account-a",
+          "role": "recipient"
+        }
+      ]
+    },
+    {
+      "id": "swap-in-amount",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "swap-in",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "1500"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "swap-fee",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "swap-exec",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "eth"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.002"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "stake-exec",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.transaction-execution",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T09:50:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-stake",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "stake-position",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.staking",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "alice",
+          "role": "owner"
+        },
+        {
+          "recordId": "validator",
+          "role": "validator"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T09:50:00.000Z"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "instant",
+              "value": "2026-12-12T10:30:00.000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "staked-amount",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "stake-position",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "eth"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "1"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "failed-exec",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.transaction-execution",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:00:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-failed",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "failed-outcome",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.execution-status",
+        "version": "1.0.0"
+      },
+      "subjectId": "failed-exec",
+      "value": {
+        "kind": "category",
+        "value": "reverted"
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "failed-fee",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "failed-exec",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "eth"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.003"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "failed-intent",
+      "kind": "occurrence",
+      "basis": "planned",
+      "type": {
+        "id": "experiment.crypto.requested-swap",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:00:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-failed",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "intended-amount",
+      "kind": "observation",
+      "basis": "planned",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "failed-intent",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "eth"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.2"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "parent-block-a",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-parent",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "block-a",
+          "role": "child"
+        },
+        {
+          "recordId": "block-parent",
+          "role": "parent"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "parent-block-b",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-parent",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "block-b",
+          "role": "child"
+        },
+        {
+          "recordId": "block-parent",
+          "role": "parent"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "parent-block-c",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-parent",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "block-c",
+          "role": "child"
+        },
+        {
+          "recordId": "block-b",
+          "role": "parent"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "height-block-parent",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-height",
+        "version": "1.0.0"
+      },
+      "subjectId": "block-parent",
+      "value": {
+        "kind": "decimal",
+        "value": "100"
+      },
+      "time": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "height-block-a",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-height",
+        "version": "1.0.0"
+      },
+      "subjectId": "block-a",
+      "value": {
+        "kind": "decimal",
+        "value": "101"
+      },
+      "time": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "height-block-b",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-height",
+        "version": "1.0.0"
+      },
+      "subjectId": "block-b",
+      "value": {
+        "kind": "decimal",
+        "value": "101"
+      },
+      "time": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "height-block-c",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-height",
+        "version": "1.0.0"
+      },
+      "subjectId": "block-c",
+      "value": {
+        "kind": "decimal",
+        "value": "102"
+      },
+      "time": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "reorg-broadcast",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.broadcast",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:09:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-reorg",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "inclusion-block-a",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-inclusion",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:10:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-reorg",
+          "role": "transaction"
+        },
+        {
+          "recordId": "block-a",
+          "role": "block"
+        }
+      ]
+    },
+    {
+      "id": "inclusion-block-c",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-inclusion",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:15:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "tx-reorg",
+          "role": "transaction"
+        },
+        {
+          "recordId": "block-c",
+          "role": "block"
+        }
+      ]
+    },
+    {
+      "id": "reorg-node-a",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.reorganization",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:12:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "node-a",
+          "role": "node"
+        },
+        {
+          "recordId": "block-a",
+          "role": "old-tip"
+        },
+        {
+          "recordId": "block-b",
+          "role": "new-tip"
+        }
+      ]
+    },
+    {
+      "id": "a-in",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.canonical-status",
+        "version": "1.0.0"
+      },
+      "subjectId": "tx-reorg",
+      "value": {
+        "kind": "category",
+        "value": "included"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T10:10:00.000Z"
+          },
+          "inclusive": true
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T10:12:00.000Z"
+          },
+          "inclusive": false
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-a",
+        "sourceIds": [
+          "ethereum-log-a"
+        ]
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T10:10:00.200Z"
+      }
+    },
+    {
+      "id": "a-out",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.canonical-status",
+        "version": "1.0.0"
+      },
+      "subjectId": "tx-reorg",
+      "value": {
+        "kind": "category",
+        "value": "not-included"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T10:12:00.000Z"
+          },
+          "inclusive": true
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T10:15:00.000Z"
+          },
+          "inclusive": false
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-a",
+        "sourceIds": [
+          "ethereum-log-a"
+        ]
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T10:12:00.100Z"
+      }
+    },
+    {
+      "id": "b-in",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.canonical-status",
+        "version": "1.0.0"
+      },
+      "subjectId": "tx-reorg",
+      "value": {
+        "kind": "category",
+        "value": "included"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T10:10:00.500Z"
+          },
+          "inclusive": true
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T10:13:00.000Z"
+          },
+          "inclusive": false
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-b",
+        "sourceIds": [
+          "ethereum-log-b"
+        ]
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T10:10:00.700Z"
+      }
+    },
+    {
+      "id": "a-again",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.canonical-status",
+        "version": "1.0.0"
+      },
+      "subjectId": "tx-reorg",
+      "value": {
+        "kind": "category",
+        "value": "included"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T10:15:00.000Z"
+          },
+          "inclusive": true
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T10:30:00.000Z"
+          },
+          "inclusive": false
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-a",
+        "sourceIds": [
+          "ethereum-log-a"
+        ]
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T10:15:00.200Z"
+      }
+    },
+    {
+      "id": "reorg-transfer-amount",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "tx-reorg",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "100"
+          }
+        }
+      },
+      "time": {
+        "kind": "unknown"
+      }
+    },
+    {
+      "id": "pending-seen",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.mempool-status",
+        "version": "1.0.0"
+      },
+      "subjectId": "tx-reorg",
+      "value": {
+        "kind": "category",
+        "value": "pending"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:09:00.400Z"
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-a",
+        "sourceIds": [
+          "ethereum-log-a"
+        ]
+      },
+      "observedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T10:09:00.400Z"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T10:09:00.900Z"
+      }
+    },
+    {
+      "id": "balance-0",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.balance-sample",
+        "version": "1.0.0"
+      },
+      "subjectId": "eth-account-a",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "1700"
+          }
+        }
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:09:59.000Z"
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-a",
+        "sourceIds": [
+          "ethereum-log-a"
+        ]
+      }
+    },
+    {
+      "id": "balance-1",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.balance-sample",
+        "version": "1.0.0"
+      },
+      "subjectId": "eth-account-a",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "1800"
+          }
+        }
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:10:01.000Z"
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-a",
+        "sourceIds": [
+          "ethereum-log-a"
+        ]
+      }
+    },
+    {
+      "id": "balance-2",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.balance-sample",
+        "version": "1.0.0"
+      },
+      "subjectId": "eth-account-a",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "1700"
+          }
+        }
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:12:01.000Z"
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-a",
+        "sourceIds": [
+          "ethereum-log-a"
+        ]
+      }
+    },
+    {
+      "id": "balance-3",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.balance-sample",
+        "version": "1.0.0"
+      },
+      "subjectId": "eth-account-a",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "1800"
+          }
+        }
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T10:15:01.000Z"
+        }
+      },
+      "provenance": {
+        "assertedBy": "node-a",
+        "sourceIds": [
+          "ethereum-log-a"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "example": "blockchain"
+  }
+}

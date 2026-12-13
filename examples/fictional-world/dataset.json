@@ -1,0 +1,555 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.saga.realm",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.saga.character",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.saga.name",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "subject": {
+          "types": [
+            "org.example.saga.character"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.saga.reign",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "realm",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.saga.realm"
+          ]
+        },
+        {
+          "id": "ruler",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.saga.character"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    },
+    {
+      "id": "org.example.saga.death",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "subject"
+        }
+      ]
+    },
+    {
+      "id": "org.example.saga.partition",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "subject"
+        }
+      ]
+    },
+    {
+      "id": "org.example.saga.coronation",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "subject"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "kestrel",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Kingdom of Kestrel"
+    },
+    {
+      "id": "north-kestrel",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "North Kestrel",
+      "lineage": [
+        {
+          "recordId": "kestrel",
+          "relation": "derives-from"
+        }
+      ]
+    },
+    {
+      "id": "south-kestrel",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "South Kestrel",
+      "lineage": [
+        {
+          "recordId": "kestrel",
+          "relation": "derives-from"
+        }
+      ]
+    },
+    {
+      "id": "kestrel.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "kestrel",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.saga.realm",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "north-kestrel.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "north-kestrel",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.saga.realm",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "south-kestrel.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "south-kestrel",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.saga.realm",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "ilsa",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Ilsa"
+    },
+    {
+      "id": "teodor",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Teodor"
+    },
+    {
+      "id": "mara",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Mara"
+    },
+    {
+      "id": "ilsa.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "ilsa",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.saga.character",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "teodor.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "teodor",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.saga.character",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "mara.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "mara",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.saga.character",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "ilsa.name.1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.saga.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "ilsa",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "0470"
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Ilsa of Varn"
+      },
+      "extensions": {
+        "org.example.saga": {
+          "reckoning": "AR 470–498"
+        }
+      }
+    },
+    {
+      "id": "ilsa.name.2",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.saga.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "ilsa",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "0498"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "0521"
+          }
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Queen Ilsa"
+      },
+      "extensions": {
+        "org.example.saga": {
+          "reckoning": "AR 498–521"
+        }
+      }
+    },
+    {
+      "id": "reign-ilsa",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.saga.reign",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "kestrel",
+          "role": "realm"
+        },
+        {
+          "recordId": "ilsa",
+          "role": "ruler"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "0498"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "0521"
+            }
+          }
+        }
+      ],
+      "extensions": {
+        "org.example.saga": {
+          "reckoning": "AR 498–521"
+        }
+      }
+    },
+    {
+      "id": "teodor-dies",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.saga.death",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "0520"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "teodor",
+          "role": "subject"
+        }
+      ],
+      "extensions": {
+        "org.example.saga": {
+          "reckoning": "AR 520"
+        }
+      }
+    },
+    {
+      "id": "reign-mara",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.saga.reign",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "kestrel",
+          "role": "realm"
+        },
+        {
+          "recordId": "mara",
+          "role": "ruler"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "0521"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "0530"
+            }
+          }
+        }
+      ],
+      "extensions": {
+        "org.example.saga": {
+          "reckoning": "AR 521–530"
+        }
+      }
+    },
+    {
+      "id": "the-split",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.saga.partition",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "0530"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "kestrel",
+          "role": "subject"
+        },
+        {
+          "recordId": "north-kestrel",
+          "role": "subject"
+        },
+        {
+          "recordId": "south-kestrel",
+          "role": "subject"
+        }
+      ],
+      "extensions": {
+        "org.example.saga": {
+          "reckoning": "AR 530"
+        }
+      }
+    },
+    {
+      "id": "teodor-crowned",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.saga.coronation",
+        "version": "1.0.0"
+      },
+      "basis": "hypothetical",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "0521"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "teodor",
+          "role": "subject"
+        }
+      ],
+      "extensions": {
+        "org.example.saga": {
+          "replaces": [
+            "teodor-dies"
+          ]
+        }
+      },
+      "scenarioId": "heir-lives"
+    },
+    {
+      "id": "reign-teodor",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.saga.reign",
+        "version": "1.0.0"
+      },
+      "basis": "hypothetical",
+      "participants": [
+        {
+          "recordId": "kestrel",
+          "role": "realm"
+        },
+        {
+          "recordId": "teodor",
+          "role": "ruler"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "0521"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "0548"
+            }
+          }
+        }
+      ],
+      "extensions": {
+        "org.example.saga": {
+          "replaces": [
+            "reign-mara",
+            "the-split"
+          ]
+        }
+      },
+      "scenarioId": "heir-lives"
+    }
+  ],
+  "metadata": {
+    "example": "fictional-world"
+  }
+}

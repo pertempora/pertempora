@@ -1,0 +1,687 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.genealogy.document",
+      "version": "1.0.0",
+      "kind": "source"
+    },
+    {
+      "id": "org.example.genealogy.person",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.genealogy.name",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "seriesType": "state",
+        "subject": {
+          "types": [
+            "org.example.genealogy.person"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.genealogy.birth",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "temporal": {
+        "extentKinds": [
+          "point"
+        ]
+      },
+      "roles": [
+        {
+          "id": "child",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.genealogy.person"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.genealogy.death",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "temporal": {
+        "extentKinds": [
+          "point"
+        ]
+      },
+      "roles": [
+        {
+          "id": "deceased",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.genealogy.person"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.genealogy.marriage",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "symmetric",
+      "roles": [
+        {
+          "id": "spouse",
+          "cardinality": {
+            "min": 2,
+            "max": 2
+          },
+          "types": [
+            "org.example.genealogy.person"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    },
+    {
+      "id": "org.example.genealogy.parent-child",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "parent",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "id": "child",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "temporal": {
+        "validity": "optional"
+      }
+    },
+    {
+      "id": "org.example.genealogy.confidence",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "categories": {
+          "closed": true,
+          "codes": {
+            "tentative": {},
+            "probable": {},
+            "proven": {}
+          }
+        },
+        "subject": {
+          "recordKinds": [
+            "relationship"
+          ],
+          "types": [
+            "core.identity.same-subject"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "register",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Parish register",
+      "citation": "St. Example baptisms 1842, entry 31",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1842-03-14"
+        }
+      }
+    },
+    {
+      "id": "register.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "register",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.genealogy.document",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "census",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Census return",
+      "citation": "Census 1850, district 4, sheet 12",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1850-06-01"
+        }
+      }
+    },
+    {
+      "id": "census.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "census",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.genealogy.document",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gravestone",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Gravestone",
+      "citation": "Old churchyard, row C",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1901"
+        }
+      }
+    },
+    {
+      "id": "gravestone.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "gravestone",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.genealogy.document",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "johann",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Johann Müller",
+      "provenance": {
+        "sourceIds": [
+          "register"
+        ]
+      }
+    },
+    {
+      "id": "johann.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "johann",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.genealogy.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "johann.name",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.genealogy.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "johann",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1842-03-14"
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Johann Müller",
+        "language": "de"
+      },
+      "provenance": {
+        "sourceIds": [
+          "register"
+        ]
+      }
+    },
+    {
+      "id": "john",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "John Miller",
+      "provenance": {
+        "sourceIds": [
+          "census"
+        ]
+      }
+    },
+    {
+      "id": "john.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "john",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.genealogy.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "john.name",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.genealogy.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "john",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1850-06-01"
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "John Miller",
+        "language": "en"
+      },
+      "provenance": {
+        "sourceIds": [
+          "census"
+        ]
+      }
+    },
+    {
+      "id": "maria",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Maria Weber"
+    },
+    {
+      "id": "maria.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "maria",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.genealogy.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "anna",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Anna Miller"
+    },
+    {
+      "id": "anna.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "anna",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.genealogy.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "birth-register",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.genealogy.birth",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1842-03-10"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "johann",
+          "role": "child"
+        }
+      ],
+      "provenance": {
+        "sourceIds": [
+          "register"
+        ],
+        "original": {
+          "value": "born the tenth of March"
+        }
+      }
+    },
+    {
+      "id": "birth-census",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.genealogy.birth",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "between",
+          "earliest": {
+            "kind": "calendar",
+            "value": "1841-06-02"
+          },
+          "latest": {
+            "kind": "calendar",
+            "value": "1842-06-01"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "john",
+          "role": "child"
+        }
+      ],
+      "provenance": {
+        "sourceIds": [
+          "census"
+        ],
+        "original": {
+          "value": "age 8"
+        }
+      }
+    },
+    {
+      "id": "birth-gravestone",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.genealogy.birth",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "between",
+          "earliest": {
+            "kind": "calendar",
+            "value": "1841-02-03"
+          },
+          "latest": {
+            "kind": "calendar",
+            "value": "1842-02-02"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "johann",
+          "role": "child"
+        }
+      ],
+      "provenance": {
+        "sourceIds": [
+          "gravestone"
+        ],
+        "original": {
+          "value": "aged 59 years"
+        }
+      }
+    },
+    {
+      "id": "death",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.genealogy.death",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1901-02-02"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "johann",
+          "role": "deceased"
+        }
+      ],
+      "provenance": {
+        "sourceIds": [
+          "gravestone"
+        ]
+      }
+    },
+    {
+      "id": "marriage",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.genealogy.marriage",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "john",
+          "role": "spouse"
+        },
+        {
+          "recordId": "maria",
+          "role": "spouse"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1866-05-12"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1901-02-02"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "anna-parent",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.genealogy.parent-child",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "john",
+          "role": "parent"
+        },
+        {
+          "recordId": "anna",
+          "role": "child"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "birth-anna",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.genealogy.birth",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "approximate",
+          "position": {
+            "kind": "calendar",
+            "value": "1868"
+          },
+          "tolerance": {
+            "amount": "P2Y"
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "anna",
+          "role": "child"
+        }
+      ],
+      "provenance": {
+        "original": {
+          "value": "abt. 1868"
+        },
+        "procedure": "Researcher convention: \"abt.\" read as within two years"
+      }
+    },
+    {
+      "id": "johann-is-john",
+      "kind": "relationship",
+      "type": {
+        "id": "core.identity.same-subject",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "johann",
+          "role": "record"
+        },
+        {
+          "recordId": "john",
+          "role": "record"
+        }
+      ],
+      "validity": [],
+      "provenance": {
+        "assertedBy": "researcher",
+        "method": "inferred",
+        "procedure": "Same parish, spouse and occupation; anglicized name"
+      }
+    },
+    {
+      "id": "johann-is-john.confidence",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.genealogy.confidence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "johann-is-john",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "probable"
+      },
+      "provenance": {
+        "assertedBy": "researcher"
+      }
+    }
+  ],
+  "metadata": {
+    "example": "historical-reconstruction"
+  }
+}

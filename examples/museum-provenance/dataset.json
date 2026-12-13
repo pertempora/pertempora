@@ -1,0 +1,685 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.provenance.artwork",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.provenance.party",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.provenance.ownership",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "owner",
+          "cardinality": {
+            "min": 1
+          },
+          "types": [
+            "org.example.provenance.party"
+          ]
+        },
+        {
+          "id": "work",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.provenance.artwork"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    },
+    {
+      "id": "org.example.provenance.sale",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "work",
+          "types": [
+            "org.example.provenance.artwork"
+          ]
+        },
+        {
+          "id": "party",
+          "types": [
+            "org.example.provenance.party"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.provenance.seizure",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "work",
+          "types": [
+            "org.example.provenance.artwork"
+          ]
+        },
+        {
+          "id": "party",
+          "types": [
+            "org.example.provenance.party"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.provenance.restitution",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "work",
+          "types": [
+            "org.example.provenance.artwork"
+          ]
+        },
+        {
+          "id": "party",
+          "types": [
+            "org.example.provenance.party"
+          ]
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "orchard",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "The Orchard at Dusk (oil on canvas)"
+    },
+    {
+      "id": "orchard.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "orchard",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.provenance.artwork",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "vos",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Galerie Vos"
+    },
+    {
+      "id": "vos.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "vos",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.provenance.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "amsel",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Ruth Amsel"
+    },
+    {
+      "id": "amsel.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "amsel",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.provenance.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "heirs",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Heirs of Ruth Amsel"
+    },
+    {
+      "id": "heirs.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "heirs",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.provenance.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "museum",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "City Museum of Art"
+    },
+    {
+      "id": "museum.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "museum",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.provenance.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "stock-book",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Galerie Vos stock book, 1920–1930",
+      "created": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1920-01-01"
+          },
+          "inclusive": true
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1931-01-01"
+          },
+          "inclusive": false
+        }
+      }
+    },
+    {
+      "id": "letter-1932",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Letter from Ruth Amsel describing the painting in her drawing room, 1932",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1932"
+        }
+      }
+    },
+    {
+      "id": "auction-1958",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Auction catalogue, lot 88, 1958",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1958"
+        }
+      }
+    },
+    {
+      "id": "claim-2016",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Restitution claim filed by the heirs, 2016",
+      "created": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2016"
+        }
+      }
+    },
+    {
+      "id": "owned-by-vos",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.provenance.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "museum-catalogue",
+        "sourceIds": [
+          "stock-book"
+        ]
+      },
+      "participants": [
+        {
+          "recordId": "vos",
+          "role": "owner"
+        },
+        {
+          "recordId": "orchard",
+          "role": "work"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "1921"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "1923"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "1928"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "1932"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "owned-by-amsel",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.provenance.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "museum-catalogue",
+        "sourceIds": [
+          "stock-book",
+          "letter-1932"
+        ]
+      },
+      "participants": [
+        {
+          "recordId": "amsel",
+          "role": "owner"
+        },
+        {
+          "recordId": "orchard",
+          "role": "work"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "1928"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "1932"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1941"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sale-1941",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.provenance.sale",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1941"
+        }
+      },
+      "provenance": {
+        "assertedBy": "museum-catalogue",
+        "sourceIds": []
+      },
+      "participants": [
+        {
+          "recordId": "orchard",
+          "role": "work"
+        },
+        {
+          "recordId": "amsel",
+          "role": "party"
+        }
+      ]
+    },
+    {
+      "id": "seizure-1941",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.provenance.seizure",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "1941"
+        }
+      },
+      "provenance": {
+        "assertedBy": "amsel-heirs",
+        "sourceIds": [
+          "claim-2016"
+        ]
+      },
+      "participants": [
+        {
+          "recordId": "orchard",
+          "role": "work"
+        },
+        {
+          "recordId": "amsel",
+          "role": "party"
+        }
+      ]
+    },
+    {
+      "id": "owned-by-amsel-per-heirs",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.provenance.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "amsel-heirs",
+        "sourceIds": [
+          "claim-2016"
+        ]
+      },
+      "participants": [
+        {
+          "recordId": "amsel",
+          "role": "owner"
+        },
+        {
+          "recordId": "orchard",
+          "role": "work"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "1928"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "1932"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1950"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "owned-by-heirs-per-heirs",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.provenance.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "amsel-heirs",
+        "sourceIds": [
+          "claim-2016"
+        ]
+      },
+      "participants": [
+        {
+          "recordId": "heirs",
+          "role": "owner"
+        },
+        {
+          "recordId": "orchard",
+          "role": "work"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1950"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "owned-by-museum",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.provenance.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "museum-catalogue",
+        "sourceIds": [
+          "auction-1958"
+        ]
+      },
+      "participants": [
+        {
+          "recordId": "museum",
+          "role": "owner"
+        },
+        {
+          "recordId": "orchard",
+          "role": "work"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1958"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2019"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "restitution-2019",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.provenance.restitution",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2019"
+        }
+      },
+      "provenance": {
+        "assertedBy": "museum-catalogue",
+        "sourceIds": [
+          "claim-2016"
+        ]
+      },
+      "participants": [
+        {
+          "recordId": "orchard",
+          "role": "work"
+        },
+        {
+          "recordId": "heirs",
+          "role": "party"
+        }
+      ]
+    },
+    {
+      "id": "owned-by-heirs",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.provenance.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "museum-catalogue",
+        "sourceIds": [
+          "claim-2016"
+        ]
+      },
+      "participants": [
+        {
+          "recordId": "heirs",
+          "role": "owner"
+        },
+        {
+          "recordId": "orchard",
+          "role": "work"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2019"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "museum-provenance"
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.garden.appearance",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "seriesType": "state"
+      }
+    },
+    {
+      "id": "org.example.garden.behaviour",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ]
+      }
+    },
+    {
+      "id": "org.example.garden.length",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "cm",
+        "seriesType": "gauge",
+        "interpolation": "none"
+      }
+    },
+    {
+      "id": "org.example.garden.worm",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.garden.larva",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.garden.insect",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.garden.butterfly",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.garden.moth",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.garden.tree",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.garden.person",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.garden.feeds-on",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "eater",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.garden.larva"
+          ]
+        },
+        {
+          "id": "food",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.garden.tree"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required"
+      }
+    },
+    {
+      "id": "org.example.garden.photograph",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "subject"
+        },
+        {
+          "id": "photographer"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "creature",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "the long green thing on the fig tree",
+      "provenance": {
+        "assertedBy": "nora"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-14"
+      }
+    },
+    {
+      "id": "creature.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-06-14"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-08-10"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "existed"
+      },
+      "provenance": {
+        "assertedBy": "nora"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-14"
+      }
+    },
+    {
+      "id": "creature.appearance",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.garden.appearance",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-06-14"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-07-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Long, green and soft, with tiny feet"
+      },
+      "provenance": {
+        "assertedBy": "nora"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-14"
+      }
+    },
+    {
+      "id": "creature.behaviour",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.garden.behaviour",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-06-14"
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Moves slowly along a leaf and eats it"
+      },
+      "provenance": {
+        "assertedBy": "nora"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-14"
+      }
+    },
+    {
+      "id": "creature.length",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.garden.length",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-06-14"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "4",
+        "unit": "cm"
+      },
+      "provenance": {
+        "assertedBy": "nora"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-14"
+      }
+    },
+    {
+      "id": "creature.kind.worm",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.garden.worm",
+        "version": "1.0.0"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-15"
+      },
+      "provenance": {
+        "assertedBy": "nora",
+        "method": "guessed"
+      }
+    },
+    {
+      "id": "creature.kind.larva",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-06-14"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-07-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.garden.larva",
+        "version": "1.0.0"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-16"
+      },
+      "provenance": {
+        "assertedBy": "nora",
+        "method": "looked it up"
+      },
+      "lineage": [
+        {
+          "recordId": "creature.kind.worm",
+          "relation": "corrects"
+        }
+      ]
+    },
+    {
+      "id": "creature.kind.insect",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-07-09"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-08-10"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.garden.insect",
+        "version": "1.0.0"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-07-09"
+      },
+      "provenance": {
+        "assertedBy": "nora",
+        "method": "saw it emerge"
+      }
+    },
+    {
+      "id": "creature.kind.butterfly",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-07-09"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-08-10"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.garden.butterfly",
+        "version": "1.0.0"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-07-10"
+      },
+      "provenance": {
+        "assertedBy": "nora",
+        "method": "identified from a book"
+      }
+    },
+    {
+      "id": "creature.kind.moth",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "creature",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-07-09"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-08-10"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.garden.moth",
+        "version": "1.0.0"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-07-11"
+      },
+      "provenance": {
+        "assertedBy": "eli",
+        "method": "identified from a book"
+      },
+      "lineage": [
+        {
+          "recordId": "creature.kind.butterfly",
+          "relation": "corrects"
+        }
+      ]
+    },
+    {
+      "id": "fig",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "the fig tree by the back fence",
+      "provenance": {
+        "assertedBy": "nora"
+      }
+    },
+    {
+      "id": "fig.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fig",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.garden.tree",
+        "version": "1.0.0"
+      },
+      "provenance": {
+        "assertedBy": "nora"
+      }
+    },
+    {
+      "id": "nora",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Nora"
+    },
+    {
+      "id": "nora.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "nora",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.garden.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "creature-eats-fig",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.garden.feeds-on",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "nora"
+      },
+      "participants": [
+        {
+          "recordId": "creature",
+          "role": "eater"
+        },
+        {
+          "recordId": "fig",
+          "role": "food"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-06-14"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-07-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.garden.photograph",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-06-20"
+        }
+      },
+      "label": "Nora photographs it for a school project",
+      "participants": [
+        {
+          "recordId": "creature",
+          "role": "subject"
+        },
+        {
+          "recordId": "nora",
+          "role": "photographer"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "nora"
+      }
+    },
+    {
+      "id": "elis-caterpillar",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "the caterpillar Eli found",
+      "provenance": {
+        "assertedBy": "eli"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-18"
+      }
+    },
+    {
+      "id": "elis-caterpillar.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "elis-caterpillar",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.garden.larva",
+        "version": "1.0.0"
+      },
+      "provenance": {
+        "assertedBy": "eli"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-18"
+      }
+    },
+    {
+      "id": "same-caterpillar",
+      "kind": "relationship",
+      "type": {
+        "id": "core.identity.same-subject",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "nora"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-20"
+      },
+      "participants": [
+        {
+          "recordId": "creature",
+          "role": "record"
+        },
+        {
+          "recordId": "elis-caterpillar",
+          "role": "record"
+        }
+      ],
+      "validity": []
+    }
+  ],
+  "metadata": {
+    "example": "garden-creature"
+  }
+}

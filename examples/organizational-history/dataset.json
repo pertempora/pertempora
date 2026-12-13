@@ -1,0 +1,821 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.orgs.person",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.orgs.organization",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.orgs.name",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "subject": {
+          "types": [
+            "org.example.orgs.organization"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.orgs.team",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.orgs.team-membership",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "team",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orgs.team"
+          ],
+          "participantValidity": "forbidden"
+        },
+        {
+          "id": "lead",
+          "concurrentMax": 1,
+          "types": [
+            "org.example.orgs.person"
+          ],
+          "participantValidity": "required"
+        },
+        {
+          "id": "member",
+          "types": [
+            "org.example.orgs.person"
+          ],
+          "participantValidity": "required"
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "participantsWithinValidity": true
+      }
+    },
+    {
+      "id": "org.example.orgs.reports-to",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "report",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orgs.person"
+          ]
+        },
+        {
+          "id": "manager",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orgs.person"
+          ]
+        }
+      ],
+      "inverse": {
+        "labels": {
+          "en": "manages"
+        }
+      },
+      "temporal": {
+        "validity": "required"
+      }
+    },
+    {
+      "id": "org.example.orgs.acquisition",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "acquirer",
+          "cardinality": {
+            "min": 1
+          },
+          "types": [
+            "org.example.orgs.organization"
+          ]
+        },
+        {
+          "id": "acquired",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orgs.organization"
+          ]
+        },
+        {
+          "id": "successor",
+          "cardinality": {
+            "max": 1
+          },
+          "types": [
+            "org.example.orgs.organization"
+          ]
+        }
+      ],
+      "temporal": {
+        "extentKinds": [
+          "point"
+        ]
+      }
+    },
+    {
+      "id": "org.example.orgs.employment",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "employee",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orgs.person"
+          ]
+        },
+        {
+          "id": "employer",
+          "concurrentMax": 1,
+          "types": [
+            "org.example.orgs.organization"
+          ],
+          "participantValidity": "required"
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "participantsWithinValidity": true
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "alice",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Alice"
+    },
+    {
+      "id": "alice.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "alice",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orgs.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "bob",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Bob"
+    },
+    {
+      "id": "bob.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "bob",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orgs.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "chen",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Chen"
+    },
+    {
+      "id": "chen.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "chen",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orgs.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "acme",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Acme"
+    },
+    {
+      "id": "acme.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "acme",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orgs.organization",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "acme.name.1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orgs.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "acme",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2010-05-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2020-01-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Acme Widgets"
+      }
+    },
+    {
+      "id": "acme.name.2",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orgs.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "acme",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2020-01-01"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2025"
+          }
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Acme"
+      }
+    },
+    {
+      "id": "beta-inc",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Beta Inc."
+    },
+    {
+      "id": "beta-inc.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "beta-inc",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orgs.organization",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "beta-inc.name",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orgs.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "beta-inc",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2011-03-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2019-04-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Beta Inc."
+      }
+    },
+    {
+      "id": "beta-division",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Acme Beta division",
+      "lineage": [
+        {
+          "recordId": "beta-inc",
+          "relation": "succeeds"
+        }
+      ]
+    },
+    {
+      "id": "beta-division.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "beta-division",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orgs.organization",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "beta-division.name",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orgs.name",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "beta-division",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2019-04-01"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2025-06-30"
+          }
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Acme Beta"
+      }
+    },
+    {
+      "id": "platform",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Platform team"
+    },
+    {
+      "id": "platform.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "platform",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orgs.team",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "platform-members",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.orgs.team-membership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2015-03-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-01-01"
+            }
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "platform",
+          "role": "team"
+        },
+        {
+          "recordId": "alice",
+          "role": "lead",
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-03-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2018-07-01"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "recordId": "bob",
+          "role": "lead",
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2018-07-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2024-01-01"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "recordId": "bob",
+          "role": "member",
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2016-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2018-07-01"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "recordId": "chen",
+          "role": "member",
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "between",
+                  "earliest": {
+                    "kind": "calendar",
+                    "value": "2019-06"
+                  },
+                  "latest": {
+                    "kind": "calendar",
+                    "value": "2019-09"
+                  }
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2021-06-01"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bob-reports-to-alice",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.orgs.reports-to",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "bob",
+          "role": "report"
+        },
+        {
+          "recordId": "alice",
+          "role": "manager"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2016-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2018-07-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chen-reports-to-bob",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.orgs.reports-to",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "chen",
+          "role": "report"
+        },
+        {
+          "recordId": "bob",
+          "role": "manager"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "2019-06"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "2019-09"
+              }
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2021-06-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "acquisition",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.orgs.acquisition",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2019-04-01"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "acme",
+          "role": "acquirer"
+        },
+        {
+          "recordId": "beta-inc",
+          "role": "acquired"
+        },
+        {
+          "recordId": "beta-division",
+          "role": "successor"
+        }
+      ]
+    },
+    {
+      "id": "chen-employment",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.orgs.employment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2017-02-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2025-06-30"
+            }
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "chen",
+          "role": "employee"
+        },
+        {
+          "recordId": "beta-inc",
+          "role": "employer",
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2017-02-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019-04-01"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "recordId": "beta-division",
+          "role": "employer",
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019-04-01"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2025-06-30"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "relatedRecordIds": [
+        "acquisition"
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "organizational-history"
+  }
+}

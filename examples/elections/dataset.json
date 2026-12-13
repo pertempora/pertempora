@@ -1,0 +1,542 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.civic.office",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.civic.person",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.civic.holds-office",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "holder",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.civic.person"
+          ]
+        },
+        {
+          "id": "office",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.civic.office"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required"
+      }
+    },
+    {
+      "id": "org.example.civic.acting-in-office",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "holder",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.civic.person"
+          ]
+        },
+        {
+          "id": "office",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.civic.office"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required"
+      }
+    },
+    {
+      "id": "org.example.civic.election",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "office",
+          "types": [
+            "org.example.civic.office"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.civic.council-decision",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "office",
+          "types": [
+            "org.example.civic.office"
+          ]
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "mayor",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Mayor of Larkfield"
+    },
+    {
+      "id": "mayor.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "mayor",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.civic.office",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "patel",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Asha Patel"
+    },
+    {
+      "id": "patel.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "patel",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.civic.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "ochoa",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Luis Ochoa"
+    },
+    {
+      "id": "ochoa.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "ochoa",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.civic.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "lee",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Min Lee"
+    },
+    {
+      "id": "lee.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "lee",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.civic.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "reyes",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Dana Reyes"
+    },
+    {
+      "id": "reyes.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "reyes",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.civic.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "patel-mayor",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.civic.holds-office",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "electoral-commission"
+      },
+      "participants": [
+        {
+          "recordId": "patel",
+          "role": "holder"
+        },
+        {
+          "recordId": "mayor",
+          "role": "office"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2012-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2016-01-01"
+            }
+          }
+        },
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-01-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ochoa-mayor",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.civic.holds-office",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "electoral-commission"
+      },
+      "participants": [
+        {
+          "recordId": "ochoa",
+          "role": "holder"
+        },
+        {
+          "recordId": "mayor",
+          "role": "office"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2016-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2019-06-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lee-acting",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.civic.acting-in-office",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "electoral-commission"
+      },
+      "participants": [
+        {
+          "recordId": "lee",
+          "role": "holder"
+        },
+        {
+          "recordId": "mayor",
+          "role": "office"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2019-06-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2020-01-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "by-election-plan",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.civic.election",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2019-09-01"
+        }
+      },
+      "provenance": {
+        "assertedBy": "electoral-commission"
+      },
+      "participants": [
+        {
+          "recordId": "mayor",
+          "role": "office"
+        }
+      ],
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2019-06-03"
+      }
+    },
+    {
+      "id": "by-election-cancelled",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.civic.council-decision",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2019-07-10"
+        }
+      },
+      "label": "Council cancels the by-election",
+      "provenance": {
+        "assertedBy": "electoral-commission"
+      },
+      "participants": [
+        {
+          "recordId": "mayor",
+          "role": "office"
+        }
+      ],
+      "lineage": [
+        {
+          "recordId": "by-election-plan",
+          "relation": "cancels"
+        }
+      ]
+    },
+    {
+      "id": "election-2023",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.civic.election",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2023-11-07"
+        }
+      },
+      "provenance": {
+        "assertedBy": "electoral-commission"
+      },
+      "participants": [
+        {
+          "recordId": "mayor",
+          "role": "office"
+        }
+      ]
+    },
+    {
+      "id": "reyes-mayor",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.civic.holds-office",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "electoral-commission"
+      },
+      "participants": [
+        {
+          "recordId": "reyes",
+          "role": "holder"
+        },
+        {
+          "recordId": "mayor",
+          "role": "office"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-01-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reyes-mayor-per-campaign",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.civic.holds-office",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "patel-campaign"
+      },
+      "participants": [
+        {
+          "recordId": "reyes",
+          "role": "holder"
+        },
+        {
+          "recordId": "mayor",
+          "role": "office"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-02-20"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-01"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "elections"
+  }
+}

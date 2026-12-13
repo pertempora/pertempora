@@ -1,0 +1,479 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.clinic.patient",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.clinic.medicine",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.clinic.symptom",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "subject": {
+          "types": [
+            "org.example.clinic.patient"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.clinic.diagnosis",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "categories": {
+          "closed": true,
+          "codes": {
+            "bronchitis": {},
+            "pneumonia": {},
+            "asthma": {}
+          }
+        },
+        "subject": {
+          "types": [
+            "org.example.clinic.patient"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.clinic.course",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "patient",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.clinic.patient"
+          ]
+        },
+        {
+          "id": "medicine",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.clinic.medicine"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    },
+    {
+      "id": "org.example.clinic.dose",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "mg",
+        "subject": {
+          "recordKinds": [
+            "relationship"
+          ],
+          "types": [
+            "org.example.clinic.course"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.clinic.note",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "subject": {
+          "types": [
+            "org.example.clinic.patient"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "patient-204",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Patient 204"
+    },
+    {
+      "id": "patient-204.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "patient-204",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.clinic.patient",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "amoxicillin",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Amoxicillin"
+    },
+    {
+      "id": "amoxicillin.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "amoxicillin",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.clinic.medicine",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "patient-204.symptom",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.clinic.symptom",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "subjectId": "patient-204",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "approximate",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-02-10"
+            },
+            "tolerance": {
+              "amount": "P3D"
+            }
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-02-20"
+          }
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Persistent cough"
+      },
+      "provenance": {
+        "assertedBy": "dr-ito",
+        "original": {
+          "value": "started about ten days ago"
+        }
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-20"
+      }
+    },
+    {
+      "id": "dx-1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.clinic.diagnosis",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "patient-204",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "approximate",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-02-10"
+            },
+            "tolerance": {
+              "amount": "P3D"
+            }
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-02-20"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "bronchitis"
+      },
+      "provenance": {
+        "assertedBy": "dr-ito"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-20"
+      }
+    },
+    {
+      "id": "dx-2",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.clinic.diagnosis",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "patient-204",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "approximate",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-02-10"
+            },
+            "tolerance": {
+              "amount": "P3D"
+            }
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-02-24"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "pneumonia"
+      },
+      "provenance": {
+        "assertedBy": "dr-ito",
+        "method": "chest X-ray"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-24"
+      },
+      "lineage": [
+        {
+          "recordId": "dx-1",
+          "relation": "corrects"
+        }
+      ]
+    },
+    {
+      "id": "dx-3",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.clinic.diagnosis",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "patient-204",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "approximate",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-02-10"
+            },
+            "tolerance": {
+              "amount": "P3D"
+            }
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-03-05"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "asthma"
+      },
+      "provenance": {
+        "assertedBy": "dr-hale"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-03-05"
+      }
+    },
+    {
+      "id": "course-1",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.clinic.course",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "dr-ito"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-24"
+      },
+      "participants": [
+        {
+          "recordId": "patient-204",
+          "role": "patient"
+        },
+        {
+          "recordId": "amoxicillin",
+          "role": "medicine"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-02-24"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-03-02"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "course-1.dose",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.clinic.dose",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "course-1",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "500",
+        "unit": "mg"
+      },
+      "provenance": {
+        "assertedBy": "dr-ito"
+      }
+    },
+    {
+      "id": "note-1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.clinic.note",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "patient-204",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-02-20"
+        }
+      },
+      "value": {
+        "kind": "text",
+        "value": "Family history mentioned during visit"
+      },
+      "provenance": {
+        "assertedBy": "dr-ito"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-20"
+      }
+    },
+    {
+      "id": "note-1-withdrawn",
+      "kind": "observation",
+      "type": {
+        "id": "core.withdrawal",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "note-1",
+      "time": {
+        "kind": "unknown"
+      },
+      "value": {
+        "kind": "category",
+        "value": "private"
+      },
+      "provenance": {
+        "assertedBy": "dr-ito"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-03-01"
+      }
+    }
+  ],
+  "metadata": {
+    "example": "clinical-record"
+  }
+}

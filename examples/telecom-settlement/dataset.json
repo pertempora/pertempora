@@ -1,0 +1,1562 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "experiment.telecom.peering-agreement",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "originator",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "terminator",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.rate",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "structured"
+        ],
+        "fields": {
+          "asset": {
+            "valueKinds": [
+              "reference"
+            ],
+            "required": true
+          },
+          "amount": {
+            "valueKinds": [
+              "decimal"
+            ],
+            "required": true
+          },
+          "billingPeriod": {
+            "valueKinds": [
+              "quantity"
+            ],
+            "unit": "s",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "id": "experiment.telecom.authorization-issued",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "agreement",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "attempt",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "token",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.authorization",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "attempt",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "token",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.registration",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "carrier",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "endpoint",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.sip-message",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "dialog",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.sip-message-kind",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ]
+      }
+    },
+    {
+      "id": "experiment.telecom.connected-call",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "destination",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "dialog",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "origin",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.loss-onset",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "gateway",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.gateway-state",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state"
+      }
+    },
+    {
+      "id": "experiment.telecom.usage-report",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "call",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "carrier",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.reported-duration",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "s"
+      }
+    },
+    {
+      "id": "experiment.telecom.settlement-obligation",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "agreement",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "call",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "creditor",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "debtor",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.asset-amount",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "structured"
+        ],
+        "fields": {
+          "asset": {
+            "valueKinds": [
+              "reference"
+            ],
+            "required": true
+          },
+          "amount": {
+            "valueKinds": [
+              "decimal"
+            ],
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "id": "experiment.crypto.broadcast",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.block-inclusion",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "block",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.asset-movement",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "recipient",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "sender",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.crypto.finality-reported",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "transaction",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment.telecom.settles",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "roles": [
+        {
+          "id": "obligation",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        },
+        {
+          "id": "payment",
+          "recordKinds": [
+            "entity",
+            "occurrence",
+            "relationship",
+            "observation",
+            "source"
+          ]
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "usdc",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "usdc"
+    },
+    {
+      "id": "carrier-a",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "carrier-a"
+    },
+    {
+      "id": "carrier-b",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "carrier-b"
+    },
+    {
+      "id": "gateway-a",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "gateway-a"
+    },
+    {
+      "id": "gateway-b",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "gateway-b"
+    },
+    {
+      "id": "sip-dialog",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "sip-dialog"
+    },
+    {
+      "id": "auth-token",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "auth-token"
+    },
+    {
+      "id": "call-attempt",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "call-attempt"
+    },
+    {
+      "id": "pay-tx",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "pay-tx"
+    },
+    {
+      "id": "carrier-a-account",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "carrier-a-account"
+    },
+    {
+      "id": "carrier-b-account",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "carrier-b-account"
+    },
+    {
+      "id": "settlement-block",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "settlement-block"
+    },
+    {
+      "id": "kamailio-log",
+      "kind": "source",
+      "basis": "reported",
+      "label": "kamailio-log"
+    },
+    {
+      "id": "freeswitch-log",
+      "kind": "source",
+      "basis": "reported",
+      "label": "freeswitch-log"
+    },
+    {
+      "id": "osp-log",
+      "kind": "source",
+      "basis": "reported",
+      "label": "osp-log"
+    },
+    {
+      "id": "carrier-b-cdr",
+      "kind": "source",
+      "basis": "reported",
+      "label": "carrier-b-cdr"
+    },
+    {
+      "id": "settlement-log",
+      "kind": "source",
+      "basis": "reported",
+      "label": "settlement-log"
+    },
+    {
+      "id": "rate-a",
+      "kind": "relationship",
+      "basis": "contractual",
+      "type": {
+        "id": "experiment.telecom.peering-agreement",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "carrier-a",
+          "role": "originator"
+        },
+        {
+          "recordId": "carrier-b",
+          "role": "terminator"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T11:00:00.000Z"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T11:02:00.000Z"
+            },
+            "inclusive": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "rate-b",
+      "kind": "relationship",
+      "basis": "contractual",
+      "type": {
+        "id": "experiment.telecom.peering-agreement",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "carrier-a",
+          "role": "originator"
+        },
+        {
+          "recordId": "carrier-b",
+          "role": "terminator"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T11:02:00.000Z"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T12:00:00.000Z"
+            },
+            "inclusive": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "rate-a-price",
+      "kind": "observation",
+      "basis": "contractual",
+      "type": {
+        "id": "experiment.telecom.rate",
+        "version": "1.0.0"
+      },
+      "subjectId": "rate-a",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.02"
+          },
+          "billingPeriod": {
+            "kind": "quantity",
+            "value": "60",
+            "unit": "s"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "rate-b-price",
+      "kind": "observation",
+      "basis": "contractual",
+      "type": {
+        "id": "experiment.telecom.rate",
+        "version": "1.0.0"
+      },
+      "subjectId": "rate-b",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.03"
+          },
+          "billingPeriod": {
+            "kind": "quantity",
+            "value": "60",
+            "unit": "s"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "authorize",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.authorization-issued",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:00:02.120Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "auth-token",
+          "role": "token"
+        },
+        {
+          "recordId": "call-attempt",
+          "role": "attempt"
+        },
+        {
+          "recordId": "rate-a",
+          "role": "agreement"
+        }
+      ]
+    },
+    {
+      "id": "authorization-valid",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.authorization",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "auth-token",
+          "role": "token"
+        },
+        {
+          "recordId": "call-attempt",
+          "role": "attempt"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T11:00:02.120Z"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T11:06:00.000Z"
+            },
+            "inclusive": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.registration",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "gateway-a",
+          "role": "endpoint"
+        },
+        {
+          "recordId": "carrier-a",
+          "role": "carrier"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T11:00:00.000Z"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-12-12T11:07:00.000Z"
+            },
+            "inclusive": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "invite",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:00:05.123Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "sip-dialog",
+          "role": "dialog"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "carrier-a",
+        "sourceIds": [
+          "kamailio-log"
+        ]
+      }
+    },
+    {
+      "id": "invite-method",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message-kind",
+        "version": "1.0.0"
+      },
+      "subjectId": "invite",
+      "value": {
+        "kind": "category",
+        "value": "INVITE"
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "ring",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:00:06.456Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "sip-dialog",
+          "role": "dialog"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "carrier-a",
+        "sourceIds": [
+          "kamailio-log"
+        ]
+      }
+    },
+    {
+      "id": "ring-method",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message-kind",
+        "version": "1.0.0"
+      },
+      "subjectId": "ring",
+      "value": {
+        "kind": "category",
+        "value": "180 Ringing"
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "answer",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:00:10.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "sip-dialog",
+          "role": "dialog"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "carrier-a",
+        "sourceIds": [
+          "kamailio-log"
+        ]
+      }
+    },
+    {
+      "id": "answer-method",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message-kind",
+        "version": "1.0.0"
+      },
+      "subjectId": "answer",
+      "value": {
+        "kind": "category",
+        "value": "200 OK"
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "ack",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:00:10.015Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "sip-dialog",
+          "role": "dialog"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "carrier-a",
+        "sourceIds": [
+          "kamailio-log"
+        ]
+      }
+    },
+    {
+      "id": "ack-method",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message-kind",
+        "version": "1.0.0"
+      },
+      "subjectId": "ack",
+      "value": {
+        "kind": "category",
+        "value": "ACK"
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "bye",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:05:10.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "sip-dialog",
+          "role": "dialog"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "carrier-a",
+        "sourceIds": [
+          "kamailio-log"
+        ]
+      }
+    },
+    {
+      "id": "bye-method",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.sip-message-kind",
+        "version": "1.0.0"
+      },
+      "subjectId": "bye",
+      "value": {
+        "kind": "category",
+        "value": "BYE"
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "media",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.connected-call",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T11:00:10.000Z"
+          },
+          "inclusive": true
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T11:05:10.000Z"
+          },
+          "inclusive": false
+        }
+      },
+      "participants": [
+        {
+          "recordId": "gateway-a",
+          "role": "origin"
+        },
+        {
+          "recordId": "gateway-b",
+          "role": "destination"
+        },
+        {
+          "recordId": "sip-dialog",
+          "role": "dialog"
+        }
+      ]
+    },
+    {
+      "id": "loss-onset",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.loss-onset",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T11:01:50.000Z"
+          },
+          "inclusive": true
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T11:01:52.000Z"
+          },
+          "inclusive": true
+        }
+      },
+      "participants": [
+        {
+          "recordId": "gateway-a",
+          "role": "gateway"
+        }
+      ]
+    },
+    {
+      "id": "degraded",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.gateway-state",
+        "version": "1.0.0"
+      },
+      "subjectId": "gateway-a",
+      "value": {
+        "kind": "category",
+        "value": "degraded"
+      },
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T11:01:52.000Z"
+          },
+          "inclusive": true
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T11:02:10.000Z"
+          },
+          "inclusive": false
+        }
+      }
+    },
+    {
+      "id": "cdr-a",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.usage-report",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:05:15.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "carrier-a",
+          "role": "carrier"
+        },
+        {
+          "recordId": "media",
+          "role": "call"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "carrier-a",
+        "sourceIds": [
+          "freeswitch-log"
+        ]
+      }
+    },
+    {
+      "id": "cdr-a-duration",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.reported-duration",
+        "version": "1.0.0"
+      },
+      "subjectId": "media",
+      "value": {
+        "kind": "quantity",
+        "value": "300",
+        "unit": "s"
+      },
+      "time": {
+        "kind": "subject"
+      },
+      "provenance": {
+        "assertedBy": "carrier-a",
+        "sourceIds": [
+          "freeswitch-log"
+        ]
+      },
+      "observedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T11:05:10.000Z"
+      },
+      "resultTime": {
+        "kind": "instant",
+        "value": "2026-12-12T11:05:15.000Z"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T11:05:15.000Z"
+      },
+      "lineage": [
+        {
+          "recordId": "cdr-a",
+          "relation": "results-from"
+        }
+      ]
+    },
+    {
+      "id": "cdr-b",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.usage-report",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:05:30.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "carrier-b",
+          "role": "carrier"
+        },
+        {
+          "recordId": "media",
+          "role": "call"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "carrier-b",
+        "sourceIds": [
+          "carrier-b-cdr"
+        ]
+      }
+    },
+    {
+      "id": "cdr-b-duration",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.reported-duration",
+        "version": "1.0.0"
+      },
+      "subjectId": "media",
+      "value": {
+        "kind": "quantity",
+        "value": "298",
+        "unit": "s"
+      },
+      "time": {
+        "kind": "subject"
+      },
+      "provenance": {
+        "assertedBy": "carrier-b",
+        "sourceIds": [
+          "carrier-b-cdr"
+        ]
+      },
+      "observedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T11:05:10.000Z"
+      },
+      "resultTime": {
+        "kind": "instant",
+        "value": "2026-12-12T11:05:30.000Z"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-12-12T11:05:30.000Z"
+      },
+      "lineage": [
+        {
+          "recordId": "cdr-b",
+          "relation": "results-from"
+        }
+      ]
+    },
+    {
+      "id": "obligation",
+      "kind": "occurrence",
+      "basis": "contractual",
+      "type": {
+        "id": "experiment.telecom.settlement-obligation",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:05:35.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "carrier-a",
+          "role": "debtor"
+        },
+        {
+          "recordId": "carrier-b",
+          "role": "creditor"
+        },
+        {
+          "recordId": "media",
+          "role": "call"
+        },
+        {
+          "recordId": "rate-a",
+          "role": "agreement"
+        }
+      ]
+    },
+    {
+      "id": "obligation-amount",
+      "kind": "observation",
+      "basis": "contractual",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "obligation",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.10"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "pay-broadcast",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.broadcast",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:06:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "pay-tx",
+          "role": "transaction"
+        }
+      ]
+    },
+    {
+      "id": "pay-inclusion",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.block-inclusion",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:07:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "pay-tx",
+          "role": "transaction"
+        },
+        {
+          "recordId": "settlement-block",
+          "role": "block"
+        }
+      ]
+    },
+    {
+      "id": "pay-transfer",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-movement",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:07:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "pay-tx",
+          "role": "transaction"
+        },
+        {
+          "recordId": "carrier-a-account",
+          "role": "sender"
+        },
+        {
+          "recordId": "carrier-b-account",
+          "role": "recipient"
+        }
+      ]
+    },
+    {
+      "id": "pay-transfer-amount",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.asset-amount",
+        "version": "1.0.0"
+      },
+      "subjectId": "pay-transfer",
+      "value": {
+        "kind": "structured",
+        "fields": {
+          "asset": {
+            "kind": "reference",
+            "recordId": "usdc"
+          },
+          "amount": {
+            "kind": "decimal",
+            "value": "0.10"
+          }
+        }
+      },
+      "time": {
+        "kind": "subject"
+      }
+    },
+    {
+      "id": "pay-final",
+      "kind": "occurrence",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.crypto.finality-reported",
+        "version": "1.0.0"
+      },
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-12-12T11:09:00.000Z"
+        }
+      },
+      "participants": [
+        {
+          "recordId": "pay-tx",
+          "role": "transaction"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "carrier-a",
+        "sourceIds": [
+          "settlement-log"
+        ]
+      }
+    },
+    {
+      "id": "settles",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "experiment.telecom.settles",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "pay-tx",
+          "role": "payment"
+        },
+        {
+          "recordId": "obligation",
+          "role": "obligation"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "point",
+          "position": {
+            "kind": "instant",
+            "value": "2026-12-12T11:09:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordering",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "core.time.precedes",
+        "version": "1.0.0"
+      },
+      "participants": [
+        {
+          "recordId": "bye",
+          "role": "earlier"
+        },
+        {
+          "recordId": "pay-final",
+          "role": "later"
+        }
+      ],
+      "validity": []
+    }
+  ],
+  "metadata": {
+    "example": "telecom-settlement"
+  }
+}

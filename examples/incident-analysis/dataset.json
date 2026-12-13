@@ -1,0 +1,850 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.ops.monitor",
+      "version": "1.0.0",
+      "kind": "source"
+    },
+    {
+      "id": "org.example.ops.service",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.ops.depends-on",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "dependent",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "id": "dependency",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    },
+    {
+      "id": "org.example.ops.change",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "target",
+          "cardinality": {
+            "min": 1
+          }
+        }
+      ],
+      "temporal": {
+        "extentKinds": [
+          "point"
+        ]
+      }
+    },
+    {
+      "id": "org.example.ops.ticket",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "seriesType": "state",
+        "subject": {
+          "recordKinds": [
+            "occurrence"
+          ],
+          "types": [
+            "org.example.ops.change"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.ops.degradation",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "affected",
+          "cardinality": {
+            "min": 1
+          }
+        }
+      ],
+      "temporal": {
+        "extentKinds": [
+          "interval"
+        ]
+      }
+    },
+    {
+      "id": "org.example.ops.error-rate",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "%",
+        "seriesType": "gauge",
+        "interpolation": "none"
+      }
+    },
+    {
+      "id": "org.example.ops.customer-report",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "temporal": {
+        "extentKinds": [
+          "window",
+          "point"
+        ]
+      }
+    },
+    {
+      "id": "org.example.ops.associated-with",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "incident",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "recordKinds": [
+            "occurrence"
+          ]
+        },
+        {
+          "id": "evidence",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "recordKinds": [
+            "occurrence",
+            "observation"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "forbidden"
+      }
+    },
+    {
+      "id": "org.example.ops.association",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "categories": {
+          "closed": true,
+          "codes": {
+            "preceded": {},
+            "observed-during": {},
+            "reported-during": {}
+          }
+        },
+        "subject": {
+          "recordKinds": [
+            "relationship"
+          ],
+          "types": [
+            "org.example.ops.associated-with"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "monitor",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Metrics pipeline"
+    },
+    {
+      "id": "api",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "checkout-api"
+    },
+    {
+      "id": "db",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "orders-db"
+    },
+    {
+      "id": "cache",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "orders-cache"
+    },
+    {
+      "id": "monitor.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "monitor",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.ops.monitor",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "api.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "api",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.ops.service",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "db.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "db",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.ops.service",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "cache.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "cache",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.ops.service",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "api-on-db",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.ops.depends-on",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "api",
+          "role": "dependent"
+        },
+        {
+          "recordId": "db",
+          "role": "dependency"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-06-01T00:00:00Z"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-11-03T14:05:00.000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "api-on-cache",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.ops.depends-on",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "api",
+          "role": "dependent"
+        },
+        {
+          "recordId": "cache",
+          "role": "dependency"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "instant",
+              "value": "2026-11-03T14:05:00.000Z"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "instant",
+              "value": "2026-11-03T15:00:00.000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "config-change",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.ops.change",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-11-03T14:05:00.000Z"
+        }
+      },
+      "label": "Route order reads through cache",
+      "participants": [
+        {
+          "recordId": "api",
+          "role": "target"
+        }
+      ]
+    },
+    {
+      "id": "config-change.ticket",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.ticket",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "config-change",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "text",
+        "value": "CHG-1042"
+      }
+    },
+    {
+      "id": "degradation",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.ops.degradation",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "label": "Checkout errors elevated",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-11-03T14:05:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-11-03T14:10:00.000Z"
+            }
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "between",
+            "earliest": {
+              "kind": "instant",
+              "value": "2026-11-03T14:20:00.000Z"
+            },
+            "latest": {
+              "kind": "instant",
+              "value": "2026-11-03T14:25:00.000Z"
+            }
+          }
+        }
+      },
+      "participants": [
+        {
+          "recordId": "api",
+          "role": "affected"
+        }
+      ]
+    },
+    {
+      "id": "api-errors-1400",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.error-rate",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "api",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-11-03T14:00:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "0.2",
+        "unit": "%"
+      },
+      "seriesId": "api-errors",
+      "provenance": {
+        "sourceIds": [
+          "monitor"
+        ],
+        "method": "measured"
+      }
+    },
+    {
+      "id": "api-errors-1405",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.error-rate",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "api",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-11-03T14:05:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "0.3",
+        "unit": "%"
+      },
+      "seriesId": "api-errors",
+      "provenance": {
+        "sourceIds": [
+          "monitor"
+        ],
+        "method": "measured"
+      }
+    },
+    {
+      "id": "api-errors-1410",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.error-rate",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "api",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-11-03T14:10:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "12.5",
+        "unit": "%"
+      },
+      "seriesId": "api-errors",
+      "provenance": {
+        "sourceIds": [
+          "monitor"
+        ],
+        "method": "measured"
+      }
+    },
+    {
+      "id": "api-errors-1415",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.error-rate",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "api",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-11-03T14:15:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "30.1",
+        "unit": "%"
+      },
+      "seriesId": "api-errors",
+      "provenance": {
+        "sourceIds": [
+          "monitor"
+        ],
+        "method": "measured"
+      }
+    },
+    {
+      "id": "api-errors-1420",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.error-rate",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "api",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-11-03T14:20:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "missing",
+        "reason": "not-observed"
+      },
+      "seriesId": "api-errors",
+      "provenance": {
+        "sourceIds": [
+          "monitor"
+        ],
+        "method": "measured"
+      }
+    },
+    {
+      "id": "api-errors-1425",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.error-rate",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "api",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-11-03T14:25:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "1.1",
+        "unit": "%"
+      },
+      "seriesId": "api-errors",
+      "provenance": {
+        "sourceIds": [
+          "monitor"
+        ],
+        "method": "measured"
+      }
+    },
+    {
+      "id": "report-1",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.ops.customer-report",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-11-03T06:00"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "local",
+            "value": "2026-11-03T06:30"
+          }
+        }
+      },
+      "expression": {
+        "text": "Checkout failed around six, maybe half past.",
+        "language": "en"
+      },
+      "provenance": {
+        "method": "reported",
+        "original": {
+          "value": "around six, maybe half past"
+        }
+      }
+    },
+    {
+      "id": "report-2",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.ops.customer-report",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "local",
+          "value": "2026-11-03T06:15",
+          "timeZone": "America/Los_Angeles"
+        }
+      },
+      "expression": {
+        "text": "Payment page errored at 6:15 my time (LA).",
+        "language": "en"
+      }
+    },
+    {
+      "id": "degradation-config-change",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.ops.associated-with",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [],
+      "participants": [
+        {
+          "recordId": "degradation",
+          "role": "incident"
+        },
+        {
+          "recordId": "config-change",
+          "role": "evidence"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "incident commander"
+      }
+    },
+    {
+      "id": "degradation-config-change.association",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.association",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "degradation-config-change",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "preceded"
+      },
+      "provenance": {
+        "assertedBy": "incident commander"
+      }
+    },
+    {
+      "id": "degradation-api-errors-1415",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.ops.associated-with",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [],
+      "participants": [
+        {
+          "recordId": "degradation",
+          "role": "incident"
+        },
+        {
+          "recordId": "api-errors-1415",
+          "role": "evidence"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "incident commander"
+      }
+    },
+    {
+      "id": "degradation-api-errors-1415.association",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.association",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "degradation-api-errors-1415",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "observed-during"
+      },
+      "provenance": {
+        "assertedBy": "incident commander"
+      }
+    },
+    {
+      "id": "degradation-report-1",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.ops.associated-with",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [],
+      "participants": [
+        {
+          "recordId": "degradation",
+          "role": "incident"
+        },
+        {
+          "recordId": "report-1",
+          "role": "evidence"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "incident commander"
+      }
+    },
+    {
+      "id": "degradation-report-1.association",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.association",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "degradation-report-1",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "reported-during"
+      },
+      "provenance": {
+        "assertedBy": "incident commander"
+      }
+    },
+    {
+      "id": "degradation-report-2",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.ops.associated-with",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "validity": [],
+      "participants": [
+        {
+          "recordId": "degradation",
+          "role": "incident"
+        },
+        {
+          "recordId": "report-2",
+          "role": "evidence"
+        }
+      ],
+      "provenance": {
+        "assertedBy": "incident commander"
+      }
+    },
+    {
+      "id": "degradation-report-2.association",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ops.association",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "degradation-report-2",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "value": "reported-during"
+      },
+      "provenance": {
+        "assertedBy": "incident commander"
+      }
+    }
+  ],
+  "metadata": {
+    "example": "incident-analysis"
+  }
+}

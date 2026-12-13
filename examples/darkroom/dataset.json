@@ -1,0 +1,453 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.darkroom.enlarger",
+      "version": "1.0.0",
+      "kind": "entity",
+      "labels": {
+        "en": "Enlarger"
+      }
+    },
+    {
+      "id": "org.example.darkroom.lens",
+      "version": "1.0.0",
+      "kind": "entity",
+      "labels": {
+        "en": "Lens"
+      }
+    },
+    {
+      "id": "org.example.darkroom.lens-mount",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "labels": {
+        "en": "Lens mount"
+      },
+      "roles": [
+        {
+          "id": "equipment",
+          "types": [
+            "org.example.darkroom.enlarger"
+          ],
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "id": "lens",
+          "types": [
+            "org.example.darkroom.lens"
+          ],
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "org.example.darkroom.alignment-offset",
+      "version": "1.0.0",
+      "kind": "observation",
+      "labels": {
+        "en": "Alignment offset"
+      },
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "mm",
+        "seriesType": "gauge",
+        "interpolation": "none",
+        "subject": {
+          "types": [
+            "org.example.darkroom.enlarger"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "enlarger",
+      "label": "Studio enlarger",
+      "kind": "entity",
+      "basis": "reported"
+    },
+    {
+      "id": "lens-a",
+      "label": "Lens A",
+      "kind": "entity",
+      "basis": "reported"
+    },
+    {
+      "id": "lens-b",
+      "label": "Lens B",
+      "kind": "entity",
+      "basis": "reported"
+    },
+    {
+      "id": "enlarger-class",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "subjectId": "enlarger",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.darkroom.enlarger",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "lens-a-class",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "subjectId": "lens-a",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.darkroom.lens",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "lens-b-class",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "subjectId": "lens-b",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.darkroom.lens",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "enlarger-life",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "subjectId": "enlarger",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-01-01"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-03-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      },
+      "provenance": {
+        "sourceIds": [
+          "log"
+        ]
+      }
+    },
+    {
+      "id": "lens-a-life",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "subjectId": "lens-a",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-01-01"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-01-31"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      },
+      "provenance": {
+        "sourceIds": [
+          "log"
+        ]
+      }
+    },
+    {
+      "id": "lens-b-life",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "subjectId": "lens-b",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-02-03"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-03-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      },
+      "provenance": {
+        "sourceIds": [
+          "log"
+        ]
+      }
+    },
+    {
+      "id": "log",
+      "kind": "source",
+      "basis": "reported",
+      "label": "Fictional studio log"
+    },
+    {
+      "id": "mount-a",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "org.example.darkroom.lens-mount",
+        "version": "1.0.0"
+      },
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2026-02-01"
+            }
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "enlarger",
+          "role": "equipment"
+        },
+        {
+          "recordId": "lens-a",
+          "role": "lens"
+        }
+      ]
+    },
+    {
+      "id": "mount-b",
+      "kind": "relationship",
+      "basis": "reported",
+      "type": {
+        "id": "org.example.darkroom.lens-mount",
+        "version": "1.0.0"
+      },
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "between",
+              "earliest": {
+                "kind": "calendar",
+                "value": "2026-02-01"
+              },
+              "latest": {
+                "kind": "calendar",
+                "value": "2026-02-03"
+              }
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-03-01"
+            }
+          }
+        }
+      ],
+      "participants": [
+        {
+          "recordId": "enlarger",
+          "role": "equipment"
+        },
+        {
+          "recordId": "lens-b",
+          "role": "lens"
+        }
+      ]
+    },
+    {
+      "id": "original",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "org.example.darkroom.alignment-offset",
+        "version": "1.0.0"
+      },
+      "subjectId": "enlarger",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-02-10"
+        }
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-11"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "1.4",
+        "unit": "mm"
+      },
+      "provenance": {
+        "assertedBy": "studio",
+        "sourceIds": [
+          "log"
+        ]
+      }
+    },
+    {
+      "id": "correction",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "org.example.darkroom.alignment-offset",
+        "version": "1.0.0"
+      },
+      "subjectId": "enlarger",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-02-10"
+        }
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-13"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "0.4",
+        "unit": "mm"
+      },
+      "provenance": {
+        "assertedBy": "studio",
+        "sourceIds": [
+          "log"
+        ]
+      },
+      "lineage": [
+        {
+          "relation": "corrects",
+          "recordId": "original"
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "kind": "observation",
+      "basis": "reported",
+      "type": {
+        "id": "org.example.darkroom.alignment-offset",
+        "version": "1.0.0"
+      },
+      "subjectId": "enlarger",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2026-02-20"
+        }
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-20"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "0.6",
+        "unit": "mm"
+      },
+      "provenance": {
+        "assertedBy": "studio",
+        "sourceIds": [
+          "log"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "example": "darkroom"
+  }
+}

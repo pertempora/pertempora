@@ -1,0 +1,458 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.ledger.company",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.ledger.revenue",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "money"
+        ],
+        "unit": "EUR",
+        "seriesType": "delta",
+        "subject": {
+          "types": [
+            "org.example.ledger.company"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.ledger.credit-rating",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "categories": {
+          "closed": true,
+          "codes": {
+            "hi": {},
+            "med": {},
+            "lo": {},
+            "watch": {}
+          }
+        },
+        "subject": {
+          "types": [
+            "org.example.ledger.company"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.ledger.credit-rating",
+      "version": "2.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "categories": {
+          "closed": true,
+          "codes": {
+            "high": {},
+            "medium": {},
+            "low": {}
+          }
+        },
+        "subject": {
+          "types": [
+            "org.example.ledger.company"
+          ]
+        }
+      },
+      "revises": {
+        "version": "1.0.0",
+        "codes": {
+          "hi": "high",
+          "med": "medium",
+          "lo": "low",
+          "watch": null
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "fernhill",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Fernhill Tools"
+    },
+    {
+      "id": "fernhill.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fernhill",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.ledger.company",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "harbour",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Harbour & Co (a customer)"
+    },
+    {
+      "id": "harbour.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "harbour",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.ledger.company",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "rev-2025-q1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ledger.revenue",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fernhill",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-01-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-04-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "money",
+        "value": "1200000.00",
+        "currency": "EUR"
+      },
+      "provenance": {
+        "assertedBy": "fernhill-finance"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2025-04-20"
+      }
+    },
+    {
+      "id": "rev-2025-q2",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ledger.revenue",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fernhill",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-04-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-07-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "money",
+        "value": "1350000.00",
+        "currency": "EUR"
+      },
+      "provenance": {
+        "assertedBy": "fernhill-finance"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2025-07-20"
+      }
+    },
+    {
+      "id": "rev-2025-q3",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ledger.revenue",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fernhill",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-07-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-10-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "money",
+        "value": "1280000.00",
+        "currency": "EUR"
+      },
+      "provenance": {
+        "assertedBy": "fernhill-finance"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2025-10-20"
+      }
+    },
+    {
+      "id": "rev-2025-q4-estimate",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ledger.revenue",
+        "version": "1.0.0"
+      },
+      "basis": "estimated",
+      "subjectId": "fernhill",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-10-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-01-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "money",
+        "value": "1400000.00",
+        "currency": "EUR"
+      },
+      "provenance": {
+        "assertedBy": "fernhill-finance",
+        "method": "management estimate from December orders"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-01-10"
+      }
+    },
+    {
+      "id": "rev-2025-q4",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ledger.revenue",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fernhill",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-10-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2026-01-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "money",
+        "value": "1460000.00",
+        "currency": "EUR"
+      },
+      "provenance": {
+        "assertedBy": "fernhill-finance"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-02-20"
+      }
+    },
+    {
+      "id": "rev-2025-q2-corrected",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ledger.revenue",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fernhill",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-04-01"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-07-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "money",
+        "value": "1310000.00",
+        "currency": "EUR"
+      },
+      "provenance": {
+        "assertedBy": "fernhill-finance"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-03-30"
+      },
+      "lineage": [
+        {
+          "recordId": "rev-2025-q2",
+          "relation": "corrects"
+        }
+      ]
+    },
+    {
+      "id": "harbour-rating",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ledger.credit-rating",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "harbour",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2024-07-01"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-03-31"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "hi"
+      },
+      "provenance": {
+        "assertedBy": "fernhill-finance"
+      }
+    },
+    {
+      "id": "harbour-rating-v2",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.ledger.credit-rating",
+        "version": "2.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "harbour",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2024-07-01"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-03-31"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "high"
+      },
+      "provenance": {
+        "assertedBy": "fernhill-finance"
+      },
+      "lineage": [
+        {
+          "recordId": "harbour-rating",
+          "relation": "restates"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "restated-earnings"
+  }
+}

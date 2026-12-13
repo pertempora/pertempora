@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 1248" role="img" aria-label="pertempora">
+<defs>
+<clipPath id="disk"><circle cx="624" cy="625" r="500"/></clipPath>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#d1e9a3"/><stop offset=".52" stop-color="#75ad58"/><stop offset="1" stop-color="#c6e59a"/></linearGradient>
+<linearGradient id="ivory" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f2e7c9"/><stop offset=".5" stop-color="#fff9ee"/><stop offset="1" stop-color="#fff9ee"/></linearGradient>
+</defs>
+<circle cx="624" cy="625" r="500" fill="#034b39"/>
+<g clip-path="url(#disk)">
+<path fill="url(#green)" d="M145 475 C270 295 460 420 610 530 S990 780 1120 615 C1020 805 800 716 585 566 S285 335 145 475 Z"/>
+<path fill="url(#green)" d="M145 782 C320 767 454 965 690 724 C838 570 939 487 1110 540 C948 491 850 600 730 755 C500 1020 310 825 145 782 Z"/>
+<path fill="url(#ivory)" d="M120 636 C300 432 470 505 640 601 C825 706 1000 812 1110 725 C1010 850 808 728 613 646 C420 552 278 549 120 659 Z"/>
+<path fill="url(#ivory)" d="M275 805 C466 767 520 639 665 482 C805 326 941 296 1060 397 C920 325 810 413 708 531 C565 697 445 791 275 805 Z"/>
+</g>
+</svg>

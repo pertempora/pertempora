@@ -1,0 +1,496 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.packages.package",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.packages.release-line",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.packages.release",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "line",
+          "types": [
+            "org.example.packages.release-line"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.packages.support",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "categories": {
+          "closed": true,
+          "codes": {
+            "active": {},
+            "maintenance": {}
+          }
+        },
+        "subject": {
+          "types": [
+            "org.example.packages.release-line"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.packages.end-of-life",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "line",
+          "types": [
+            "org.example.packages.release-line"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.packages.depends-on",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "dependent",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.packages.release-line"
+          ]
+        },
+        {
+          "id": "dependency",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.packages.package"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "quill",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "quill"
+    },
+    {
+      "id": "quill-ng",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "quill-ng",
+      "lineage": [
+        {
+          "recordId": "quill",
+          "relation": "derives-from"
+        }
+      ]
+    },
+    {
+      "id": "inkparse",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "inkparse"
+    },
+    {
+      "id": "fastink",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "fastink"
+    },
+    {
+      "id": "quill.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "quill",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.packages.package",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "quill-ng.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "quill-ng",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.packages.package",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "inkparse.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "inkparse",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.packages.package",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "fastink.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fastink",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.packages.package",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "quill-2",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "quill 2.x"
+    },
+    {
+      "id": "quill-2.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "quill-2",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.packages.release-line",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "quill-2.0.0",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.packages.release",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2023-05-10T14:03:22.000Z"
+        }
+      },
+      "label": "quill 2.0.0",
+      "provenance": {
+        "assertedBy": "quill maintainers"
+      },
+      "participants": [
+        {
+          "recordId": "quill-2",
+          "role": "line"
+        }
+      ]
+    },
+    {
+      "id": "quill-2.4.0",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.packages.release",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2024-08-01T09:30:00.000Z"
+        }
+      },
+      "label": "quill 2.4.0: replaces inkparse with fastink",
+      "provenance": {
+        "assertedBy": "quill maintainers"
+      },
+      "participants": [
+        {
+          "recordId": "quill-2",
+          "role": "line"
+        }
+      ]
+    },
+    {
+      "id": "quill-2.active",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.packages.support",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "quill-2",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2023-05-10"
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "active"
+      },
+      "provenance": {
+        "assertedBy": "quill maintainers"
+      }
+    },
+    {
+      "id": "quill-2.maintenance",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.packages.support",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "quill-2",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2025-09-01"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026-12-01"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "maintenance"
+      },
+      "provenance": {
+        "assertedBy": "quill maintainers"
+      }
+    },
+    {
+      "id": "eol-plan-1",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.packages.end-of-life",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2027-05-10"
+        }
+      },
+      "provenance": {
+        "assertedBy": "quill maintainers"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2025-09-01"
+      },
+      "participants": [
+        {
+          "recordId": "quill-2",
+          "role": "line"
+        }
+      ]
+    },
+    {
+      "id": "eol-plan-2",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.packages.end-of-life",
+        "version": "1.0.0"
+      },
+      "basis": "planned",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2027-11-10"
+        }
+      },
+      "provenance": {
+        "assertedBy": "quill maintainers"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2026-06-15"
+      },
+      "participants": [
+        {
+          "recordId": "quill-2",
+          "role": "line"
+        }
+      ],
+      "lineage": [
+        {
+          "recordId": "eol-plan-1",
+          "relation": "cancels"
+        }
+      ]
+    },
+    {
+      "id": "quill-2-uses-inkparse",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.packages.depends-on",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "quill maintainers"
+      },
+      "participants": [
+        {
+          "recordId": "quill-2",
+          "role": "dependent"
+        },
+        {
+          "recordId": "inkparse",
+          "role": "dependency"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2023-05-10"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-08-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "quill-2-uses-fastink",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.packages.depends-on",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "quill maintainers"
+      },
+      "participants": [
+        {
+          "recordId": "quill-2",
+          "role": "dependent"
+        },
+        {
+          "recordId": "fastink",
+          "role": "dependency"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-08-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-01"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "software-releases"
+  }
+}

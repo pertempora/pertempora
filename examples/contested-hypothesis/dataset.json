@@ -1,0 +1,776 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.orchard-science.researcher",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.orchard-science.organism",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.orchard-science.disease",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.orchard-science.hypothesis",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.orchard-science.proposition",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "text"
+        ],
+        "subject": {
+          "types": [
+            "org.example.orchard-science.hypothesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.orchard-science.publication",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "author"
+        },
+        {
+          "id": "work",
+          "types": [
+            "org.example.orchard-science.hypothesis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.orchard-science.causes",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "cause",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orchard-science.organism"
+          ]
+        },
+        {
+          "id": "effect",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orchard-science.disease"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.orchard-science.trial",
+      "version": "1.0.0",
+      "kind": "occurrence",
+      "roles": [
+        {
+          "id": "investigator"
+        },
+        {
+          "id": "subject"
+        }
+      ]
+    },
+    {
+      "id": "org.example.orchard-science.supports",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "evidence",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "recordKinds": [
+            "occurrence"
+          ]
+        },
+        {
+          "id": "claim",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orchard-science.hypothesis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.orchard-science.contradicts",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "evidence",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "recordKinds": [
+            "occurrence"
+          ]
+        },
+        {
+          "id": "claim",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.orchard-science.hypothesis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.example.orchard-science.assessment",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "category"
+        ],
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "categories": {
+          "closed": true,
+          "codes": {
+            "supported": {},
+            "contested": {},
+            "accepted": {},
+            "rejected": {}
+          }
+        },
+        "subject": {
+          "types": [
+            "org.example.orchard-science.hypothesis"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "halloran",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Dr Ines Halloran"
+    },
+    {
+      "id": "okafor",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Dr Piet Okafor"
+    },
+    {
+      "id": "halloran.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "halloran",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orchard-science.researcher",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "okafor.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "okafor",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orchard-science.researcher",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "rootmould",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "rootmould, a soil fungus"
+    },
+    {
+      "id": "rootmould.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "rootmould",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orchard-science.organism",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "blight",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "orchard blight"
+    },
+    {
+      "id": "blight.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "blight",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orchard-science.disease",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "fungus-hypothesis",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "The fungus hypothesis"
+    },
+    {
+      "id": "fungus-hypothesis.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fungus-hypothesis",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orchard-science.hypothesis",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "fungus-hypothesis.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fungus-hypothesis",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2010"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "lifecycle"
+      }
+    },
+    {
+      "id": "fungus-hypothesis.proposition",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orchard-science.proposition",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fungus-hypothesis",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "text",
+        "value": "Rootmould in the soil causes orchard blight."
+      }
+    },
+    {
+      "id": "frost-hypothesis",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "The frost hypothesis"
+    },
+    {
+      "id": "frost-hypothesis.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "frost-hypothesis",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.orchard-science.hypothesis",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "frost-hypothesis.existence",
+      "kind": "observation",
+      "type": {
+        "id": "core.entity.existence",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "frost-hypothesis",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1950"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "existed"
+      }
+    },
+    {
+      "id": "frost-hypothesis.proposition",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orchard-science.proposition",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "frost-hypothesis",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "text",
+        "value": "A late frost causes orchard blight."
+      }
+    },
+    {
+      "id": "paper",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.orchard-science.publication",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "window",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2010"
+          }
+        },
+        "end": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2011"
+          }
+        }
+      },
+      "label": "Halloran and Okafor report rootmould in the soil of every blighted orchard they surveyed",
+      "participants": [
+        {
+          "recordId": "halloran",
+          "role": "author"
+        },
+        {
+          "recordId": "okafor",
+          "role": "author"
+        },
+        {
+          "recordId": "fungus-hypothesis",
+          "role": "work"
+        }
+      ]
+    },
+    {
+      "id": "proposed-cause",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.orchard-science.causes",
+        "version": "1.0.0"
+      },
+      "basis": "hypothetical",
+      "participants": [
+        {
+          "recordId": "rootmould",
+          "role": "cause"
+        },
+        {
+          "recordId": "blight",
+          "role": "effect"
+        }
+      ],
+      "validity": [],
+      "provenance": {
+        "assertedBy": "halloran-and-okafor"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2011"
+      }
+    },
+    {
+      "id": "greenhouse-trial",
+      "kind": "occurrence",
+      "type": {
+        "id": "org.example.orchard-science.trial",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "calendar",
+          "value": "2013"
+        }
+      },
+      "label": "Halloran inoculates frost-free greenhouse trees with rootmould; blight appears",
+      "participants": [
+        {
+          "recordId": "halloran",
+          "role": "investigator"
+        },
+        {
+          "recordId": "rootmould",
+          "role": "subject"
+        }
+      ]
+    },
+    {
+      "id": "trial-supports-fungus",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.orchard-science.supports",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "halloran-and-okafor"
+      },
+      "participants": [
+        {
+          "recordId": "greenhouse-trial",
+          "role": "evidence"
+        },
+        {
+          "recordId": "fungus-hypothesis",
+          "role": "claim"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "trial-contradicts-frost",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.orchard-science.contradicts",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "halloran-and-okafor"
+      },
+      "participants": [
+        {
+          "recordId": "greenhouse-trial",
+          "role": "evidence"
+        },
+        {
+          "recordId": "frost-hypothesis",
+          "role": "claim"
+        }
+      ],
+      "validity": []
+    },
+    {
+      "id": "growers-on-frost.1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orchard-science.assessment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "frost-hypothesis",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "1950"
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "accepted"
+      },
+      "dimensions": {
+        "assessor": "growers-society"
+      },
+      "provenance": {
+        "assertedBy": "growers-society"
+      }
+    },
+    {
+      "id": "growers-on-frost.2",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orchard-science.assessment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "frost-hypothesis",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2016"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "rejected"
+      },
+      "dimensions": {
+        "assessor": "growers-society"
+      },
+      "provenance": {
+        "assertedBy": "growers-society"
+      }
+    },
+    {
+      "id": "growers-on-fungus.1",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orchard-science.assessment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fungus-hypothesis",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2011"
+          }
+        },
+        "end": {
+          "kind": "superseded"
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "contested"
+      },
+      "dimensions": {
+        "assessor": "growers-society"
+      },
+      "provenance": {
+        "assertedBy": "growers-society"
+      }
+    },
+    {
+      "id": "growers-on-fungus.2",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orchard-science.assessment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fungus-hypothesis",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2016"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "accepted"
+      },
+      "dimensions": {
+        "assessor": "growers-society"
+      },
+      "provenance": {
+        "assertedBy": "growers-society"
+      }
+    },
+    {
+      "id": "authors-on-fungus",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.orchard-science.assessment",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "fungus-hypothesis",
+      "time": {
+        "kind": "interval",
+        "start": {
+          "kind": "bounded",
+          "position": {
+            "kind": "calendar",
+            "value": "2010"
+          }
+        },
+        "end": {
+          "kind": "unknown",
+          "includes": {
+            "kind": "calendar",
+            "value": "2026"
+          }
+        }
+      },
+      "value": {
+        "kind": "category",
+        "value": "supported"
+      },
+      "dimensions": {
+        "assessor": "halloran-and-okafor"
+      },
+      "provenance": {
+        "assertedBy": "halloran-and-okafor"
+      }
+    },
+    {
+      "id": "asserted-cause",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.orchard-science.causes",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "participants": [
+        {
+          "recordId": "rootmould",
+          "role": "cause"
+        },
+        {
+          "recordId": "blight",
+          "role": "effect"
+        }
+      ],
+      "validity": [],
+      "provenance": {
+        "assertedBy": "blight-review-panel"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2016"
+      }
+    }
+  ],
+  "metadata": {
+    "example": "contested-hypothesis"
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.land.parcel",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.land.party",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.land.ownership",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "owner",
+          "cardinality": {
+            "min": 1
+          },
+          "types": [
+            "org.example.land.party"
+          ]
+        },
+        {
+          "id": "parcel",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.land.parcel"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required",
+        "maxValidityExtents": 1
+      }
+    },
+    {
+      "id": "org.example.land.share",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "decimal"
+        ],
+        "seriesType": "state",
+        "concurrentMax": 1,
+        "subject": {
+          "recordKinds": [
+            "relationship"
+          ],
+          "types": [
+            "org.example.land.ownership"
+          ]
+        }
+      }
+    },
+    {
+      "id": "org.example.land.lease",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "tenant",
+          "cardinality": {
+            "min": 1
+          },
+          "types": [
+            "org.example.land.party"
+          ]
+        },
+        {
+          "id": "parcel",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.land.parcel"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required"
+      }
+    },
+    {
+      "id": "org.example.land.right-of-way",
+      "version": "1.0.0",
+      "kind": "relationship",
+      "directionality": "directed",
+      "roles": [
+        {
+          "id": "holder",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.land.party"
+          ]
+        },
+        {
+          "id": "parcel",
+          "cardinality": {
+            "min": 1,
+            "max": 1
+          },
+          "types": [
+            "org.example.land.parcel"
+          ]
+        }
+      ],
+      "temporal": {
+        "validity": "required"
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "plot-17",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Plot 17, Mill Lane"
+    },
+    {
+      "id": "plot-17.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "plot-17",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.land.parcel",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "ana",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Ana Ruiz"
+    },
+    {
+      "id": "ana.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "ana",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.land.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "ben",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Ben Okoro"
+    },
+    {
+      "id": "ben.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "ben",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.land.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "cora",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Cora Lind"
+    },
+    {
+      "id": "cora.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "cora",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.land.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "dara",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Dara Quinn"
+    },
+    {
+      "id": "dara.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "dara",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.land.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "water-co",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Valley Water Company"
+    },
+    {
+      "id": "water-co.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "water-co",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.land.party",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "owned-by-ana",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.land.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "land-register"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2010-05-20"
+      },
+      "participants": [
+        {
+          "recordId": "ana",
+          "role": "owner"
+        },
+        {
+          "recordId": "plot-17",
+          "role": "parcel"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2010-05-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-03-15"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "owned-by-ben-and-cora",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.land.ownership",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "provenance": {
+        "assertedBy": "land-register"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2024-04-02"
+      },
+      "participants": [
+        {
+          "recordId": "ben",
+          "role": "owner"
+        },
+        {
+          "recordId": "cora",
+          "role": "owner"
+        },
+        {
+          "recordId": "plot-17",
+          "role": "parcel"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2024-03-15"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "share-ben",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.land.share",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "owned-by-ben-and-cora",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "decimal",
+        "value": "0.6"
+      },
+      "dimensions": {
+        "owner": "ben"
+      },
+      "provenance": {
+        "assertedBy": "land-register"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2024-04-02"
+      }
+    },
+    {
+      "id": "share-cora",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.land.share",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "owned-by-ben-and-cora",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "decimal",
+        "value": "0.4"
+      },
+      "dimensions": {
+        "owner": "cora"
+      },
+      "provenance": {
+        "assertedBy": "land-register"
+      },
+      "recordedAt": {
+        "kind": "calendar",
+        "value": "2024-04-02"
+      }
+    },
+    {
+      "id": "dara-lease",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.land.lease",
+        "version": "1.0.0"
+      },
+      "basis": "contractual",
+      "provenance": {
+        "assertedBy": "land-register"
+      },
+      "participants": [
+        {
+          "recordId": "dara",
+          "role": "tenant"
+        },
+        {
+          "recordId": "plot-17",
+          "role": "parcel"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2015-01-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2017-01-01"
+            }
+          }
+        },
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2018-06-01"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2021-06-01"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipeline-easement",
+      "kind": "relationship",
+      "type": {
+        "id": "org.example.land.right-of-way",
+        "version": "1.0.0"
+      },
+      "basis": "contractual",
+      "provenance": {
+        "assertedBy": "land-register"
+      },
+      "participants": [
+        {
+          "recordId": "water-co",
+          "role": "holder"
+        },
+        {
+          "recordId": "plot-17",
+          "role": "parcel"
+        }
+      ],
+      "validity": [
+        {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "2012-09-01"
+            }
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "example": "land-registry"
+  }
+}

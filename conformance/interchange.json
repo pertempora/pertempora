@@ -1,0 +1,347 @@
+{
+  "specificationVersion": "0.0.1",
+  "description": "Datasets, required features and EDTF (SPEC §16). Each case names the section it tests, an abstract operation, its input and the expected result. Truth values are definite, impossible, possible or indeterminate.",
+  "cases": [
+    {
+      "id": "XCHG-001",
+      "section": "16.2",
+      "name": "A required extension feature the reader cannot interpret is preserved and reported, not interpreted",
+      "operation": "readWithCapabilities",
+      "input": {
+        "capabilities": {
+          "specificationVersion": "0.0.1",
+          "features": {}
+        },
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [
+            "org.example.feature.imagined-weather"
+          ],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "imagined-1",
+              "kind": "entity",
+              "basis": "hypothetical"
+            },
+            {
+              "id": "imagined-1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "subjectId": "imagined-1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "preserved": true,
+        "codes": [
+          "unsupported-required-feature"
+        ],
+        "interpretable": false,
+        "evaluable": false
+      }
+    },
+    {
+      "id": "XCHG-002",
+      "section": "16.2",
+      "name": "A required extension feature the validator does not support makes the dataset invalid",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [
+            "org.example.feature.imagined-weather"
+          ],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "imagined-1",
+              "kind": "entity",
+              "basis": "hypothetical"
+            },
+            {
+              "id": "imagined-1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "subjectId": "imagined-1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "unsupported-required-feature"
+        ]
+      }
+    },
+    {
+      "id": "XCHG-003",
+      "section": "16.2",
+      "name": "Core constructs need no feature listing",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "o1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2020-01-01"
+                  }
+                },
+                "end": {
+                  "kind": "unknown",
+                  "includes": {
+                    "kind": "calendar",
+                    "value": "2026-12-07"
+                  }
+                }
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "unlisted-required-feature"
+        ]
+      }
+    },
+    {
+      "id": "XCHG-004",
+      "section": "16.2",
+      "name": "An extension feature interpreted without evaluation is reported as unsupported for evaluation",
+      "operation": "readWithCapabilities",
+      "input": {
+        "capabilities": {
+          "specificationVersion": "0.0.1",
+          "features": {
+            "org.example.feature.crowd-estimates": "interpret"
+          }
+        },
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [
+            "org.example.feature.crowd-estimates"
+          ],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "gathering-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2010-07-04"
+                }
+              },
+              "participants": [
+                {
+                  "recordId": "person-b",
+                  "role": "attendee",
+                  "certainty": "uncertain"
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "preserved": true,
+        "codes": [
+          "unevaluable-required-feature"
+        ],
+        "interpretable": true,
+        "evaluable": false
+      }
+    },
+    {
+      "id": "XCHG-005",
+      "section": "16.4",
+      "name": "Conversion reports known semantic loss",
+      "operation": "toEDTF",
+      "input": {
+        "value": {
+          "kind": "window",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1800"
+            }
+          },
+          "end": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1950"
+            },
+            "inclusive": true
+          }
+        }
+      },
+      "expected": {
+        "value": "1800/1950",
+        "lossCodes": [
+          "window-as-interval"
+        ]
+      }
+    },
+    {
+      "id": "XCHG-006",
+      "section": "16.4",
+      "name": "Reading an EDTF doubt qualifier reports what was not represented",
+      "operation": "fromEDTF",
+      "input": {
+        "text": "1950?"
+      },
+      "expected": {
+        "value": {
+          "kind": "point",
+          "position": {
+            "kind": "calendar",
+            "value": "1950"
+          }
+        },
+        "lossCodes": [
+          "uncertain-qualifier"
+        ]
+      }
+    },
+    {
+      "id": "XCHG-007",
+      "section": "16.4",
+      "name": "EDTF distinguishes unknown from open ends",
+      "operation": "fromEDTF",
+      "input": {
+        "text": "1985/.."
+      },
+      "expected": {
+        "value": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1985"
+            },
+            "inclusive": true
+          },
+          "end": {
+            "kind": "unbounded"
+          }
+        },
+        "lossCodes": []
+      }
+    },
+    {
+      "id": "XCHG-008",
+      "section": "16.4",
+      "name": "Conversion to EDTF reports a dropped includes",
+      "operation": "toEDTF",
+      "input": {
+        "value": {
+          "kind": "interval",
+          "start": {
+            "kind": "bounded",
+            "position": {
+              "kind": "calendar",
+              "value": "1980-01-01"
+            }
+          },
+          "end": {
+            "kind": "unknown",
+            "includes": {
+              "kind": "calendar",
+              "value": "2026-12-31"
+            }
+          }
+        }
+      },
+      "expected": {
+        "value": "1980-01-01/",
+        "lossCodes": [
+          "boundary-includes-dropped"
+        ]
+      }
+    },
+    {
+      "id": "XCHG-009",
+      "section": "16.1",
+      "name": "A specification version must be valid in full",
+      "operation": "readWithCapabilities",
+      "input": {
+        "capabilities": {
+          "specificationVersion": "0.0.1",
+          "features": {}
+        },
+        "dataset": {
+          "specificationVersion": "0.0.1garbage",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "codes": [
+          "invalid-version"
+        ],
+        "interpretable": false,
+        "evaluable": false
+      }
+    }
+  ]
+}

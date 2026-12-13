@@ -1,0 +1,240 @@
+{
+  "specificationVersion": "0.0.1",
+  "requiredFeatures": [],
+  "typeDefinitions": [
+    {
+      "id": "org.example.pet-care.animal",
+      "version": "1.0.0",
+      "kind": "entity"
+    },
+    {
+      "id": "org.example.pet-care.weight",
+      "version": "1.0.0",
+      "kind": "observation",
+      "semantics": {
+        "valueKinds": [
+          "quantity"
+        ],
+        "unit": "kg",
+        "seriesType": "gauge",
+        "interpolation": "none",
+        "subject": {
+          "types": [
+            "org.example.pet-care.animal"
+          ]
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "biscuit",
+      "kind": "entity",
+      "basis": "reported",
+      "label": "Biscuit (a dog)"
+    },
+    {
+      "id": "biscuit.kind",
+      "kind": "observation",
+      "type": {
+        "id": "core.classification",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "biscuit",
+      "time": {
+        "kind": "subject"
+      },
+      "value": {
+        "kind": "category",
+        "scheme": "pertempora",
+        "value": "org.example.pet-care.animal",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "w-03-01",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.pet-care.weight",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "biscuit",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-03-01T09:00:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "14.2",
+        "unit": "kg"
+      },
+      "provenance": {
+        "assertedBy": "owner"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-03-01T09:02:00.000Z"
+      }
+    },
+    {
+      "id": "w-03-08",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.pet-care.weight",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "biscuit",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-03-08T09:00:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "14.4",
+        "unit": "kg"
+      },
+      "provenance": {
+        "assertedBy": "owner"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-03-08T09:01:00.000Z"
+      }
+    },
+    {
+      "id": "w-03-15",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.pet-care.weight",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "biscuit",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-03-15T09:00:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "41.6",
+        "unit": "kg"
+      },
+      "provenance": {
+        "assertedBy": "owner"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-03-15T09:05:00.000Z"
+      }
+    },
+    {
+      "id": "w-03-15-corrected",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.pet-care.weight",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "biscuit",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-03-15T09:00:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "14.6",
+        "unit": "kg"
+      },
+      "provenance": {
+        "assertedBy": "owner"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-03-18T20:00:00.000Z"
+      },
+      "lineage": [
+        {
+          "recordId": "w-03-15",
+          "relation": "corrects"
+        }
+      ]
+    },
+    {
+      "id": "w-03-22",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.pet-care.weight",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "biscuit",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-03-22T09:00:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "14.8",
+        "unit": "kg"
+      },
+      "provenance": {
+        "assertedBy": "owner"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-03-22T09:03:00.000Z"
+      }
+    },
+    {
+      "id": "w-03-22-vet",
+      "kind": "observation",
+      "type": {
+        "id": "org.example.pet-care.weight",
+        "version": "1.0.0"
+      },
+      "basis": "reported",
+      "subjectId": "biscuit",
+      "time": {
+        "kind": "point",
+        "position": {
+          "kind": "instant",
+          "value": "2026-03-22T09:00:00.000Z"
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "15.2",
+        "unit": "kg"
+      },
+      "provenance": {
+        "assertedBy": "vet",
+        "method": "clinic scale brought on a home visit"
+      },
+      "recordedAt": {
+        "kind": "instant",
+        "value": "2026-03-22T09:30:00.000Z"
+      }
+    }
+  ],
+  "metadata": {
+    "example": "pet-weigh-ins"
+  }
+}

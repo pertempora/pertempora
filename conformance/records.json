@@ -1,0 +1,2493 @@
+{
+  "specificationVersion": "0.0.1",
+  "description": "Identity, the envelope, recording time, assertion basis, scenarios, lineage and the record kinds (SPEC §6, §7). Each case names the section it tests, an abstract operation, its input and the expected result. Truth values are definite, impossible, possible or indeterminate.",
+  "cases": [
+    {
+      "id": "REC-001",
+      "section": "6.3",
+      "name": "New types require no changes to foundational record structures",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "metadata": {},
+          "typeDefinitions": [
+            {
+              "id": "example.music.practice",
+              "version": "1.0.0",
+              "kind": "observation",
+              "labels": {
+                "en": "Practice session"
+              },
+              "semantics": {
+                "valueKinds": [
+                  "quantity"
+                ],
+                "unit": "min",
+                "seriesType": "delta"
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "p-1",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "o-1",
+              "kind": "observation",
+              "type": {
+                "id": "example.music.practice",
+                "version": "1.0.0"
+              },
+              "subjectId": "p-1",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2026-12-01"
+                }
+              },
+              "value": {
+                "kind": "quantity",
+                "value": "45",
+                "unit": "min"
+              }
+            },
+            {
+              "id": "p-1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "p-1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.people.person",
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "requiredFeatures": []
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "unknown-type@o-1"
+        ]
+      }
+    },
+    {
+      "id": "REC-002",
+      "section": "6.3",
+      "name": "Entities and sources carry no type; classification is asserted",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.nature.worm",
+              "version": "1.0.0",
+              "kind": "entity",
+              "labels": {
+                "en": "Worm"
+              }
+            },
+            {
+              "id": "example.nature.caterpillar",
+              "version": "1.0.0",
+              "kind": "entity",
+              "labels": {
+                "en": "Caterpillar"
+              }
+            },
+            {
+              "id": "example.nature.butterfly",
+              "version": "1.0.0",
+              "kind": "entity",
+              "labels": {
+                "en": "Butterfly"
+              }
+            },
+            {
+              "id": "example.nature.moth",
+              "version": "1.0.0",
+              "kind": "entity",
+              "labels": {
+                "en": "Moth"
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "typed",
+              "kind": "entity",
+              "type": {
+                "id": "example.nature.worm",
+                "version": "1.0.0"
+              },
+              "basis": "reported"
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "type-not-applicable@typed"
+        ]
+      }
+    },
+    {
+      "id": "REC-003",
+      "section": "6.3",
+      "name": "Inline attributes are preserved and reported, not interpreted",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "river",
+              "kind": "entity",
+              "basis": "reported",
+              "attributes": {
+                "name": {
+                  "kind": "text",
+                  "value": "Old Name"
+                }
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "removed-member@river"
+        ]
+      }
+    },
+    {
+      "id": "REC-004",
+      "section": "6.4",
+      "name": "Recording and revision times are temporal positions: a string and an unknown position are rejected",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "a",
+              "kind": "entity",
+              "basis": "reported",
+              "recordedAt": "2026-12-07T12:00:00Z"
+            },
+            {
+              "id": "b",
+              "kind": "entity",
+              "basis": "reported",
+              "revisedAt": {
+                "kind": "unknown"
+              }
+            },
+            {
+              "id": "c",
+              "kind": "entity",
+              "basis": "reported",
+              "recordedAt": {
+                "kind": "instant",
+                "value": "2026-12-07T12:00:00Z"
+              },
+              "revisedAt": {
+                "kind": "calendar",
+                "value": "2026-12"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "invalid-recording-time@a",
+          "invalid-recording-time@b"
+        ],
+        "count": {
+          "invalid-recording-time": 2
+        }
+      }
+    },
+    {
+      "id": "REC-005",
+      "section": "6.5",
+      "name": "Future plans remain distinct from reported occurrences",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "plan-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.travel.expedition",
+                "version": "1.0.0"
+              },
+              "basis": "planned",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001-03"
+                }
+              }
+            }
+          ],
+          "requiredFeatures": []
+        }
+      },
+      "expected": {
+        "path": "/records/0/basis",
+        "value": "planned"
+      }
+    },
+    {
+      "id": "REC-006",
+      "section": "6.5",
+      "name": "A passed plan is still a plan",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "trip-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.travel.trip",
+                "version": "1.0.0"
+              },
+              "basis": "planned",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2001-03-10"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "path": "/records/0/basis",
+        "value": "planned"
+      }
+    },
+    {
+      "id": "REC-007",
+      "section": "6.5",
+      "name": "A hypothetical entity remains distinguishable from a reported one",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "actual-1",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "imagined-1",
+              "kind": "entity",
+              "basis": "hypothetical",
+              "scenarioId": "scenario-1"
+            },
+            {
+              "id": "actual-1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "actual-1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "imagined-1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "subjectId": "imagined-1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              },
+              "scenarioId": "scenario-1"
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "path": "/records/1/basis",
+        "value": "hypothetical"
+      }
+    },
+    {
+      "id": "REC-008",
+      "section": "6.5",
+      "name": "A desire is not an assertion basis",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "trip",
+              "kind": "occurrence",
+              "basis": "aspirational",
+              "time": {
+                "kind": "unknown"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": false,
+        "codes": [
+          "invalid-basis@trip"
+        ]
+      }
+    },
+    {
+      "id": "REC-009",
+      "section": "6.5",
+      "name": "A hope is consumer vocabulary attributed to whoever holds it, about a hypothetical occurrence",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.life.trip",
+              "version": "1.0.0",
+              "kind": "occurrence",
+              "roles": [
+                {
+                  "id": "traveller"
+                }
+              ]
+            },
+            {
+              "id": "example.life.hopes-for",
+              "version": "1.0.0",
+              "kind": "relationship",
+              "directionality": "directed",
+              "roles": [
+                {
+                  "id": "holder"
+                },
+                {
+                  "id": "hope",
+                  "recordKinds": [
+                    "occurrence"
+                  ]
+                }
+              ]
+            }
+          ],
+          "records": [
+            {
+              "id": "grandma",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "trip",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.life.trip",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "time": {
+                "kind": "unknown"
+              },
+              "participants": [
+                {
+                  "recordId": "grandma",
+                  "role": "traveller"
+                }
+              ]
+            },
+            {
+              "id": "hope",
+              "kind": "relationship",
+              "type": {
+                "id": "example.life.hopes-for",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "grandma",
+                  "role": "holder"
+                },
+                {
+                  "recordId": "trip",
+                  "role": "hope"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2026"
+                    }
+                  },
+                  "end": {
+                    "kind": "unknown"
+                  }
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "invalid-basis",
+          "record-kind"
+        ]
+      }
+    },
+    {
+      "id": "REC-010",
+      "section": "6.6",
+      "name": "scenarioId is preserved on every record kind",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "e1",
+              "kind": "entity",
+              "basis": "hypothetical",
+              "scenarioId": "scenario-1"
+            },
+            {
+              "id": "r1",
+              "kind": "relationship",
+              "type": {
+                "id": "example.link",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "participants": [
+                {
+                  "recordId": "e1",
+                  "role": "member"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2030-01-01"
+                    }
+                  },
+                  "end": {
+                    "kind": "unbounded"
+                  }
+                }
+              ],
+              "scenarioId": "scenario-1"
+            },
+            {
+              "id": "o1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2030"
+                }
+              },
+              "scenarioId": "scenario-1"
+            },
+            {
+              "id": "v1",
+              "kind": "observation",
+              "type": {
+                "id": "example.measure",
+                "version": "1.0.0"
+              },
+              "subjectId": "e1",
+              "basis": "estimated",
+              "scenarioId": "scenario-1",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2031"
+                }
+              },
+              "value": {
+                "kind": "decimal",
+                "value": "1"
+              }
+            },
+            {
+              "id": "s1",
+              "kind": "source",
+              "scenarioId": "scenario-1",
+              "basis": "hypothetical"
+            },
+            {
+              "id": "e1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "subjectId": "e1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              },
+              "scenarioId": "scenario-1"
+            },
+            {
+              "id": "s1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "subjectId": "s1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.source",
+                "version": "1.0.0"
+              },
+              "scenarioId": "scenario-1"
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "allRecordsHave": {
+          "scenarioId": "scenario-1"
+        }
+      }
+    },
+    {
+      "id": "REC-011",
+      "section": "6.6",
+      "name": "Results over a baseline selection are independent of excluded records",
+      "operation": "baselineSelection",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "actual-1",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "imagined-1",
+              "kind": "entity",
+              "basis": "hypothetical",
+              "scenarioId": "scenario-1"
+            },
+            {
+              "id": "reported-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2020"
+                }
+              }
+            },
+            {
+              "id": "planned-in-scenario",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "planned",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2030"
+                }
+              },
+              "scenarioId": "scenario-1"
+            },
+            {
+              "id": "hypothetical-unscoped",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2031"
+                }
+              }
+            },
+            {
+              "id": "actual-1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "actual-1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "imagined-1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "hypothetical",
+              "subjectId": "imagined-1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              },
+              "scenarioId": "scenario-1"
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "selected": [
+          "actual-1",
+          "reported-1",
+          "actual-1.kind"
+        ]
+      }
+    },
+    {
+      "id": "REC-012",
+      "section": "6.7",
+      "name": "A value that came about through an occurrence says so with results-from",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "example.things.condition",
+              "version": "1.0.0",
+              "kind": "observation",
+              "semantics": {
+                "valueKinds": [
+                  "category"
+                ],
+                "seriesType": "state",
+                "concurrentMax": 1
+              }
+            }
+          ],
+          "metadata": {},
+          "records": [
+            {
+              "id": "van",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "repaint",
+              "kind": "occurrence",
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2024-05-01"
+                }
+              }
+            },
+            {
+              "id": "blue",
+              "kind": "observation",
+              "type": {
+                "id": "example.things.condition",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "van",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "2024-05-01"
+                  }
+                },
+                "end": {
+                  "kind": "unknown"
+                }
+              },
+              "value": {
+                "kind": "category",
+                "value": "blue"
+              },
+              "lineage": [
+                {
+                  "recordId": "repaint",
+                  "relation": "results-from"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "unresolved-reference"
+        ]
+      }
+    },
+    {
+      "id": "REC-013",
+      "section": "7.1",
+      "name": "Entity identities survive changes in what is known about them",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "river-1",
+              "kind": "entity",
+              "basis": "reported",
+              "label": "the river"
+            },
+            {
+              "id": "river-1.name-1",
+              "kind": "observation",
+              "type": {
+                "id": "example.geo.name",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "river-1",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "unknown"
+                },
+                "end": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1921"
+                  }
+                }
+              },
+              "value": {
+                "kind": "text",
+                "value": "Old Name"
+              }
+            },
+            {
+              "id": "river-1.name-2",
+              "kind": "observation",
+              "type": {
+                "id": "example.geo.name",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "river-1",
+              "time": {
+                "kind": "interval",
+                "start": {
+                  "kind": "bounded",
+                  "position": {
+                    "kind": "calendar",
+                    "value": "1921"
+                  }
+                },
+                "end": {
+                  "kind": "unbounded"
+                }
+              },
+              "value": {
+                "kind": "text",
+                "value": "New Name"
+              }
+            },
+            {
+              "id": "river-1.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "river-1",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.geo.river",
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "requiredFeatures": []
+        }
+      },
+      "expected": {
+        "valid": true,
+        "codes": [
+          "unknown-type"
+        ]
+      }
+    },
+    {
+      "id": "REC-014",
+      "section": "7.2",
+      "name": "A positive existence observation does not imply non-existence elsewhere",
+      "operation": "existsAtEach",
+      "input": {
+        "assertions": [
+          {
+            "id": "seen-1",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "subjectId": "organization-1",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "2020-06-01"
+              }
+            },
+            "basis": "reported",
+            "value": {
+              "kind": "category",
+              "value": "existed",
+              "scheme": "core.entity.existence"
+            }
+          }
+        ],
+        "queries": {
+          "2020-06-01": [
+            "definite"
+          ],
+          "1990-01-01": [
+            "possible"
+          ],
+          "2030-01-01": [
+            "possible"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REC-015",
+      "section": "7.2",
+      "name": "Continuous existence establishes existence throughout its interval only",
+      "operation": "existsAtEach",
+      "input": {
+        "assertions": [
+          {
+            "id": "cont-1",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "subjectId": "organization-1",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2018-01-01"
+                }
+              }
+            },
+            "basis": "reported",
+            "value": {
+              "kind": "category",
+              "value": "existed",
+              "scheme": "core.entity.existence"
+            }
+          }
+        ],
+        "queries": {
+          "2016-05-01": [
+            "definite"
+          ],
+          "2010-01-01": [
+            "possible"
+          ],
+          "2019-01-01": [
+            "possible"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REC-016",
+      "section": "7.2",
+      "name": "Only a lifecycle assertion yields impossible existence",
+      "operation": "existsAtEach",
+      "input": {
+        "assertions": [
+          {
+            "id": "seen-1",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "subjectId": "organization-1",
+            "time": {
+              "kind": "point",
+              "position": {
+                "kind": "calendar",
+                "value": "2020-06-01"
+              }
+            },
+            "basis": "reported",
+            "value": {
+              "kind": "category",
+              "value": "existed",
+              "scheme": "core.entity.existence"
+            }
+          },
+          {
+            "id": "window-1",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "subjectId": "organization-1",
+            "time": {
+              "kind": "window",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2019-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2020-01-01"
+                }
+              }
+            },
+            "basis": "reported",
+            "value": {
+              "kind": "category",
+              "value": "existed",
+              "scheme": "core.entity.existence"
+            }
+          },
+          {
+            "id": "cont-1",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "subjectId": "organization-1",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2015-01-01"
+                }
+              },
+              "end": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2018-01-01"
+                }
+              }
+            },
+            "basis": "reported",
+            "value": {
+              "kind": "category",
+              "value": "existed",
+              "scheme": "core.entity.existence"
+            }
+          },
+          {
+            "id": "life-1",
+            "kind": "observation",
+            "type": {
+              "id": "core.entity.existence",
+              "version": "1.0.0"
+            },
+            "subjectId": "organization-1",
+            "time": {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1980-01-01"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-07"
+                }
+              }
+            },
+            "basis": "reported",
+            "value": {
+              "kind": "category",
+              "value": "lifecycle",
+              "scheme": "core.entity.existence"
+            }
+          }
+        ],
+        "queries": {
+          "1975-01-01": [
+            "possible",
+            "possible",
+            "possible",
+            "impossible"
+          ],
+          "2016-05-01": [
+            "possible",
+            "possible",
+            "definite",
+            "definite"
+          ],
+          "2019-05-01": [
+            "possible",
+            "possible",
+            "possible",
+            "definite"
+          ],
+          "2030-01-01": [
+            "possible",
+            "possible",
+            "possible",
+            "possible"
+          ]
+        },
+        "agreement": {
+          "1975-01-01": "compatible",
+          "2016-05-01": "compatible"
+        }
+      }
+    },
+    {
+      "id": "REC-017",
+      "section": "7.2",
+      "name": "Existence and relationship validity are independently representable",
+      "operation": "existenceAndValidity",
+      "input": {
+        "existence": {
+          "id": "life-p",
+          "kind": "observation",
+          "type": {
+            "id": "core.entity.existence",
+            "version": "1.0.0"
+          },
+          "subjectId": "person-1",
+          "time": {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "1920-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "1990-01-01"
+              }
+            }
+          },
+          "basis": "reported",
+          "value": {
+            "kind": "category",
+            "value": "lifecycle",
+            "scheme": "core.entity.existence"
+          }
+        },
+        "relationship": {
+          "id": "friendship-1",
+          "kind": "relationship",
+          "type": {
+            "id": "example.friendship",
+            "version": "1.0.0"
+          },
+          "basis": "reported",
+          "participants": [
+            {
+              "recordId": "person-1",
+              "role": "friend"
+            },
+            {
+              "recordId": "person-2",
+              "role": "friend"
+            }
+          ],
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "1970-01-01"
+                }
+              },
+              "end": {
+                "kind": "unknown",
+                "includes": {
+                  "kind": "calendar",
+                  "value": "2026-12-07"
+                }
+              }
+            }
+          ]
+        },
+        "position": {
+          "kind": "calendar",
+          "value": "2020-01-01"
+        }
+      },
+      "expected": {
+        "existsAt": "impossible",
+        "relationshipHoldsAt": "definite",
+        "valid": true
+      }
+    },
+    {
+      "id": "REC-018",
+      "section": "7.4",
+      "name": "Relationships retain participant roles",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "typeDefinitions": [],
+          "metadata": {},
+          "records": [
+            {
+              "id": "rel-1",
+              "kind": "relationship",
+              "type": {
+                "id": "example.research.collaboration",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "researcher-1",
+                  "role": "researcher"
+                },
+                {
+                  "recordId": "project-1",
+                  "role": "project"
+                }
+              ],
+              "validity": []
+            }
+          ],
+          "requiredFeatures": []
+        }
+      },
+      "expected": {
+        "path": "/records/0/participants/1/role",
+        "value": "project"
+      }
+    },
+    {
+      "id": "REC-019",
+      "section": "7.4",
+      "name": "A relationship has several participants with independent participation periods",
+      "domain": "scientific collaboration",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [
+            {
+              "id": "org.example.science.collaboration",
+              "version": "1.0.0",
+              "kind": "relationship",
+              "labels": {
+                "en": "Research collaboration"
+              },
+              "directionality": "symmetric",
+              "roles": [
+                {
+                  "id": "collaborator",
+                  "cardinality": {
+                    "min": 2
+                  },
+                  "participantValidity": "allowed"
+                }
+              ],
+              "temporal": {
+                "participantsWithinValidity": true
+              }
+            }
+          ],
+          "records": [
+            {
+              "id": "ana",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "bo",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "chen",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "trust",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "marsh",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "estuary",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "survey",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "diaspora-choir",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "collab-1",
+              "kind": "relationship",
+              "type": {
+                "id": "org.example.science.collaboration",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "ana",
+                  "role": "collaborator",
+                  "validity": [
+                    {
+                      "kind": "interval",
+                      "start": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2001"
+                        }
+                      },
+                      "end": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2009"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "recordId": "bo",
+                  "role": "collaborator",
+                  "validity": [
+                    {
+                      "kind": "interval",
+                      "start": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2004-06"
+                        }
+                      },
+                      "end": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2019"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "recordId": "chen",
+                  "role": "collaborator"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2001-01-01"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2020-01-01"
+                    }
+                  }
+                }
+              ],
+              "relatedRecordIds": [
+                "paper-1"
+              ]
+            },
+            {
+              "id": "paper-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "org.example.science.publication",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2006-03"
+                }
+              },
+              "participants": [
+                {
+                  "recordId": "ana",
+                  "role": "author"
+                },
+                {
+                  "recordId": "bo",
+                  "role": "author"
+                }
+              ]
+            },
+            {
+              "id": "ana.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "ana",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "org.example.people.person",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "bo.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "bo",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "org.example.people.person",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "chen.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "chen",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "org.example.people.person",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "trust.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "trust",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "org.example.groups.organization",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "marsh.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "marsh",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "org.example.ecology.site",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "estuary.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "estuary",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "org.example.ecology.site",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "survey.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "survey",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "org.example.science.project",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "diaspora-choir.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "diaspora-choir",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "org.example.culture.community",
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "unknown-type@collab-1",
+          "outside-validity",
+          "possibly-outside-validity"
+        ]
+      }
+    },
+    {
+      "id": "REC-020",
+      "section": "7.4",
+      "name": "An unclassified relationship connects things with free roles and no role warnings",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "caterpillar",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "fig",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "eats",
+              "kind": "relationship",
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "caterpillar",
+                  "role": "eater"
+                },
+                {
+                  "recordId": "fig",
+                  "role": "food"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2026-06"
+                    }
+                  },
+                  "end": {
+                    "kind": "unknown"
+                  }
+                }
+              ]
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true,
+        "absentCodes": [
+          "undeclared-role",
+          "invalid-type-reference"
+        ]
+      }
+    },
+    {
+      "id": "REC-021",
+      "section": "7.5",
+      "name": "A participant is not involved before joining",
+      "operation": "involvementAtEach",
+      "input": {
+        "record": {
+          "validity": [
+            {
+              "kind": "interval",
+              "start": {
+                "kind": "bounded",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2000-01-01"
+                }
+              },
+              "end": {
+                "kind": "unknown"
+              }
+            }
+          ],
+          "participants": [
+            {
+              "recordId": "a",
+              "role": "member"
+            },
+            {
+              "recordId": "b",
+              "role": "member",
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2010-01-01"
+                    }
+                  },
+                  "end": {
+                    "kind": "unknown"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "queries": [
+          [
+            "b",
+            "2005",
+            "impossible"
+          ],
+          [
+            "b",
+            "2010-01-01",
+            "definite"
+          ],
+          [
+            "b",
+            "2030",
+            "possible"
+          ],
+          [
+            "a",
+            "2005",
+            "possible"
+          ],
+          [
+            "a",
+            "2000-01-01",
+            "definite"
+          ],
+          [
+            "c",
+            "2005",
+            "impossible"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "REC-022",
+      "section": "7.5",
+      "name": "Uncertain participation does not make the occurrence uncertain",
+      "operation": "involvementEach",
+      "input": {
+        "record": {
+          "id": "gathering-1",
+          "kind": "occurrence",
+          "type": {
+            "id": "example.event",
+            "version": "1.0.0"
+          },
+          "basis": "reported",
+          "time": {
+            "kind": "point",
+            "position": {
+              "kind": "calendar",
+              "value": "2010-07-04"
+            }
+          },
+          "participants": [
+            {
+              "recordId": "person-a",
+              "role": "attendee"
+            },
+            {
+              "recordId": "person-b",
+              "role": "attendee",
+              "certainty": "uncertain"
+            }
+          ]
+        },
+        "queries": [
+          [
+            "person-a",
+            "2010-07-04",
+            "definite"
+          ],
+          [
+            "person-b",
+            "2010-07-04",
+            "possible"
+          ]
+        ],
+        "occurrenceContains": {
+          "position": {
+            "kind": "calendar",
+            "value": "2010-07-04"
+          },
+          "expected": "definite"
+        }
+      }
+    },
+    {
+      "id": "REC-023",
+      "section": "7.5",
+      "name": "Participants referencing entities need no declared record kinds",
+      "operation": "validateDataset",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "a",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "b",
+              "kind": "entity",
+              "basis": "reported"
+            },
+            {
+              "id": "r1",
+              "kind": "relationship",
+              "type": {
+                "id": "example.link",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "participants": [
+                {
+                  "recordId": "a",
+                  "role": "member"
+                },
+                {
+                  "recordId": "b",
+                  "role": "member"
+                }
+              ],
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2000-01-01"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2010-01-01"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "a.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "a",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            },
+            {
+              "id": "b.kind",
+              "kind": "observation",
+              "type": {
+                "id": "core.classification",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "subjectId": "b",
+              "time": {
+                "kind": "subject"
+              },
+              "value": {
+                "kind": "category",
+                "scheme": "pertempora",
+                "value": "example.subject",
+                "version": "1.0.0"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "REC-024",
+      "section": "7.6",
+      "name": "Relationship validity can be discontinuous",
+      "domain": "cultural affiliation",
+      "operation": "holdsAtEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "1978"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "1985"
+              }
+            }
+          },
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "1999-09"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2010"
+              }
+            }
+          }
+        ],
+        "positions": {
+          "1980": "definite",
+          "1992": "impossible",
+          "2001-05-01": "definite",
+          "1999": "possible"
+        }
+      }
+    },
+    {
+      "id": "REC-025",
+      "section": "7.6",
+      "name": "Missing activity does not terminate a relationship",
+      "domain": "friendship",
+      "operation": "holdsAtEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "1990"
+              }
+            },
+            "end": {
+              "kind": "unknown"
+            }
+          }
+        ],
+        "positions": {
+          "2026-12-07": "possible",
+          "1989": "impossible",
+          "1991": "possible",
+          "1990-01-01": "possible"
+        }
+      }
+    },
+    {
+      "id": "REC-026",
+      "section": "7.6",
+      "name": "Unrecorded validity is not evidence of absence",
+      "operation": "holdsAtEach",
+      "input": {
+        "validity": [],
+        "positions": {
+          "2026-12-07": "indeterminate"
+        }
+      }
+    },
+    {
+      "id": "REC-027",
+      "section": "7.6",
+      "name": "Discontinuous validity excludes the gap",
+      "operation": "holdsAtEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2000-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2005-01-01"
+              }
+            }
+          },
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2010-01-01"
+              }
+            },
+            "end": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2020-01-01"
+              }
+            }
+          }
+        ],
+        "positions": {
+          "2008": "impossible",
+          "2003": "definite",
+          "2015-06-30": "definite"
+        }
+      }
+    },
+    {
+      "id": "REC-028",
+      "section": "7.6",
+      "name": "No recorded activity is not an ending",
+      "operation": "holdsAtEach",
+      "input": {
+        "validity": [
+          {
+            "kind": "interval",
+            "start": {
+              "kind": "bounded",
+              "position": {
+                "kind": "calendar",
+                "value": "2000-01-01"
+              }
+            },
+            "end": {
+              "kind": "unknown"
+            }
+          }
+        ],
+        "positions": {
+          "2040": "possible",
+          "1999": "impossible"
+        }
+      }
+    },
+    {
+      "id": "REC-029",
+      "section": "7.8",
+      "name": "A passed plan with a cancels record remains planned",
+      "operation": "roundTrip",
+      "input": {
+        "dataset": {
+          "specificationVersion": "0.0.1",
+          "requiredFeatures": [],
+          "typeDefinitions": [],
+          "records": [
+            {
+              "id": "plan-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "planned",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2024-06-15"
+                }
+              }
+            },
+            {
+              "id": "cancel-1",
+              "kind": "occurrence",
+              "type": {
+                "id": "example.event",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "time": {
+                "kind": "point",
+                "position": {
+                  "kind": "calendar",
+                  "value": "2024-03"
+                }
+              },
+              "lineage": [
+                {
+                  "recordId": "plan-1",
+                  "relation": "cancels"
+                }
+              ],
+              "provenance": {
+                "assertedBy": "organizer-1"
+              }
+            }
+          ],
+          "metadata": {}
+        }
+      },
+      "expected": {
+        "path": "/records/0/basis",
+        "value": "planned"
+      }
+    },
+    {
+      "id": "REC-030",
+      "section": "7.8",
+      "name": "Cancellation does not make the planned occurrence impossible",
+      "operation": "evaluateEach",
+      "input": {
+        "extent": {
+          "kind": "point",
+          "position": {
+            "kind": "calendar",
+            "value": "2027-06"
+          }
+        },
+        "note": "The plan's time is evaluated identically with or without a cancels record.",
+        "queries": [
+          {
+            "operation": "overlaps",
+            "period": {
+              "kind": "calendar",
+              "value": "2027"
+            },
+            "expected": "definite"
+          },
+          {
+            "operation": "contains",
+            "position": {
+              "kind": "calendar",
+              "value": "2027-06-10"
+            },
+            "expected": "possible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "REC-031",
+      "section": "14.7",
+      "name": "Involvement over a period joins a participant's entries; where every moment needs an uncertain entry, it is at most possible",
+      "operation": "involvementDuringEach",
+      "input": {
+        "sets": [
+          {
+            "record": {
+              "id": "team",
+              "kind": "relationship",
+              "type": {
+                "id": "example.groups.membership",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "1999-01-01"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2010-01-01"
+                    }
+                  }
+                }
+              ],
+              "participants": [
+                {
+                  "recordId": "ana",
+                  "role": "member",
+                  "validity": [
+                    {
+                      "kind": "interval",
+                      "start": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2000-01-01"
+                        }
+                      },
+                      "end": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2003-01-01"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "recordId": "ana",
+                  "role": "member",
+                  "validity": [
+                    {
+                      "kind": "interval",
+                      "start": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2003-01-01"
+                        }
+                      },
+                      "end": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2006-01-01"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "recordId": "ana",
+            "queries": [
+              {
+                "period": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2001-01-01"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2005-01-01"
+                    }
+                  }
+                },
+                "mode": "every",
+                "result": "definite"
+              },
+              {
+                "period": "2007",
+                "mode": "some",
+                "result": "impossible"
+              }
+            ]
+          },
+          {
+            "record": {
+              "id": "team",
+              "kind": "relationship",
+              "type": {
+                "id": "example.groups.membership",
+                "version": "1.0.0"
+              },
+              "basis": "reported",
+              "validity": [
+                {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "1999-01-01"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2010-01-01"
+                    }
+                  }
+                }
+              ],
+              "participants": [
+                {
+                  "recordId": "ana",
+                  "role": "member",
+                  "validity": [
+                    {
+                      "kind": "interval",
+                      "start": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2000-01-01"
+                        }
+                      },
+                      "end": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2003-01-01"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "recordId": "ana",
+                  "role": "member",
+                  "validity": [
+                    {
+                      "kind": "interval",
+                      "start": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2003-01-01"
+                        }
+                      },
+                      "end": {
+                        "kind": "bounded",
+                        "position": {
+                          "kind": "calendar",
+                          "value": "2006-01-01"
+                        }
+                      }
+                    }
+                  ],
+                  "certainty": "uncertain"
+                }
+              ]
+            },
+            "recordId": "ana",
+            "queries": [
+              {
+                "period": {
+                  "kind": "interval",
+                  "start": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2001-01-01"
+                    }
+                  },
+                  "end": {
+                    "kind": "bounded",
+                    "position": {
+                      "kind": "calendar",
+                      "value": "2005-01-01"
+                    }
+                  }
+                },
+                "mode": "every",
+                "result": "possible"
+              },
+              {
+                "period": "2001",
+                "mode": "every",
+                "result": "definite"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
