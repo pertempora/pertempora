@@ -6,11 +6,13 @@
 
 **What you know about things over time, with the gaps left in.**
 
-**pertempora** is a way to write down what you know about things through time without pretending to know more than you do. It is a specification and a TypeScript reference implementation.
+**pertempora** is a temporal information model. It defines four core kinds of records: entities, relationships, occurrences, and observations. It also represents sources such as documents, photographs, recollections, devices, and datasets. Entities identify subjects; relationships connect participants; occurrences describe what happens or is contemplated; observations describe information about a subject. Types define what records mean; their time, provenance, and assertion basis show when they apply, where they came from, and how they are asserted.
 
-- **Represent uncertain time.** Give things, relationships, events, and observations exact, approximate, or unknown times.
+- **Represent uncertain time.** Give relationships, occurrences, and observations exact, approximate, or unknown times. Represent an entity’s existence through observations.
 - **Query what held and what was known.** Ask what held at a date or during a period, and what was on record before a correction. Answers can be **definite**, **possible**, **impossible**, or **indeterminate**.
 - **Define your own record types.** Exchange records with their definitions, sources, and uncertainty in portable JSON.
+
+Date formats represent temporal values. **pertempora** models the records those values belong to, how the records connect, and how claims about them can be queried over time.
 
 ## A residence with an uncertain start
 
